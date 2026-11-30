@@ -4,7 +4,13 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import TriageReview from '@/pages/TriageReview';
-import type { DuplicatesRead, ReportRead, TriageRead, TriageValue } from '@/types/api';
+import type {
+  DuplicatesRead,
+  ReportRead,
+  TriageChange,
+  TriageRead,
+  TriageValue,
+} from '@/types/api';
 
 function jsonResponse(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status });
@@ -69,7 +75,10 @@ const SEARCHED: DuplicatesRead = {
       label: 'Likely duplicate',
       rank: 1,
       decision: null,
-      explanation: null,
+      explanation: {
+        shared_terms: ['login', 'password'],
+        matching_fields: [{ field: 'Error', value: 'TypeError' }],
+      },
     },
     {
       id: 'r2',
@@ -81,7 +90,7 @@ const SEARCHED: DuplicatesRead = {
       label: 'Possible duplicate',
       rank: 2,
       decision: null,
-      explanation: null,
+      explanation: { shared_terms: [], matching_fields: [] },
     },
   ],
 };
@@ -93,18 +102,27 @@ interface MockResponses {
   onPatch?: (body: unknown) => TriageRead;
   onSearch?: () => DuplicatesRead;
   onDecide?: (path: string, body: unknown) => DuplicatesRead;
+  history?: TriageChange[];
 }
 
-function mockFetch({ report, triage, duplicates, onPatch, onSearch, onDecide }: MockResponses) {
+function mockFetch({
+  report,
+  triage,
+  duplicates,
+  onPatch,
+  onSearch,
+  onDecide,
+  history,
+}: MockResponses) {
   return vi.spyOn(globalThis, 'fetch').mockImplementation(async (url, init) => {
     const path = String(url);
+    if (path.endsWith('/triage/history')) return jsonResponse(history ?? []);
     if (path.endsWith('/decision') && init?.method === 'PUT') {
       return jsonResponse(onDecide?.(path, JSON.parse(init.body as string)) ?? SEARCHED);
     }
     if (path.endsWith('/triage') && init?.method === 'PATCH') {
       return jsonResponse(onPatch?.(JSON.parse(init.body as string)) ?? makeTriage());
     }
-    if (path.endsWith('/triage/history')) return jsonResponse([]);
     if (path.endsWith('/triage')) return jsonResponse(triage ?? makeTriage());
     if (path.endsWith('/duplicates') && init?.method === 'POST') {
       return jsonResponse(onSearch?.() ?? SEARCHED);
@@ -222,7 +240,11 @@ describe('TriageReview', () => {
     // Assert: US-20 criteria 1 and 2
     expect(searched).toBe(true);
     const list = await screen.findByRole('list', { name: 'Similar existing issues' });
-    const items = within(list).getAllByRole('listitem');
+    // Only the candidates themselves, not the items of their "why similar" lists.
+    const items = within(list)
+      .getAllByRole('listitem')
+      .filter((item) => item.parentElement === list);
+    expect(items).toHaveLength(2);
     expect(items[0]).toHaveTextContent('Login page crashes after a wrong password');
     expect(items[0]).toHaveTextContent('Likely duplicate');
     expect(items[0]).toHaveTextContent('Similarity 0.91');
@@ -354,6 +376,59 @@ describe('TriageReview', () => {
 
     // Assert
     expect(bodies).toEqual([{ decision: null }]);
+  });
+
+  it('shows who changed a triage value, from what, to what and when', async () => {
+    // Arrange
+    mockFetch({
+      history: [
+        {
+          field: 'severity',
+          old_value: 'High',
+          new_value: 'Low',
+          changed_by: 'pm@example.com',
+          changed_at: '2026-11-20T10:30:00Z',
+        },
+      ],
+    });
+
+    // Act
+    renderTriageReview();
+
+    // Assert: US-18 criterion 1
+    const log = await screen.findByRole('table', { name: 'Triage change log' });
+    const row = within(log).getAllByRole('row')[1];
+    expect(row).toHaveTextContent('pm@example.com');
+    expect(row).toHaveTextContent('Severity');
+    expect(row).toHaveTextContent('High to Low');
+    expect(row).toHaveTextContent('2026');
+  });
+
+  it('says so when no triage value has been changed', async () => {
+    // Arrange
+    mockFetch({ history: [] });
+
+    // Act
+    renderTriageReview();
+
+    // Assert
+    expect(await screen.findByText(/No one has changed a suggested value yet/)).toBeInTheDocument();
+  });
+
+  it('shows why each candidate looks similar', async () => {
+    // Arrange
+    mockFetch({ duplicates: SEARCHED });
+
+    // Act
+    renderTriageReview();
+
+    // Assert: US-22 criterion 1
+    const fields = await screen.findByRole('list', { name: 'Matching fields' });
+    expect(fields).toHaveTextContent('Same error: TypeError');
+    const terms = screen.getByRole('list', { name: 'Shared key terms' });
+    expect(within(terms).getByText('login')).toBeInTheDocument();
+    expect(within(terms).getByText('password')).toBeInTheDocument();
+    expect(screen.getByText(/the similarity comes from the overall meaning/)).toBeInTheDocument();
   });
 
   it('shows a not-found message for a 404', async () => {
