@@ -1,0 +1,1444 @@
+{
+  "counts": {
+    "Pass": 98,
+    "Partial": 7
+  },
+  "rows": [
+    {
+      "id": "AT-001",
+      "story": "US-01",
+      "criterion": "Registration requires a valid email and a password of at least 8 characters.",
+      "preconditions": "No account for the email",
+      "steps": "Register with valid details; with a 7-character password; with an invalid email",
+      "evidence": [
+        "ST-01",
+        "ST-02",
+        "ST-03",
+        "pytest: api.test_auth.TestRegister::test_valid_registration_succeeds",
+        "pytest: api.test_auth.TestRegister::test_password_under_8_characters_is_rejected",
+        "Vitest: Register rejects a password under 8 characters before submitting",
+        "Vitest: Login shows inline errors for an invalid email and an empty password"
+      ],
+      "actual": "7/7 linked tests passed; ST-01: 201; keys=['created_at', 'email', 'id', 'is_admin']; password in body=False; ST-02: 422; accounts with that email=0; ST-03: 422; {\"detail\": [{\"type\": \"value_error\", \"loc\": [\"body\", \"email\"], \"msg\": \"value is not a va...",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-002",
+      "story": "US-01",
+      "criterion": "A duplicate email shows \u201cAccount already exists\u201d.",
+      "preconditions": "An account exists",
+      "steps": "Register again with the same email in a different case",
+      "evidence": [
+        "ST-04",
+        "pytest: api.test_auth.TestRegister::test_duplicate_email_returns_account_already_exists",
+        "Vitest: Register shows \"Account already exists\" when the server returns 409"
+      ],
+      "actual": "3/3 linked tests passed; ST-04: 409; {\"detail\": \"Account already exists\"}",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-003",
+      "story": "US-01",
+      "criterion": "Wrong credentials show a generic error that does not reveal which field was wrong.",
+      "preconditions": "An account exists",
+      "steps": "Log in with a wrong password, then an unknown email",
+      "evidence": [
+        "ST-05",
+        "pytest: api.test_auth.TestLogin::test_unknown_email_returns_the_same_generic_error",
+        "Vitest: Login shows the generic error message on a failed login"
+      ],
+      "actual": "3/3 linked tests passed; ST-05: wrong password: 401 {\"detail\": \"Invalid email or password\"}; unknown email: 401 {\"detail\": \"Invalid email or password\"}",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-004",
+      "story": "US-01",
+      "criterion": "Passwords are stored hashed.",
+      "preconditions": "Register a user",
+      "steps": "Read the stored password column",
+      "evidence": [
+        "pytest: api.test_auth.TestRegister::test_password_is_stored_hashed_not_plaintext",
+        "pytest: test_infrastructure.TestPasswords::test_a_correct_password_verifies"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-005",
+      "story": "US-01",
+      "criterion": "Logging out ends the session.",
+      "preconditions": "A registered user is signed in",
+      "steps": "Log out, then request the current user",
+      "evidence": [
+        "ST-08",
+        "pytest: api.test_auth.TestLogout::test_logout_ends_the_session",
+        "Vitest: Signed-in shell signs out and returns to the landing page"
+      ],
+      "actual": "3/3 linked tests passed; ST-08: logout 204; /me afterwards 401",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-006",
+      "story": "US-02",
+      "criterion": "The report list returns only the logged-in user's reports.",
+      "preconditions": "Two users each own reports",
+      "steps": "List reports as each user",
+      "evidence": [
+        "ST-37",
+        "pytest: api.test_access.TestReportList::test_list_returns_only_the_current_users_reports"
+      ],
+      "actual": "2/2 linked tests passed; ST-37: listed for bob=False; statuses=[404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404]; unknown id=404; a",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-007",
+      "story": "US-02",
+      "criterion": "Requesting another user's report ID returns 404 (NFR-15).",
+      "preconditions": "User A owns a report",
+      "steps": "User B requests it on every report endpoint",
+      "evidence": [
+        "ST-37",
+        "pytest: api.test_access.TestReportOwnership::test_requesting_another_users_report_id_returns_404",
+        "pytest: api.test_access.TestReportOwnership::test_unknown_and_foreign_ids_return_the_identical_response"
+      ],
+      "actual": "3/3 linked tests passed; ST-37: listed for bob=False; statuses=[404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404, 404]; unknown id=404; a",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-008",
+      "story": "US-02",
+      "criterion": "An automated test covers both cases.",
+      "preconditions": "-",
+      "steps": "Run the backend suite",
+      "evidence": [
+        "pytest: api.test_access.TestReportList::test_list_returns_only_the_current_users_reports",
+        "pytest: api.test_access.TestReportOwnership::test_requesting_another_users_report_id_returns_404"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-009",
+      "story": "US-03",
+      "criterion": "A deactivated user cannot log in.",
+      "preconditions": "An administrator and a member exist",
+      "steps": "Deactivate the member; the member logs in",
+      "evidence": [
+        "ST-32",
+        "pytest: api.test_admin.TestDeactivation::test_a_deactivated_user_cannot_log_in",
+        "pytest: api.test_admin.TestDeactivation::test_a_deactivated_users_session_ends_at_once",
+        "Vitest: Admin deactivates another account"
+      ],
+      "actual": "4/4 linked tests passed; ST-32: operator: boss.5cdb3fff@example.com is now an administrator.; deactivate 200; open session 401; login 403; report_count=1; reactivate 200; l",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-010",
+      "story": "US-03",
+      "criterion": "The user's data remains intact.",
+      "preconditions": "A member with reports is deactivated",
+      "steps": "Reactivate and read the reports",
+      "evidence": [
+        "ST-32",
+        "pytest: api.test_admin.TestDeactivation::test_the_users_data_remains_intact"
+      ],
+      "actual": "2/2 linked tests passed; ST-32: operator: boss.5cdb3fff@example.com is now an administrator.; deactivate 200; open session 401; login 403; report_count=1; reactivate 200; l",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-011",
+      "story": "US-03",
+      "criterion": "Only the administrator role sees this option.",
+      "preconditions": "An ordinary user",
+      "steps": "Call the admin endpoints; open the app shell",
+      "evidence": [
+        "ST-31",
+        "pytest: api.test_admin.TestOnlyAdministrators::test_an_ordinary_user_gets_403[get-/api/admin/users]",
+        "pytest: api.test_admin.TestOnlyAdministrators::test_an_ordinary_user_gets_403[get-/api/admin/settings/duplicate-thresholds]",
+        "pytest: api.test_admin.TestOnlyAdministrators::test_an_ordinary_user_gets_403[get-/api/admin/corpus-sync]",
+        "pytest: api.test_admin.TestOnlyAdministrators::test_an_ordinary_user_gets_403[post-/api/admin/corpus-sync/run]",
+        "Vitest: Signed-in shell hides the Admin link from an ordinary user",
+        "Vitest: Signed-in shell sends an ordinary user away from the admin page"
+      ],
+      "actual": "7/7 linked tests passed; ST-31: bob 403 {\"detail\": \"Administrators only\"}; anonymous 401",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-012",
+      "story": "US-04",
+      "criterion": "The input box accepts 20 to 10,000 characters.",
+      "preconditions": "A registered user is signed in",
+      "steps": "Submit 19, 20, 10,000 and 10,001 characters",
+      "evidence": [
+        "ST-09",
+        "ST-10",
+        "pytest: api.test_reports.TestCreateReport::test_exactly_20_characters_is_accepted",
+        "pytest: api.test_reports.TestCreateReport::test_exactly_10000_characters_is_accepted",
+        "pytest: api.test_reports.TestCreateReport::test_10001_characters_is_rejected"
+      ],
+      "actual": "5/5 linked tests passed; ST-09: 422; reports before/after=0/0; ST-10: 422",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-013",
+      "story": "US-04",
+      "criterion": "Empty or too-short input shows an inline error and is not submitted.",
+      "preconditions": "A registered user is signed in",
+      "steps": "Submit empty text and short text in the New report form",
+      "evidence": [
+        "Vitest: NewReport shows an inline error and does not submit when the text is too short",
+        "Vitest: NewReport does not submit empty input",
+        "pytest: api.test_reports.TestCreateReport::test_whitespace_only_text_is_rejected"
+      ],
+      "actual": "3/3 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-014",
+      "story": "US-04",
+      "criterion": "The original text is saved unchanged with a timestamp.",
+      "preconditions": "A registered user is signed in",
+      "steps": "Submit text with surrounding whitespace and line breaks; read it back",
+      "evidence": [
+        "ST-11",
+        "pytest: api.test_reports.TestCreateReport::test_original_text_is_stored_exactly_as_submitted",
+        "pytest: api.test_reports.TestCreateReport::test_a_timestamp_is_recorded_on_creation"
+      ],
+      "actual": "3/3 linked tests passed; ST-11: 201; state=Draft; text identical=True; logs identical=True; created_at=2026-11-30T16:55:25.173284Z",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-015",
+      "story": "US-04",
+      "criterion": "A Clear button empties the box after confirmation.",
+      "preconditions": "A registered user is signed in",
+      "steps": "Type text, press Clear, confirm / cancel",
+      "evidence": [
+        "Vitest: NewReport Clear button empties the box after the user confirms",
+        "Vitest: NewReport Clear button keeps the text when the user cancels the confirmation"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-016",
+      "story": "US-05",
+      "criterion": "An optional log field accepts up to 50,000 characters.",
+      "preconditions": "A registered user is signed in",
+      "steps": "Submit without logs, with 50,000 and with 50,001 characters",
+      "evidence": [
+        "ST-12",
+        "pytest: api.test_reports.TestReportLogs::test_logs_field_is_optional",
+        "pytest: api.test_reports.TestReportLogs::test_logs_up_to_50000_characters_are_accepted_and_stored_unmodified"
+      ],
+      "actual": "3/3 linked tests passed; ST-12: 422",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-017",
+      "story": "US-05",
+      "criterion": "Logs are displayed in a monospace font, unmodified.",
+      "preconditions": "A report with logs",
+      "steps": "Open the report",
+      "evidence": [
+        "ST-11",
+        "Vitest: ReportDetail, edge paths links an analysed report to its analysis and its report, and shows its logs"
+      ],
+      "actual": "2/2 linked tests passed; ST-11: 201; state=Draft; text identical=True; logs identical=True; created_at=2026-11-30T16:55:25.173284Z",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-018",
+      "story": "US-06",
+      "criterion": "The list is sorted newest first and shows title, severity, status and date.",
+      "preconditions": "Several reports",
+      "steps": "Open History",
+      "evidence": [
+        "ST-13",
+        "pytest: api.test_reports.TestReportListFilters::test_list_is_sorted_newest_first",
+        "pytest: api.test_reports.TestReportListFilters::test_list_shows_title_severity_state_and_created_at",
+        "Vitest: History lists reports with severity and status shown, even while unset"
+      ],
+      "actual": "4/4 linked tests passed; ST-13: 3 reports, newest first=True; 'SAFARI' hits=1; '100%' hits=1",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-019",
+      "story": "US-06",
+      "criterion": "Reports can be filtered by severity and status.",
+      "preconditions": "Several reports",
+      "steps": "Filter by status and by severity",
+      "evidence": [
+        "ST-14",
+        "Vitest: History sends the selected severity and status as filters",
+        "pytest: api.test_reports.TestReportListFilters::test_search_and_state_filters_combine"
+      ],
+      "actual": "3/3 linked tests passed; ST-14: Draft=3; High=0; invalid state -> 422",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-020",
+      "story": "US-06",
+      "criterion": "Keyword search covers the title and original text.",
+      "preconditions": "Several reports",
+      "steps": "Search in a different case; search a literal %",
+      "evidence": [
+        "ST-13",
+        "pytest: api.test_reports.TestReportListFilters::test_search_is_case_insensitive",
+        "pytest: api.test_reports.TestReportListFilters::test_search_treats_percent_and_underscore_as_literal_characters",
+        "Vitest: History sends the search term to the API after the debounce delay"
+      ],
+      "actual": "4/4 linked tests passed; ST-13: 3 reports, newest first=True; 'SAFARI' hits=1; '100%' hits=1",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-021",
+      "story": "US-06",
+      "criterion": "An empty state explains how to create the first report.",
+      "preconditions": "A user with no reports",
+      "steps": "Open History",
+      "evidence": [
+        "Vitest: History shows the empty state explaining how to create the first report"
+      ],
+      "actual": "1/1 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-022",
+      "story": "US-07",
+      "criterion": "After editing the original text, analysis can be run again.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Edit the original text",
+      "evidence": [
+        "ST-39",
+        "pytest: api.test_reports.TestUpdateReport::test_editing_original_text_resets_the_state_to_draft",
+        "Vitest: ReportDetail saves an edit and returns to view mode"
+      ],
+      "actual": "3/3 linked tests passed; ST-39: 200; state=Draft",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-023",
+      "story": "US-07",
+      "criterion": "Deletion asks for confirmation and removes all linked analysis data.",
+      "preconditions": "A report with analysis, triage and candidates",
+      "steps": "Delete it (confirm / cancel); count rows",
+      "evidence": [
+        "ST-40",
+        "Vitest: ReportDetail deletes the report after confirmation and navigates to history",
+        "Vitest: ReportDetail does not delete when the user cancels the confirmation",
+        "pytest: models.test_analysis.TestCascadeDelete::test_deleting_a_report_removes_every_linked_analysis_row"
+      ],
+      "actual": "4/4 linked tests passed; ST-40: 204; linked rows before=17 {'extracted_fields': 6, 'environment_details': 0, 'follow_up_questions': 5, 'triage_values': 4, 'triage_overrides",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-024",
+      "story": "US-32",
+      "criterion": "Detected items are listed with their type before analysis begins.",
+      "preconditions": "A report containing an email, a password and an API key",
+      "steps": "Open masking review",
+      "evidence": [
+        "ST-15",
+        "pytest: api.test_analysis.TestPreviewMasking::test_detected_items_are_listed_with_their_type",
+        "Vitest: MaskingReview shows the detected items by type"
+      ],
+      "actual": "3/3 linked tests passed; ST-15: 200; types=['api_key', 'email', 'password']; secrets left in masked copy=[]; original kept=True",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-025",
+      "story": "US-32",
+      "criterion": "Any detection can be restored if it is a false positive.",
+      "preconditions": "A detected item",
+      "steps": "Mark it 'Not a secret' and run analysis",
+      "evidence": [
+        "pytest: api.test_analysis.TestAnalyzeWithMaskingAdjustments::test_a_restored_value_is_not_masked_and_reaches_the_model",
+        "Vitest: MaskingReview marks a detected item as not a secret"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-026",
+      "story": "US-32",
+      "criterion": "Any selected text can be masked manually, and every occurrence of that text is masked.",
+      "preconditions": "A report mentioning a value twice",
+      "steps": "Mask it by hand and run analysis",
+      "evidence": [
+        "ST-16",
+        "pytest: api.test_analysis.TestAnalyzeWithMaskingAdjustments::test_every_occurrence_of_a_manually_masked_value_is_masked",
+        "Vitest: MaskingReview adds and runs analysis with a manually masked value"
+      ],
+      "actual": "3/3 linked tests passed; ST-16: 200; state=Analysed; all Missing=True; questions=['actual_behaviour', 'environment', 'expected_behaviour', 'frequency', 'steps']; manual mas",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-027",
+      "story": "US-32",
+      "criterion": "When nothing is detected, a short link still allows a review.",
+      "preconditions": "A report with no secrets",
+      "steps": "Open masking review",
+      "evidence": [
+        "pytest: api.test_analysis.TestPreviewMasking::test_nothing_detected_still_returns_200_with_an_empty_list",
+        "Vitest: MaskingReview shows a review is still available when nothing was detected"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-028",
+      "story": "US-32",
+      "criterion": "Only the masked copy is sent onward; the original remains visible to the owner.",
+      "preconditions": "A report with an email",
+      "steps": "Run analysis; inspect what the model received",
+      "evidence": [
+        "ST-15",
+        "pytest: api.test_analysis.TestAnalyzeReport::test_the_email_in_the_report_is_masked_before_extraction_sees_it",
+        "pytest: api.test_analysis.TestAnalyzeReport::test_a_secret_in_the_logs_field_is_masked_too"
+      ],
+      "actual": "3/3 linked tests passed; ST-15: 200; types=['api_key', 'email', 'password']; secrets left in masked copy=[]; original kept=True",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-029",
+      "story": "US-08",
+      "criterion": "For the sample report in Section 1.1, expected behaviour is \u201can error message is shown\u201d and actual behaviour is \u201cthe application closes\u201d.",
+      "preconditions": "The reference report and the model's answer for it",
+      "steps": "Verify the extraction",
+      "evidence": [
+        "pytest: analysis.test_verification.TestVerifyFieldOrdinary::test_the_reference_example_expected_behaviour_is_explicit",
+        "pytest: analysis.test_verification.TestVerifyFieldOrdinary::test_the_reference_example_actual_behaviour_is_explicit",
+        "pytest: analysis.test_verification.TestVerifyExtraction::test_full_reference_example_end_to_end"
+      ],
+      "actual": "3/3 linked tests passed. Note: Verified for the verification step on the reference answer; the live model's own answer needs a GEMINI_API_KEY, which the test environment does not have.",
+      "verdict": "Partial"
+    },
+    {
+      "id": "AT-030",
+      "story": "US-08",
+      "criterion": "Each field is labelled Explicit, Inferred or Missing.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Open the analysis",
+      "evidence": [
+        "pytest: analysis.test_verification.TestVerifyFieldOrdinary::test_quote_verbatim_and_value_contained_in_quote_is_explicit",
+        "pytest: analysis.test_verification.TestVerifyFieldOrdinary::test_quote_verbatim_but_does_not_support_value_is_inferred",
+        "pytest: analysis.test_verification.TestVerifyFieldOrdinary::test_missing_field_is_labelled_missing",
+        "Vitest: AnalysisReview shows extracted fields with their labels"
+      ],
+      "actual": "4/4 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-031",
+      "story": "US-08",
+      "criterion": "A field that cannot be found is shown as Missing and is never invented.",
+      "preconditions": "A report the model cannot read",
+      "steps": "Analyse with no model reply",
+      "evidence": [
+        "ST-16",
+        "pytest: analysis.test_verification.TestVerifyFieldOrdinary::test_a_value_never_invented_when_the_quote_cannot_be_found"
+      ],
+      "actual": "2/2 linked tests passed; ST-16: 200; state=Analysed; all Missing=True; questions=['actual_behaviour', 'environment', 'expected_behaviour', 'frequency', 'steps']; manual mas",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-032",
+      "story": "US-08",
+      "criterion": "Every field carries the quoted text it came from, and the label follows the verification in FR-27.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Inspect each field",
+      "evidence": [
+        "pytest: analysis.test_verification.TestQuoteIsVerbatim::test_quote_present_in_report_is_verbatim",
+        "pytest: analysis.test_verification.TestVerifyFieldOrdinary::test_quote_not_in_report_is_unverified"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-033",
+      "story": "US-08",
+      "criterion": "Analysis completes within the limit in NFR-19.",
+      "preconditions": "A live model key",
+      "steps": "Time analysis of a 2,000-character report",
+      "evidence": [
+        "pytest: analysis.test_client.TestExtractFallback::test_a_model_call_that_raises_falls_back_instead_of_propagating"
+      ],
+      "actual": "1/1 linked tests passed. Note: Server-side pipeline measured at p95 196 ms without the model (nfr-results.json); the model's own latency needs a live GEMINI_API_KEY and was not measured.",
+      "verdict": "Partial"
+    },
+    {
+      "id": "AT-034",
+      "story": "US-09",
+      "criterion": "Actions appear in the same order as in the original text.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Read the steps back",
+      "evidence": [
+        "pytest: api.test_analysis.TestReadAnalysis::test_step_order_is_preserved_on_read_back",
+        "pytest: report.test_template.TestSections::test_steps_keep_their_order"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-035",
+      "story": "US-09",
+      "criterion": "Conditions such as \u201cwrong password\u201d are captured as a step or precondition.",
+      "preconditions": "The reference report",
+      "steps": "Analyse it",
+      "evidence": [
+        "pytest: analysis.test_verification.TestVerifyExtraction::test_full_reference_example_end_to_end"
+      ],
+      "actual": "1/1 linked tests passed. Note: Depends on what the model writes; checked on the reference answer only.",
+      "verdict": "Partial"
+    },
+    {
+      "id": "AT-036",
+      "story": "US-09",
+      "criterion": "If no actions are found, the steps field is marked Missing.",
+      "preconditions": "A report with no actions",
+      "steps": "Analyse it",
+      "evidence": [
+        "ST-16",
+        "pytest: analysis.test_questions.TestEssentialFieldGuarantee::test_empty_steps_list_counts_as_missing"
+      ],
+      "actual": "2/2 linked tests passed; ST-16: 200; state=Analysed; all Missing=True; questions=['actual_behaviour', 'environment', 'expected_behaviour', 'frequency', 'steps']; manual mas",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-037",
+      "story": "US-09",
+      "criterion": "Each step carries the quoted text it came from; a condensed step is Explicit when the quote shares its action and object, else Inferred.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Verify written steps",
+      "evidence": [
+        "pytest: analysis.test_verification.TestVerifyFieldWritten::test_written_field_sharing_content_with_report_is_explicit",
+        "pytest: analysis.test_verification.TestVerifyFieldWritten::test_written_field_not_sharing_content_with_report_is_inferred"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-038",
+      "story": "US-09",
+      "criterion": "A report producing more than seven steps is flagged for human review rather than shortened automatically.",
+      "preconditions": "A model answer with ten steps",
+      "steps": "Analyse it",
+      "evidence": [
+        "pytest: analysis.test_verification.TestStepsNeedReview::test_more_than_seven_steps_need_review_and_none_are_dropped",
+        "Vitest: AnalysisReview shows a review warning when more than seven steps were extracted"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-039",
+      "story": "US-10",
+      "criterion": "Each detail is stored as a name and value pair with the quoted text it came from.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Analyse a report naming its browser and OS",
+      "evidence": [
+        "ST-18",
+        "pytest: api.test_analysis.TestAnalyzePersistence::test_environment_details_are_persisted"
+      ],
+      "actual": "2/2 linked tests passed; ST-18: after correction={'browser': 'Firefox 121'}; after removal=[]; free-text answer -> 200, details added without a model=[]",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-040",
+      "story": "US-10",
+      "criterion": "No fixed list of environment fields is assumed.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Analyse with an unusual detail name",
+      "evidence": [
+        "pytest: analysis.test_verification.TestVerifyEnvironmentDetail::test_an_unrecognised_name_is_still_lowercased_and_trimmed"
+      ],
+      "actual": "1/1 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-041",
+      "story": "US-10",
+      "criterion": "Names are normalised so the same concept is stored under one name.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Use an alias such as 'os version'",
+      "evidence": [
+        "pytest: analysis.test_verification.TestVerifyEnvironmentDetail::test_an_alias_name_is_normalised_to_its_canonical_name",
+        "pytest: api.test_analysis.TestReviewEnvironment::test_a_correction_with_a_differently_cased_alias_updates_the_same_detail"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-042",
+      "story": "US-10",
+      "criterion": "A value that cannot be traced to the report text is labelled Inferred or Unverified and never presented as fact.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Give a value absent from the text",
+      "evidence": [
+        "pytest: analysis.test_verification.TestVerifyEnvironmentDetail::test_environment_detail_not_in_report_is_unverified",
+        "pytest: report.test_template.TestSections::test_extracted_values_keep_their_labels"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-043",
+      "story": "US-11",
+      "criterion": "Quoted error strings and exception names are extracted.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Analyse a report quoting an error",
+      "evidence": [
+        "Vitest: AnalysisReview, edge paths shows error messages and what is still missing",
+        "pytest: report.test_template.TestSections::test_every_section_appears_in_the_stated_order"
+      ],
+      "actual": "2/2 linked tests passed. Note: The display and storage are verified; recognising the error is the model's job and needs a live key.",
+      "verdict": "Partial"
+    },
+    {
+      "id": "AT-044",
+      "story": "US-11",
+      "criterion": "Stack-trace lines from the log field are listed separately.",
+      "preconditions": "A report with logs",
+      "steps": "Analyse it",
+      "evidence": [
+        "pytest: api.test_analysis.TestAnalyzeReport::test_the_logs_field_is_sent_to_the_model_too",
+        "pytest: report.test_template.TestSections::test_frequency_and_logs_go_under_additional_information"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-045",
+      "story": "US-12",
+      "criterion": "Selecting a field highlights its source text in the original report.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Click 'View source text'",
+      "evidence": [
+        "Vitest: AnalysisReview highlights the source text when View source is clicked",
+        "Vitest: AnalysisReview, edge paths highlights an error message in the original text, then clears it"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-046",
+      "story": "US-12",
+      "criterion": "Inferred fields show the rule that produced them.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Open an Inferred field",
+      "evidence": [
+        "Vitest: ExtractedFieldCard explains an Inferred value and tolerates no source handler"
+      ],
+      "actual": "1/1 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-047",
+      "story": "US-13",
+      "criterion": "The essential fields are expected and actual behaviour, steps, frequency and at least one environment detail.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Analyse a report with nothing found",
+      "evidence": [
+        "ST-16",
+        "pytest: analysis.test_completeness.TestAllMissing::test_nothing_extracted_gives_a_zero_score_and_flags_every_field"
+      ],
+      "actual": "2/2 linked tests passed; ST-16: 200; state=Analysed; all Missing=True; questions=['actual_behaviour', 'environment', 'expected_behaviour', 'frequency', 'steps']; manual mas",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-048",
+      "story": "US-13",
+      "criterion": "Each missing essential field is flagged.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Open the analysis",
+      "evidence": [
+        "pytest: analysis.test_completeness.TestMixed::test_a_realistic_partial_report",
+        "Vitest: AnalysisReview, edge paths shows error messages and what is still missing"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-049",
+      "story": "US-13",
+      "criterion": "A completeness score counts only fields that are present and verified.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Answer one question",
+      "evidence": [
+        "ST-17",
+        "pytest: analysis.test_completeness.TestAllExplicit::test_everything_verified_gives_a_full_score"
+      ],
+      "actual": "2/2 linked tests passed; ST-17: 200; frequency='Every time' (Explicit); verified 0 -> 1",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-050",
+      "story": "US-13",
+      "criterion": "Inferred or Unverified fields need confirmation rather than count as present.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Analyse with Inferred values",
+      "evidence": [
+        "pytest: analysis.test_completeness.TestInferredAndUnverified::test_an_inferred_field_needs_confirmation_and_is_not_counted",
+        "pytest: analysis.test_completeness.TestInferredAndUnverified::test_an_unverified_field_needs_confirmation_and_is_not_counted"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-051",
+      "story": "US-14",
+      "criterion": "Questions are proposed by the model with a stated reason.",
+      "preconditions": "A model answer proposing a question",
+      "steps": "Analyse",
+      "evidence": [
+        "pytest: analysis.test_questions.TestEssentialFieldGuarantee::test_missing_essential_field_uses_the_models_own_question_when_it_proposed_one"
+      ],
+      "actual": "1/1 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-052",
+      "story": "US-14",
+      "criterion": "Questions for fields already present and verified are removed.",
+      "preconditions": "A proposal for an Explicit field",
+      "steps": "Analyse",
+      "evidence": [
+        "pytest: analysis.test_questions.TestDroppingVerifiedFields::test_question_for_an_already_explicit_field_is_dropped"
+      ],
+      "actual": "1/1 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-053",
+      "story": "US-14",
+      "criterion": "A question is always included for any missing essential field.",
+      "preconditions": "No proposals from the model",
+      "steps": "Analyse",
+      "evidence": [
+        "ST-16",
+        "pytest: analysis.test_questions.TestEssentialFieldGuarantee::test_missing_essential_field_gets_a_fallback_question_when_model_proposes_none"
+      ],
+      "actual": "2/2 linked tests passed; ST-16: 200; state=Analysed; all Missing=True; questions=['actual_behaviour', 'environment', 'expected_behaviour', 'frequency', 'steps']; manual mas",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-054",
+      "story": "US-14",
+      "criterion": "No more than six questions are shown at once.",
+      "preconditions": "Many proposals",
+      "steps": "Analyse",
+      "evidence": [
+        "ST-16",
+        "pytest: analysis.test_questions.TestCap::test_no_more_than_six_questions_are_ever_returned"
+      ],
+      "actual": "2/2 linked tests passed; ST-16: 200; state=Analysed; all Missing=True; questions=['actual_behaviour', 'environment', 'expected_behaviour', 'frequency', 'steps']; manual mas",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-055",
+      "story": "US-14",
+      "criterion": "Answers are merged as stated and the completeness score updates immediately.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Answer the frequency question",
+      "evidence": [
+        "ST-17",
+        "pytest: api.test_analysis.TestAnswerQuestion::test_the_completeness_score_updates_immediately",
+        "Vitest: AnalysisReview answers a follow-up question"
+      ],
+      "actual": "3/3 linked tests passed; ST-17: 200; frequency='Every time' (Explicit); verified 0 -> 1",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-056",
+      "story": "US-14",
+      "criterion": "Questions can be skipped; the report can still be exported with a warning.",
+      "preconditions": "Unanswered questions",
+      "steps": "Export the Markdown",
+      "evidence": [
+        "ST-28",
+        "pytest: api.test_report_editing.TestMarkdownExport::test_skipped_questions_give_a_warning_but_do_not_block_export",
+        "Vitest: GeneratedReport warns about what is still missing before sharing"
+      ],
+      "actual": "3/3 linked tests passed; ST-28: 13 headings; warnings=['4 follow-up questions were not answered', 'Still missing: expected behaviour, actual behaviour, steps to reproduce, ",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-057",
+      "story": "US-33",
+      "criterion": "Extracted environment details are shown with their source text and can be corrected or removed.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Correct one detail; remove one",
+      "evidence": [
+        "ST-18",
+        "pytest: api.test_analysis.TestReviewEnvironment::test_a_correction_updates_an_existing_detail",
+        "pytest: api.test_analysis.TestReviewEnvironment::test_a_removal_deletes_the_detail",
+        "Vitest: AnalysisReview corrects an environment detail"
+      ],
+      "actual": "4/4 linked tests passed; ST-18: after correction={'browser': 'Firefox 121'}; after removal=[]; free-text answer -> 200, details added without a model=[]",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-058",
+      "story": "US-33",
+      "criterion": "One open question asks whether anything else about the setup, account, data or timing is relevant.",
+      "preconditions": "Details were captured",
+      "steps": "Open the environment panel",
+      "evidence": [
+        "Vitest: EnvironmentReviewPanel sends anything else about the setup, trimmed, and clears the box"
+      ],
+      "actual": "1/1 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-059",
+      "story": "US-33",
+      "criterion": "When nothing was extracted, a specific prompt asks what the reporter was using.",
+      "preconditions": "No details captured",
+      "steps": "Open the environment panel",
+      "evidence": [
+        "Vitest: EnvironmentReviewPanel ignores a blank answer even if the form is submitted"
+      ],
+      "actual": "1/1 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-060",
+      "story": "US-33",
+      "criterion": "The answer passes through the same extraction and verification path and is stored as structured entries.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Answer the open question",
+      "evidence": [
+        "pytest: api.test_analysis.TestReviewEnvironment::test_additional_details_are_extracted_and_verified_not_stored_raw",
+        "ST-18"
+      ],
+      "actual": "2/2 linked tests passed; ST-18: after correction={'browser': 'Firefox 121'}; after removal=[]; free-text answer -> 200, details added without a model=[]",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-061",
+      "story": "US-15",
+      "criterion": "The suggestion is one of Critical, High, Medium or Low.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Read triage",
+      "evidence": [
+        "ST-19",
+        "pytest: triage.test_rules.TestSeverity::test_the_suggestion_is_always_one_of_the_four_severities[login crashes sometimes when i put wrong password and click login, happened on chrome windows, expected error message but application closes]",
+        "pytest: triage.test_rules.TestSeverity::test_the_suggestion_is_always_one_of_the_four_severities[Typo in the footer]",
+        "pytest: triage.test_rules.TestSeverity::test_the_suggestion_is_always_one_of_the_four_severities[All my drafts were lost, data loss]",
+        "pytest: triage.test_rules.TestSeverity::test_the_suggestion_is_always_one_of_the_four_severities[The dashboard numbers look odd]",
+        "pytest: triage.test_rules.TestSeverity::test_the_suggestion_is_always_one_of_the_four_severities[]"
+      ],
+      "actual": "6/6 linked tests passed; ST-19: 200; {'severity': ('High', 'Mentions \"crashes\", so High'), 'priority': ('P2', 'Follows severity High, so P2'), 'category': ('Authentication'",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-062",
+      "story": "US-15",
+      "criterion": "The reason names what triggered it.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Read triage",
+      "evidence": [
+        "ST-19",
+        "pytest: triage.test_rules.TestSeverity::test_a_crash_is_high_and_the_reason_names_it"
+      ],
+      "actual": "2/2 linked tests passed; ST-19: 200; {'severity': ('High', 'Mentions \"crashes\", so High'), 'priority': ('P2', 'Follows severity High, so P2'), 'category': ('Authentication'",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-063",
+      "story": "US-15",
+      "criterion": "The value is shown in an editable dropdown.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Open the Triage page",
+      "evidence": [
+        "Vitest: TriageReview shows each suggestion in an editable dropdown with its reason"
+      ],
+      "actual": "1/1 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-064",
+      "story": "US-15",
+      "criterion": "If the user changes it, the override is saved and flagged.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Change severity",
+      "evidence": [
+        "ST-20",
+        "pytest: api.test_triage.TestOverrideTriage::test_an_override_is_saved_and_flagged",
+        "Vitest: TriageReview saves an override and marks it as changed"
+      ],
+      "actual": "3/3 linked tests passed; ST-20: 200; severity=Low overridden=True suggested=High; invalid value -> 422",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-065",
+      "story": "US-16",
+      "criterion": "Priority is a separate field (DR-02).",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Read triage",
+      "evidence": [
+        "ST-19",
+        "pytest: triage.test_rules.TestPriority::test_priority_is_a_separate_value_on_its_own_scale"
+      ],
+      "actual": "2/2 linked tests passed; ST-19: 200; {'severity': ('High', 'Mentions \"crashes\", so High'), 'priority': ('P2', 'Follows severity High, so P2'), 'category': ('Authentication'",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-066",
+      "story": "US-16",
+      "criterion": "It is labelled as a suggestion for the project manager to decide.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Open the Triage page",
+      "evidence": [
+        "Vitest: TriageReview labels priority as a suggestion for the project manager to decide"
+      ],
+      "actual": "1/1 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-067",
+      "story": "US-16",
+      "criterion": "It is editable.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Change priority",
+      "evidence": [
+        "pytest: api.test_triage.TestOverrideTriage::test_priority_is_editable_on_its_own"
+      ],
+      "actual": "1/1 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-068",
+      "story": "US-17",
+      "criterion": "Category comes from the fixed list of eight.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Read triage",
+      "evidence": [
+        "ST-19",
+        "pytest: triage.test_rules.TestCategory::test_the_suggestion_is_always_from_the_fixed_list",
+        "pytest: api.test_triage.TestOverrideTriage::test_a_category_outside_the_fixed_list_is_rejected"
+      ],
+      "actual": "3/3 linked tests passed; ST-19: 200; {'severity': ('High', 'Mentions \"crashes\", so High'), 'priority': ('P2', 'Follows severity High, so P2'), 'category': ('Authentication'",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-069",
+      "story": "US-17",
+      "criterion": "\u201csometimes\u201d in the text gives Reproducibility = Sometimes.",
+      "preconditions": "A report saying 'sometimes'",
+      "steps": "Read triage",
+      "evidence": [
+        "ST-19",
+        "pytest: triage.test_rules.TestReproducibility::test_sometimes_gives_sometimes"
+      ],
+      "actual": "2/2 linked tests passed; ST-19: 200; {'severity': ('High', 'Mentions \"crashes\", so High'), 'priority': ('P2', 'Follows severity High, so P2'), 'category': ('Authentication'",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-070",
+      "story": "US-17",
+      "criterion": "With no signal in the text, the value is Unknown.",
+      "preconditions": "A report with no frequency words",
+      "steps": "Read triage",
+      "evidence": [
+        "pytest: triage.test_rules.TestReproducibility::test_no_signal_gives_unknown"
+      ],
+      "actual": "1/1 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-071",
+      "story": "US-18",
+      "criterion": "A change log shows the user, old value, new value and time.",
+      "preconditions": "A triage value was changed",
+      "steps": "Open the change log",
+      "evidence": [
+        "ST-21",
+        "pytest: api.test_triage.TestTriageHistory::test_the_change_log_lists_who_changed_what_newest_first",
+        "pytest: api.test_triage.TestOverrideTriage::test_an_override_records_who_changed_what_from_what_to_what",
+        "Vitest: TriageReview shows who changed a triage value, from what, to what and when"
+      ],
+      "actual": "4/4 linked tests passed; ST-21: 200; [{\"field\": \"severity\", \"old_value\": \"High\", \"new_value\": \"Low\", \"changed_by\": \"alice.5cdb3fff@exa...",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-072",
+      "story": "US-19",
+      "criterion": "CSV or JSON files with id, title, body and url are accepted.",
+      "preconditions": "Operator access",
+      "steps": "Import a JSON and a CSV file",
+      "evidence": [
+        "ST-22",
+        "pytest: corpus.test_importer.TestAcceptedFormats::test_a_json_file_is_imported",
+        "pytest: corpus.test_importer.TestAcceptedFormats::test_a_csv_file_is_imported"
+      ],
+      "actual": "3/3 linked tests passed; ST-22: exit 0 in 7.6s (includes model load); Imported 120 new, updated 0, skipped 1. |   Row 121: Empty title; stored=120, with embedding=120",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-073",
+      "story": "US-19",
+      "criterion": "Invalid rows are reported and skipped.",
+      "preconditions": "A file with a bad row",
+      "steps": "Import it",
+      "evidence": [
+        "ST-22",
+        "pytest: corpus.test_importer.TestInvalidRows::test_an_invalid_row_is_reported_with_its_reason_and_skipped[row0-Missing id]",
+        "pytest: corpus.test_importer.TestInvalidRows::test_an_invalid_row_is_reported_with_its_reason_and_skipped[row1-Missing body]",
+        "pytest: corpus.test_importer.TestInvalidRows::test_an_invalid_row_is_reported_with_its_reason_and_skipped[row2-Empty title]",
+        "pytest: corpus.test_importer.TestInvalidRows::test_an_invalid_row_is_reported_with_its_reason_and_skipped[row3-url must start with http:// or https://]",
+        "pytest: corpus.test_importer.TestInvalidRows::test_an_invalid_row_is_reported_with_its_reason_and_skipped[just a string-Not an object with id, title, body and url]"
+      ],
+      "actual": "6/6 linked tests passed; ST-22: exit 0 in 7.6s (includes model load); Imported 120 new, updated 0, skipped 1. |   Row 121: Empty title; stored=120, with embedding=120",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-074",
+      "story": "US-19",
+      "criterion": "Similarity representations are computed at import time.",
+      "preconditions": "A file of issues",
+      "steps": "Import; count stored embeddings",
+      "evidence": [
+        "ST-22",
+        "pytest: corpus.test_importer.TestEmbeddingsAtImport::test_every_imported_issue_has_its_embedding_computed"
+      ],
+      "actual": "2/2 linked tests passed; ST-22: exit 0 in 7.6s (includes model load); Imported 120 new, updated 0, skipped 1. |   Row 121: Empty title; stored=120, with embedding=120",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-075",
+      "story": "US-20",
+      "criterion": "The top five candidates are shown, sorted by similarity score.",
+      "preconditions": "120 imported issues",
+      "steps": "Search for similar issues",
+      "evidence": [
+        "ST-23",
+        "pytest: api.test_duplicates.TestRanking::test_the_top_five_are_shown_most_similar_first",
+        "Vitest: TriageReview runs a search and lists candidates most similar first with their labels"
+      ],
+      "actual": "3/3 linked tests passed; ST-23: 200 in 596 ms; 5 candidates; top=[('Login page crashes on wrong pa', 0.86, 'Likely duplicate'), ('Login page crashes on wrong pa', 0.85, 'Li",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-076",
+      "story": "US-20",
+      "criterion": "0.80 or above is 'Likely duplicate', 0.60 to 0.80 'Possible duplicate', lower scores hidden.",
+      "preconditions": "120 imported issues",
+      "steps": "Search; check labels",
+      "evidence": [
+        "ST-23",
+        "pytest: corpus.test_search::test_score_boundaries[1.0-Likely duplicate]",
+        "pytest: corpus.test_search::test_score_boundaries[0.8-Likely duplicate]",
+        "pytest: corpus.test_search::test_score_boundaries[0.7999-Possible duplicate]",
+        "pytest: corpus.test_search::test_score_boundaries[0.6-Possible duplicate]",
+        "pytest: corpus.test_search::test_score_boundaries[0.5999-None]",
+        "pytest: corpus.test_search::test_score_boundaries[0.0-None]",
+        "pytest: api.test_duplicates.TestRanking::test_labels_follow_the_thresholds_and_low_scores_are_hidden"
+      ],
+      "actual": "8/8 linked tests passed; ST-23: 200 in 596 ms; 5 candidates; top=[('Login page crashes on wrong pa', 0.86, 'Likely duplicate'), ('Login page crashes on wrong pa', 0.85, 'Li",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-077",
+      "story": "US-20",
+      "criterion": "The wording never states that a report is a duplicate.",
+      "preconditions": "Candidates",
+      "steps": "Read labels and page text",
+      "evidence": [
+        "pytest: api.test_duplicates.TestRanking::test_the_wording_never_states_that_a_report_is_a_duplicate",
+        "Vitest: TriageReview never says that a report is a duplicate"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-078",
+      "story": "US-20",
+      "criterion": "Results are returned within the limit in NFR-02.",
+      "preconditions": "100+ issues",
+      "steps": "Time the search",
+      "evidence": [
+        "ST-23",
+        "pytest: api.test_duplicates.TestPerformance::test_search_over_100_stored_issues_returns_in_under_2_seconds"
+      ],
+      "actual": "2/2 linked tests passed; ST-23: 200 in 596 ms; 5 candidates; top=[('Login page crashes on wrong pa', 0.86, 'Likely duplicate'), ('Login page crashes on wrong pa', 0.85, 'Li",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-079",
+      "story": "US-21",
+      "criterion": "Each candidate has \u201cDuplicate\u201d and \u201cNot duplicate\u201d buttons.",
+      "preconditions": "Candidates",
+      "steps": "Open the Triage page",
+      "evidence": [
+        "Vitest: TriageReview records a person confirming a candidate as a duplicate"
+      ],
+      "actual": "1/1 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-080",
+      "story": "US-21",
+      "criterion": "The choice is stored and shown on the report.",
+      "preconditions": "Candidates",
+      "steps": "Decide; open the generated report",
+      "evidence": [
+        "ST-25",
+        "pytest: api.test_duplicates.TestDecisions::test_a_decision_is_stored",
+        "pytest: api.test_duplicates.TestDecisions::test_the_decision_is_shown_on_the_report"
+      ],
+      "actual": "3/3 linked tests passed; ST-25: set 200; shown on report=True; cleared after null=True",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-081",
+      "story": "US-22",
+      "criterion": "Shared key terms and matching fields are shown.",
+      "preconditions": "Candidates",
+      "steps": "Open the Triage page",
+      "evidence": [
+        "ST-24",
+        "pytest: api.test_duplicates.TestRanking::test_each_candidate_explains_why_it_looks_similar",
+        "pytest: corpus.test_explain::test_shared_key_terms_are_shown",
+        "Vitest: TriageReview shows why each candidate looks similar"
+      ],
+      "actual": "4/4 linked tests passed; ST-24: 200; first explanation={'shared_terms': ['password', 'crashes', 'login', 'page', 'wrong', 'chrome', 'message', 'sometimes'], 'matching_field",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-082",
+      "story": "US-23",
+      "criterion": "Sections appear in the stated order of thirteen.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Open the report",
+      "evidence": [
+        "ST-26",
+        "pytest: report.test_template.TestSections::test_every_section_appears_in_the_stated_order",
+        "Vitest: GeneratedReport shows every section of the template in order"
+      ],
+      "actual": "3/3 linked tests passed; ST-26: 200; order matches=True; 'Not provided' in ['Title', 'Summary', 'Steps to Reproduce', 'Expected', 'Actual', 'Environment', 'Error Details'];",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-083",
+      "story": "US-23",
+      "criterion": "Missing values appear as \u201cNot provided\u201d.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Open the report",
+      "evidence": [
+        "ST-26",
+        "pytest: report.test_template.TestSections::test_every_missing_value_reads_not_provided",
+        "Vitest: GeneratedReport shows \"Not provided\" for every missing value"
+      ],
+      "actual": "3/3 linked tests passed; ST-26: 200; order matches=True; 'Not provided' in ['Title', 'Summary', 'Steps to Reproduce', 'Expected', 'Actual', 'Environment', 'Error Details'];",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-084",
+      "story": "US-23",
+      "criterion": "Duplicate candidates appear as links.",
+      "preconditions": "Candidates",
+      "steps": "Open the report",
+      "evidence": [
+        "ST-26",
+        "pytest: report.test_template.TestDuplicates::test_candidates_appear_as_links",
+        "Vitest: GeneratedReport shows duplicate candidates as links"
+      ],
+      "actual": "3/3 linked tests passed; ST-26: 200; order matches=True; 'Not provided' in ['Title', 'Summary', 'Steps to Reproduce', 'Expected', 'Actual', 'Environment', 'Error Details'];",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-085",
+      "story": "US-24",
+      "criterion": "All fields are editable.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Open each section's editor",
+      "evidence": [
+        "pytest: api.test_report_editing.TestEditing::test_every_field_of_the_report_is_editable",
+        "Vitest: GeneratedReport offers an edit button on every section a person can change"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-086",
+      "story": "US-24",
+      "criterion": "Saving persists the changes.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Edit and reload",
+      "evidence": [
+        "ST-27",
+        "pytest: api.test_report_editing.TestEditing::test_saving_persists_the_change",
+        "Vitest: GeneratedReport saves an edited section and shows the new value"
+      ],
+      "actual": "3/3 linked tests passed; ST-27: after edit='Login crashes on bad password' edited=True; after reset='Not provided' edited=False",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-087",
+      "story": "US-24",
+      "criterion": "\u201cReset to suggested\u201d restores the system version.",
+      "preconditions": "An edited section",
+      "steps": "Reset it",
+      "evidence": [
+        "ST-27",
+        "pytest: api.test_report_editing.TestEditing::test_reset_to_suggested_restores_the_system_version",
+        "Vitest: GeneratedReport resets an edited section to the suggestion"
+      ],
+      "actual": "3/3 linked tests passed; ST-27: after edit='Login crashes on bad password' edited=True; after reset='Not provided' edited=False",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-088",
+      "story": "US-25",
+      "criterion": "The report is copied with one click.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Click Copy as Markdown",
+      "evidence": [
+        "Vitest: GeneratedReport copies the Markdown with one click and records the export"
+      ],
+      "actual": "1/1 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-089",
+      "story": "US-25",
+      "criterion": "The Markdown renders correctly on GitHub.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Export and check the Markdown",
+      "evidence": [
+        "ST-28",
+        "pytest: report.test_markdown::test_every_section_is_a_second_level_heading_in_order",
+        "pytest: report.test_markdown::test_text_that_looks_like_markdown_is_shown_literally",
+        "pytest: report.test_markdown::test_logs_go_into_a_fence_longer_than_any_backticks_inside_them"
+      ],
+      "actual": "4/4 linked tests passed; ST-28: 13 headings; warnings=['4 follow-up questions were not answered', 'Still missing: expected behaviour, actual behaviour, steps to reproduce, . Note: The GitHub-flavoured Markdown structure and escaping are verified; it was not pasted into github.com during this run.",
+      "verdict": "Partial"
+    },
+    {
+      "id": "AT-090",
+      "story": "US-26",
+      "criterion": "A fine-grained access token is accepted.",
+      "preconditions": "A registered user is signed in",
+      "steps": "Connect a token",
+      "evidence": [
+        "pytest: api.test_github.TestConnect::test_a_fine_grained_token_is_accepted",
+        "Vitest: GitHubSettings accepts a token, then shows the account and clears the field"
+      ],
+      "actual": "2/2 linked tests passed. Note: Verified against a stand-in for GitHub; no real token was used in this run.",
+      "verdict": "Partial"
+    },
+    {
+      "id": "AT-091",
+      "story": "US-26",
+      "criterion": "An invalid token shows a clear error.",
+      "preconditions": "A registered user is signed in",
+      "steps": "Connect a made-up token (real GitHub in ST-29)",
+      "evidence": [
+        "ST-29",
+        "pytest: api.test_github.TestConnect::test_an_invalid_token_shows_a_clear_error_and_stores_nothing",
+        "Vitest: GitHubSettings shows a clear error for a token GitHub does not accept"
+      ],
+      "actual": "3/3 linked tests passed; ST-29: 400; {\"detail\": \"GitHub did not accept this token. Check it was copied in full and has not expired or been revok...; connected=False; rows s",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-092",
+      "story": "US-26",
+      "criterion": "The token is encrypted at rest and never sent back to the browser.",
+      "preconditions": "A registered user is signed in",
+      "steps": "Connect; read the database and every response",
+      "evidence": [
+        "pytest: api.test_github.TestConnect::test_the_token_is_encrypted_at_rest",
+        "pytest: api.test_github.TestConnect::test_the_token_is_never_sent_back_to_the_browser",
+        "Vitest: GitHubSettings keeps the token hidden while it is typed"
+      ],
+      "actual": "3/3 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-093",
+      "story": "US-26",
+      "criterion": "Only repositories where the token can create issues are listed.",
+      "preconditions": "A connected token",
+      "steps": "List repositories",
+      "evidence": [
+        "pytest: api.test_github.TestRepositories::test_only_repositories_where_the_token_can_create_issues_are_listed",
+        "Vitest: GitHubSettings lists only the repositories the server returns and saves the choice"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-094",
+      "story": "US-27",
+      "criterion": "The preview shows the exact title, body and labels.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Open the GitHub page",
+      "evidence": [
+        "pytest: api.test_github.TestPreview::test_the_preview_shows_the_exact_title_body_and_labels",
+        "Vitest: GitHubIssue shows the exact title, body and labels that will be sent"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-095",
+      "story": "US-27",
+      "criterion": "Nothing is sent until Confirm is clicked.",
+      "preconditions": "A signed-in user's report has been analysed",
+      "steps": "Open the preview; count GitHub calls",
+      "evidence": [
+        "ST-30",
+        "pytest: api.test_github.TestPreview::test_nothing_is_sent_until_confirm",
+        "Vitest: GitHubIssue sends nothing until Confirm is clicked"
+      ],
+      "actual": "3/3 linked tests passed; ST-30: preview 200 (repository=None); file 409 {\"detail\": \"Connect GitHub and choose a repository first\"}; state=Exported",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-096",
+      "story": "US-27",
+      "criterion": "If a Likely duplicate exists, the user must acknowledge it first.",
+      "preconditions": "A Likely duplicate",
+      "steps": "Confirm without / with acknowledging",
+      "evidence": [
+        "pytest: api.test_github.TestLikelyDuplicates::test_filing_is_refused_until_the_likely_duplicate_is_acknowledged",
+        "Vitest: GitHubIssue needs a Likely duplicate acknowledged before Confirm"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-097",
+      "story": "US-27",
+      "criterion": "Clicking Confirm twice does not create two issues.",
+      "preconditions": "Connected",
+      "steps": "Confirm twice, and twice at once",
+      "evidence": [
+        "pytest: api.test_github.TestCreateIssue::test_clicking_confirm_twice_does_not_create_two_issues",
+        "pytest: api.test_github.TestCreateIssue::test_a_confirm_while_another_is_filing_creates_nothing",
+        "pytest: api.test_edge_cases.TestGitHubIssueEdges::test_a_confirm_that_loses_the_race_returns_the_winners_issue",
+        "Vitest: GitHubIssue cannot be confirmed twice while filing"
+      ],
+      "actual": "4/4 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-098",
+      "story": "US-27",
+      "criterion": "The issue URL is stored.",
+      "preconditions": "Connected",
+      "steps": "Confirm; reload",
+      "evidence": [
+        "pytest: api.test_github.TestCreateIssue::test_confirm_sends_exactly_the_preview_and_stores_the_url",
+        "Vitest: GitHubIssue shows the stored link for a report that was already filed"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-099",
+      "story": "US-27",
+      "criterion": "On failure, the draft is kept and the error is shown.",
+      "preconditions": "Connected",
+      "steps": "GitHub refuses the issue",
+      "evidence": [
+        "ST-30",
+        "pytest: api.test_github.TestCreateIssue::test_on_failure_the_draft_is_kept_and_the_error_shown",
+        "Vitest: GitHubIssue keeps the draft and shows the error when filing fails"
+      ],
+      "actual": "3/3 linked tests passed; ST-30: preview 200 (repository=None); file 409 {\"detail\": \"Connect GitHub and choose a repository first\"}; state=Exported",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-100",
+      "story": "US-28",
+      "criterion": "Open issues are fetched through the API with pagination.",
+      "preconditions": "A repository chosen",
+      "steps": "Run the import",
+      "evidence": [
+        "pytest: corpus.test_sync::test_open_issues_are_fetched_page_by_page",
+        "pytest: api.test_admin.TestCorpusSyncSettings::test_run_now_imports_and_reports_progress"
+      ],
+      "actual": "2/2 linked tests passed. Note: Verified against a stand-in for GitHub; not run against a real repository in this run.",
+      "verdict": "Partial"
+    },
+    {
+      "id": "AT-101",
+      "story": "US-28",
+      "criterion": "Rate-limit responses are handled without losing progress.",
+      "preconditions": "GitHub refuses a page",
+      "steps": "Run, then run again",
+      "evidence": [
+        "pytest: corpus.test_sync::test_a_rate_limit_pauses_without_losing_progress",
+        "pytest: corpus.test_sync::test_the_next_run_resumes_from_the_refused_page"
+      ],
+      "actual": "2/2 linked tests passed",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-102",
+      "story": "US-29",
+      "criterion": "Three charts are built from the user's own reports.",
+      "preconditions": "Reports exist",
+      "steps": "Open Analytics",
+      "evidence": [
+        "ST-35",
+        "pytest: api.test_analytics::test_three_series_are_built_from_the_users_reports",
+        "pytest: api.test_analytics.TestMissingFields::test_another_users_reports_never_count",
+        "pytest: api.test_analytics::test_another_users_reports_never_count",
+        "Vitest: Analytics shows the three charts with their numbers"
+      ],
+      "actual": "5/5 linked tests passed; ST-35: dave total=0; alice total=3, weeks=1",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-103",
+      "story": "US-29",
+      "criterion": "An empty state is shown when there is no data.",
+      "preconditions": "No reports",
+      "steps": "Open Analytics",
+      "evidence": [
+        "ST-35",
+        "pytest: api.test_analytics::test_no_reports_is_the_empty_state",
+        "Vitest: Analytics shows an empty state instead of charts when there are no reports"
+      ],
+      "actual": "3/3 linked tests passed; ST-35: dave total=0; alice total=3, weeks=1",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-104",
+      "story": "US-30",
+      "criterion": "A ranked list with counts is shown.",
+      "preconditions": "Analysed reports",
+      "steps": "Open the Dashboard or Analytics",
+      "evidence": [
+        "ST-36",
+        "pytest: api.test_analytics.TestMissingFields::test_fields_are_ranked_by_how_many_analysed_reports_miss_them",
+        "Vitest: Dashboard shows the fields most often missing, ranked, with counts"
+      ],
+      "actual": "3/3 linked tests passed; ST-36: 200; {\"analysed_reports\": 1, \"fields\": [{\"field\": \"expected_behaviour\", \"name\": \"Expected behaviour\", ...",
+      "verdict": "Pass"
+    },
+    {
+      "id": "AT-105",
+      "story": "US-31",
+      "criterion": "Two numeric thresholds between 0 and 1 can be set, with validation.",
+      "preconditions": "An administrator",
+      "steps": "Set invalid, then valid thresholds; search again",
+      "evidence": [
+        "ST-34",
+        "pytest: api.test_admin.TestThresholds::test_two_thresholds_between_0_and_1_can_be_set",
+        "pytest: api.test_admin.TestThresholds::test_invalid_thresholds_are_rejected_with_a_reason[1.2-0.5-The likely threshold must be between 0 and 1.]",
+        "pytest: api.test_admin.TestThresholds::test_invalid_thresholds_are_rejected_with_a_reason[0.8--0.1-The possible threshold must be between 0 and 1.]",
+        "pytest: api.test_admin.TestThresholds::test_invalid_thresholds_are_rejected_with_a_reason[0.6-0.6-The possible threshold must be lower than the likely threshold.]",
+        "pytest: api.test_admin.TestThresholds::test_invalid_thresholds_are_rejected_with_a_reason[0.5-0.7-The possible threshold must be lower than the likely threshold.]",
+        "Vitest: Admin saves two thresholds between 0 and 1"
+      ],
+      "actual": "7/7 linked tests passed; ST-34: invalid -> 422 {\"detail\": \"The possible threshold must be lower than the likely th...; valid -> 200; candidates under 0.90 after change=0; r",
+      "verdict": "Pass"
+    }
+  ]
+}

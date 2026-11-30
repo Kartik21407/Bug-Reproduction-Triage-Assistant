@@ -1,0 +1,2628 @@
+{
+ "numTotalTestSuites": 76,
+ "numPassedTestSuites": 76,
+ "numFailedTestSuites": 0,
+ "numPendingTestSuites": 0,
+ "numTotalTests": 213,
+ "numPassedTests": 213,
+ "numFailedTests": 0,
+ "numPendingTests": 0,
+ "numTodoTests": 0,
+ "snapshot": {
+  "added": 0,
+  "failure": false,
+  "filesAdded": 0,
+  "filesRemoved": 0,
+  "filesRemovedList": [],
+  "filesUnmatched": 0,
+  "filesUpdated": 0,
+  "matched": 0,
+  "total": 0,
+  "unchecked": 0,
+  "uncheckedKeysByFile": [],
+  "unmatched": 0,
+  "updated": 0,
+  "didUpdate": false
+ },
+ "startTime": 1796057820865,
+ "success": true,
+ "testResults": [
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "ReportDetail frontend tests"
+     ],
+     "fullName": "ReportDetail frontend tests runs the frontend test suite",
+     "status": "passed",
+     "title": "runs the frontend test suite",
+     "duration": 1.4687999999996464,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057836704,
+   "endTime": 1796057836705.4688,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/ReportDetail.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "main.tsx"
+     ],
+     "fullName": "main.tsx mounts the app into #root in strict mode",
+     "status": "passed",
+     "title": "mounts the app into #root in strict mode",
+     "duration": 246.64310000000023,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "App"
+     ],
+     "fullName": "App sends a visitor with no session to the welcome page",
+     "status": "passed",
+     "title": "sends a visitor with no session to the welcome page",
+     "duration": 244.23250000000007,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "queryClient"
+     ],
+     "fullName": "queryClient never retries an ended session",
+     "status": "passed",
+     "title": "never retries an ended session",
+     "duration": 0.5866000000005442,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "queryClient"
+     ],
+     "fullName": "queryClient retries any other failure once",
+     "status": "passed",
+     "title": "retries any other failure once",
+     "duration": 0.48439999999936845,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "queryClient"
+     ],
+     "fullName": "queryClient never retries a mutation",
+     "status": "passed",
+     "title": "never retries a mutation",
+     "duration": 0.3397000000004482,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "api"
+     ],
+     "fullName": "api uses the first validation message from a 422",
+     "status": "passed",
+     "title": "uses the first validation message from a 422",
+     "duration": 1.1454000000012456,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "api"
+     ],
+     "fullName": "api falls back to the status text for an empty validation list",
+     "status": "passed",
+     "title": "falls back to the status text for an empty validation list",
+     "duration": 0.8606999999992695,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "api"
+     ],
+     "fullName": "api falls back to the status text for a body without detail",
+     "status": "passed",
+     "title": "falls back to the status text for a body without detail",
+     "duration": 0.690599999999904,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "api"
+     ],
+     "fullName": "api falls back to the status text for a body that is not JSON",
+     "status": "passed",
+     "title": "falls back to the status text for a body that is not JSON",
+     "duration": 0.9048000000002503,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "api"
+     ],
+     "fullName": "api returns nothing for a 204",
+     "status": "passed",
+     "title": "returns nothing for a 204",
+     "duration": 1.921199999998862,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "api"
+     ],
+     "fullName": "api sends no body for a PATCH or PUT without one, and JSON when given one",
+     "status": "passed",
+     "title": "sends no body for a PATCH or PUT without one, and JSON when given one",
+     "duration": 13.430299999999988,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "useCurrentUser"
+     ],
+     "fullName": "useCurrentUser treats a failure other than 401 as a real error",
+     "status": "passed",
+     "title": "treats a failure other than 401 as a real error",
+     "duration": 80.64429999999993,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "AdminRoute"
+     ],
+     "fullName": "AdminRoute shows the admin page to an administrator",
+     "status": "passed",
+     "title": "shows the admin page to an administrator",
+     "duration": 11.052099999998973,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057829003,
+   "endTime": 1796057829607.052,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/app/Core.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "Admin, edge paths"
+     ],
+     "fullName": "Admin, edge paths shows the server\u2019s reason when accounts cannot be loaded",
+     "status": "passed",
+     "title": "shows the server\u2019s reason when accounts cannot be loaded",
+     "duration": 122.26419999999962,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Admin, edge paths"
+     ],
+     "fullName": "Admin, edge paths falls back to its own words when a section fails before reaching the server",
+     "status": "passed",
+     "title": "falls back to its own words when a section fails before reaching the server",
+     "duration": 378.1855999999998,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Admin, edge paths"
+     ],
+     "fullName": "Admin, edge paths reactivates a deactivated account, and says when that fails",
+     "status": "passed",
+     "title": "reactivates a deactivated account, and says when that fails",
+     "duration": 117.75590000000011,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Admin, edge paths"
+     ],
+     "fullName": "Admin, edge paths resets customised thresholds to the defaults",
+     "status": "passed",
+     "title": "resets customised thresholds to the defaults",
+     "duration": 82.13679999999931,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Admin, edge paths"
+     ],
+     "fullName": "Admin, edge paths says the automatic import is off when no repository is set",
+     "status": "passed",
+     "title": "says the automatic import is off when no repository is set",
+     "duration": 42.69260000000031,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Admin, edge paths"
+     ],
+     "fullName": "Admin, edge paths shows an import with no recorded run, with the schedule off",
+     "status": "passed",
+     "title": "shows an import with no recorded run, with the schedule off",
+     "duration": 42.04190000000017,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Admin, edge paths"
+     ],
+     "fullName": "Admin, edge paths shows an import that is running, and the message of its last run",
+     "status": "passed",
+     "title": "shows an import that is running, and the message of its last run",
+     "duration": 42.469200000000455,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Admin, edge paths"
+     ],
+     "fullName": "Admin, edge paths keeps polling while the stored state says an import is running",
+     "status": "passed",
+     "title": "keeps polling while the stored state says an import is running",
+     "duration": 3079.8521,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057827201,
+   "endTime": 1796057831108.852,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/Admin.edges.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "Admin"
+     ],
+     "fullName": "Admin deactivates another account",
+     "status": "passed",
+     "title": "deactivates another account",
+     "duration": 361.0590000000002,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Admin"
+     ],
+     "fullName": "Admin offers no way to deactivate your own account",
+     "status": "passed",
+     "title": "offers no way to deactivate your own account",
+     "duration": 53.82830000000013,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Admin"
+     ],
+     "fullName": "Admin saves two thresholds between 0 and 1",
+     "status": "passed",
+     "title": "saves two thresholds between 0 and 1",
+     "duration": 327.2424000000001,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Admin"
+     ],
+     "fullName": "Admin shows the server's reason when thresholds are invalid",
+     "status": "passed",
+     "title": "shows the server's reason when thresholds are invalid",
+     "duration": 282.5827999999992,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Admin"
+     ],
+     "fullName": "Admin refuses an empty threshold before sending anything",
+     "status": "passed",
+     "title": "refuses an empty threshold before sending anything",
+     "duration": 111.7528999999995,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Admin"
+     ],
+     "fullName": "Admin shows the import progress and starts an import on request",
+     "status": "passed",
+     "title": "shows the import progress and starts an import on request",
+     "duration": 98.98899999999958,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Admin"
+     ],
+     "fullName": "Admin saves the repository to import from",
+     "status": "passed",
+     "title": "saves the repository to import from",
+     "duration": 390.3915999999999,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057827080,
+   "endTime": 1796057828706.3916,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/Admin.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "AnalysisReview, edge paths"
+     ],
+     "fullName": "AnalysisReview, edge paths says the analysis could not be loaded when it fails",
+     "status": "passed",
+     "title": "says the analysis could not be loaded when it fails",
+     "duration": 104.75880000000006,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "AnalysisReview, edge paths"
+     ],
+     "fullName": "AnalysisReview, edge paths cannot load an analysis without a report id in the address",
+     "status": "passed",
+     "title": "cannot load an analysis without a report id in the address",
+     "duration": 20.778800000000047,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "AnalysisReview, edge paths"
+     ],
+     "fullName": "AnalysisReview, edge paths shows error messages and what is still missing",
+     "status": "passed",
+     "title": "shows error messages and what is still missing",
+     "duration": 52.00469999999996,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "AnalysisReview, edge paths"
+     ],
+     "fullName": "AnalysisReview, edge paths highlights an error message in the original text, then clears it",
+     "status": "passed",
+     "title": "highlights an error message in the original text, then clears it",
+     "duration": 309.60300000000007,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "AnalysisReview, edge paths"
+     ],
+     "fullName": "AnalysisReview, edge paths removes a detail and adds anything else about the setup",
+     "status": "passed",
+     "title": "removes a detail and adds anything else about the setup",
+     "duration": 423.8777,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057833311,
+   "endTime": 1796057834222.8777,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/AnalysisReview.edges.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "AnalysisReview"
+     ],
+     "fullName": "AnalysisReview points to masking review when the report has never been analysed",
+     "status": "passed",
+     "title": "points to masking review when the report has never been analysed",
+     "duration": 141.93089999999938,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "AnalysisReview"
+     ],
+     "fullName": "AnalysisReview shows extracted fields with their labels",
+     "status": "passed",
+     "title": "shows extracted fields with their labels",
+     "duration": 42.59970000000067,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "AnalysisReview"
+     ],
+     "fullName": "AnalysisReview shows a review warning when more than seven steps were extracted",
+     "status": "passed",
+     "title": "shows a review warning when more than seven steps were extracted",
+     "duration": 36.22159999999985,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "AnalysisReview"
+     ],
+     "fullName": "AnalysisReview highlights the source text when View source is clicked",
+     "status": "passed",
+     "title": "highlights the source text when View source is clicked",
+     "duration": 172.41339999999946,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "AnalysisReview"
+     ],
+     "fullName": "AnalysisReview answers a follow-up question",
+     "status": "passed",
+     "title": "answers a follow-up question",
+     "duration": 285.8941999999997,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "AnalysisReview"
+     ],
+     "fullName": "AnalysisReview shows an already-answered question as answered, not as a form",
+     "status": "passed",
+     "title": "shows an already-answered question as answered, not as a form",
+     "duration": 26.557600000000093,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "AnalysisReview"
+     ],
+     "fullName": "AnalysisReview corrects an environment detail",
+     "status": "passed",
+     "title": "corrects an environment detail",
+     "duration": 327.60060000000067,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "AnalysisReview"
+     ],
+     "fullName": "AnalysisReview shows a not-found message for a 404",
+     "status": "passed",
+     "title": "shows a not-found message for a 404",
+     "duration": 11.282000000000153,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057827087,
+   "endTime": 1796057828132.282,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/AnalysisReview.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "Analytics"
+     ],
+     "fullName": "Analytics shows the three charts with their numbers",
+     "status": "passed",
+     "title": "shows the three charts with their numbers",
+     "duration": 151.96100000000024,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Analytics"
+     ],
+     "fullName": "Analytics shows an empty state instead of charts when there are no reports",
+     "status": "passed",
+     "title": "shows an empty state instead of charts when there are no reports",
+     "duration": 30.493800000000192,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Analytics"
+     ],
+     "fullName": "Analytics asks for the signed-in user's own numbers only",
+     "status": "passed",
+     "title": "asks for the signed-in user's own numbers only",
+     "duration": 23.533400000000256,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057836872,
+   "endTime": 1796057837077.5334,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/Analytics.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "Signed-in shell"
+     ],
+     "fullName": "Signed-in shell shows the navigation and the signed-in user",
+     "status": "passed",
+     "title": "shows the navigation and the signed-in user",
+     "duration": 310.34310000000005,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Signed-in shell"
+     ],
+     "fullName": "Signed-in shell hides the Admin link from an ordinary user",
+     "status": "passed",
+     "title": "hides the Admin link from an ordinary user",
+     "duration": 153.08749999999964,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Signed-in shell"
+     ],
+     "fullName": "Signed-in shell shows the Admin link to an administrator",
+     "status": "passed",
+     "title": "shows the Admin link to an administrator",
+     "duration": 76.76119999999992,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Signed-in shell"
+     ],
+     "fullName": "Signed-in shell sends an ordinary user away from the admin page",
+     "status": "passed",
+     "title": "sends an ordinary user away from the admin page",
+     "duration": 147.21120000000064,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Signed-in shell"
+     ],
+     "fullName": "Signed-in shell sends a visitor from / to the landing page",
+     "status": "passed",
+     "title": "sends a visitor from / to the landing page",
+     "duration": 48.45750000000044,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Signed-in shell"
+     ],
+     "fullName": "Signed-in shell sends a visitor from a private page to sign in",
+     "status": "passed",
+     "title": "sends a visitor from a private page to sign in",
+     "duration": 68.13270000000011,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Signed-in shell"
+     ],
+     "fullName": "Signed-in shell signs out and returns to the landing page",
+     "status": "passed",
+     "title": "signs out and returns to the landing page",
+     "duration": 212.72689999999966,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057833696,
+   "endTime": 1796057834712.7268,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/AppShell.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "Dashboard"
+     ],
+     "fullName": "Dashboard counts the reports by where they stand",
+     "status": "passed",
+     "title": "counts the reports by where they stand",
+     "duration": 211.48960000000034,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Dashboard"
+     ],
+     "fullName": "Dashboard lists the most recent reports as links with their status",
+     "status": "passed",
+     "title": "lists the most recent reports as links with their status",
+     "duration": 97.88709999999992,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Dashboard"
+     ],
+     "fullName": "Dashboard greets a new user with a way to submit their first report",
+     "status": "passed",
+     "title": "greets a new user with a way to submit their first report",
+     "duration": 69.13130000000001,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Dashboard"
+     ],
+     "fullName": "Dashboard shows the fields most often missing, ranked, with counts",
+     "status": "passed",
+     "title": "shows the fields most often missing, ranked, with counts",
+     "duration": 49.41010000000006,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057832198,
+   "endTime": 1796057832626.4102,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/Dashboard.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "GeneratedReport, edge paths"
+     ],
+     "fullName": "GeneratedReport, edge paths says the report was not found for a 404",
+     "status": "passed",
+     "title": "says the report was not found for a 404",
+     "duration": 65.42579999999998,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport, edge paths"
+     ],
+     "fullName": "GeneratedReport, edge paths says the report could not be loaded for any other failure",
+     "status": "passed",
+     "title": "says the report could not be loaded for any other failure",
+     "duration": 35.218799999999646,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport, edge paths"
+     ],
+     "fullName": "GeneratedReport, edge paths cannot load a report without an id in the address",
+     "status": "passed",
+     "title": "cannot load a report without an id in the address",
+     "duration": 7.966899999999441,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport, edge paths"
+     ],
+     "fullName": "GeneratedReport, edge paths says the report could not be built when the template fails",
+     "status": "passed",
+     "title": "says the report could not be built when the template fails",
+     "duration": 46.29370000000017,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport, edge paths"
+     ],
+     "fullName": "GeneratedReport, edge paths lays out logs, links, numbered steps and notes",
+     "status": "passed",
+     "title": "lays out logs, links, numbered steps and notes",
+     "duration": 133.71250000000055,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport, edge paths"
+     ],
+     "fullName": "GeneratedReport, edge paths saves a triage value chosen from the report and closes the editor",
+     "status": "passed",
+     "title": "saves a triage value chosen from the report and closes the editor",
+     "duration": 299.52880000000005,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport, edge paths"
+     ],
+     "fullName": "GeneratedReport, edge paths resets a changed triage value to its suggestion",
+     "status": "passed",
+     "title": "resets a changed triage value to its suggestion",
+     "duration": 83.77699999999913,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport, edge paths"
+     ],
+     "fullName": "GeneratedReport, edge paths resets a triage section through the report when triage has not loaded",
+     "status": "passed",
+     "title": "resets a triage section through the report when triage has not loaded",
+     "duration": 98.08590000000004,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport, edge paths"
+     ],
+     "fullName": "GeneratedReport, edge paths says a change could not be saved",
+     "status": "passed",
+     "title": "says a change could not be saved",
+     "duration": 294.6308999999992,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport, edge paths"
+     ],
+     "fullName": "GeneratedReport, edge paths says a reset could not be saved and keeps the person\u2019s version",
+     "status": "passed",
+     "title": "says a reset could not be saved and keeps the person\u2019s version",
+     "duration": 122.9358000000002,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport, edge paths"
+     ],
+     "fullName": "GeneratedReport, edge paths closes the editor on Cancel without saving",
+     "status": "passed",
+     "title": "closes the editor on Cancel without saving",
+     "duration": 138.85609999999997,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057827096,
+   "endTime": 1796057828422.8562,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/GeneratedReport.edges.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "GeneratedReport"
+     ],
+     "fullName": "GeneratedReport shows every section of the template in order",
+     "status": "passed",
+     "title": "shows every section of the template in order",
+     "duration": 231.04150000000027,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport"
+     ],
+     "fullName": "GeneratedReport shows \"Not provided\" for every missing value",
+     "status": "passed",
+     "title": "shows \"Not provided\" for every missing value",
+     "duration": 52.55649999999969,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport"
+     ],
+     "fullName": "GeneratedReport shows duplicate candidates as links",
+     "status": "passed",
+     "title": "shows duplicate candidates as links",
+     "duration": 55.35499999999956,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport"
+     ],
+     "fullName": "GeneratedReport marks a value that is not confirmed with its label",
+     "status": "passed",
+     "title": "marks a value that is not confirmed with its label",
+     "duration": 47.37299999999959,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport"
+     ],
+     "fullName": "GeneratedReport asks for analysis first for a Draft report",
+     "status": "passed",
+     "title": "asks for analysis first for a Draft report",
+     "duration": 28.684699999999793,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport"
+     ],
+     "fullName": "GeneratedReport offers an edit button on every section a person can change",
+     "status": "passed",
+     "title": "offers an edit button on every section a person can change",
+     "duration": 147.4319999999998,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport"
+     ],
+     "fullName": "GeneratedReport saves an edited section and shows the new value",
+     "status": "passed",
+     "title": "saves an edited section and shows the new value",
+     "duration": 756.3215999999993,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport"
+     ],
+     "fullName": "GeneratedReport sends each step as its own item",
+     "status": "passed",
+     "title": "sends each step as its own item",
+     "duration": 683.0365999999995,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport"
+     ],
+     "fullName": "GeneratedReport asks for name: value lines in the environment editor",
+     "status": "passed",
+     "title": "asks for name: value lines in the environment editor",
+     "duration": 355.6211999999996,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport"
+     ],
+     "fullName": "GeneratedReport resets an edited section to the suggestion",
+     "status": "passed",
+     "title": "resets an edited section to the suggestion",
+     "duration": 117.8801999999996,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport"
+     ],
+     "fullName": "GeneratedReport only offers a reset on a section that was edited",
+     "status": "passed",
+     "title": "only offers a reset on a section that was edited",
+     "duration": 63.586999999999534,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport"
+     ],
+     "fullName": "GeneratedReport copies the Markdown with one click and records the export",
+     "status": "passed",
+     "title": "copies the Markdown with one click and records the export",
+     "duration": 172.70249999999942,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport"
+     ],
+     "fullName": "GeneratedReport shows the text to copy by hand when the browser blocks copying",
+     "status": "passed",
+     "title": "shows the text to copy by hand when the browser blocks copying",
+     "duration": 124.01560000000063,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport"
+     ],
+     "fullName": "GeneratedReport warns about what is still missing before sharing",
+     "status": "passed",
+     "title": "warns about what is still missing before sharing",
+     "duration": 73.72810000000027,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport"
+     ],
+     "fullName": "GeneratedReport marks an analysed report as reviewed",
+     "status": "passed",
+     "title": "marks an analysed report as reviewed",
+     "duration": 130.47799999999916,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GeneratedReport"
+     ],
+     "fullName": "GeneratedReport links on to filing the report on GitHub",
+     "status": "passed",
+     "title": "links on to filing the report on GitHub",
+     "duration": 27.900400000000445,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057827067,
+   "endTime": 1796057830135.9004,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/GeneratedReport.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "GitHubIssue, edge paths"
+     ],
+     "fullName": "GitHubIssue, edge paths says the report was not found for a 404",
+     "status": "passed",
+     "title": "says the report was not found for a 404",
+     "duration": 71.4378999999999,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubIssue, edge paths"
+     ],
+     "fullName": "GitHubIssue, edge paths says the issue could not be prepared for any other failure",
+     "status": "passed",
+     "title": "says the issue could not be prepared for any other failure",
+     "duration": 26.894400000000132,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubIssue, edge paths"
+     ],
+     "fullName": "GitHubIssue, edge paths cannot prepare an issue without a report id in the address",
+     "status": "passed",
+     "title": "cannot prepare an issue without a report id in the address",
+     "duration": 12.018599999999878,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubIssue, edge paths"
+     ],
+     "fullName": "GitHubIssue, edge paths lists what is incomplete, says None for no labels, and links an own report in-app",
+     "status": "passed",
+     "title": "lists what is incomplete, says None for no labels, and links an own report in-app",
+     "duration": 102.45859999999993,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubIssue, edge paths"
+     ],
+     "fullName": "GitHubIssue, edge paths says filing failed when the request never reaches the server",
+     "status": "passed",
+     "title": "says filing failed when the request never reaches the server",
+     "duration": 114.4668999999999,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057836109,
+   "endTime": 1796057836436.4668,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/GitHubIssue.edges.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "GitHubIssue"
+     ],
+     "fullName": "GitHubIssue shows the exact title, body and labels that will be sent",
+     "status": "passed",
+     "title": "shows the exact title, body and labels that will be sent",
+     "duration": 145.3134,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubIssue"
+     ],
+     "fullName": "GitHubIssue sends nothing until Confirm is clicked",
+     "status": "passed",
+     "title": "sends nothing until Confirm is clicked",
+     "duration": 147.22059999999965,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubIssue"
+     ],
+     "fullName": "GitHubIssue needs a Likely duplicate acknowledged before Confirm",
+     "status": "passed",
+     "title": "needs a Likely duplicate acknowledged before Confirm",
+     "duration": 181.28709999999955,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubIssue"
+     ],
+     "fullName": "GitHubIssue cannot be confirmed twice while filing",
+     "status": "passed",
+     "title": "cannot be confirmed twice while filing",
+     "duration": 164.54410000000007,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubIssue"
+     ],
+     "fullName": "GitHubIssue keeps the draft and shows the error when filing fails",
+     "status": "passed",
+     "title": "keeps the draft and shows the error when filing fails",
+     "duration": 72.31959999999981,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubIssue"
+     ],
+     "fullName": "GitHubIssue shows the stored link for a report that was already filed",
+     "status": "passed",
+     "title": "shows the stored link for a report that was already filed",
+     "duration": 16.41730000000007,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubIssue"
+     ],
+     "fullName": "GitHubIssue points to GitHub settings when no repository is chosen",
+     "status": "passed",
+     "title": "points to GitHub settings when no repository is chosen",
+     "duration": 20.300500000000284,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057827044,
+   "endTime": 1796057827791.3005,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/GitHubIssue.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "GitHubSettings, edge paths"
+     ],
+     "fullName": "GitHubSettings, edge paths says the settings could not be loaded",
+     "status": "passed",
+     "title": "says the settings could not be loaded",
+     "duration": 70.37789999999995,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubSettings, edge paths"
+     ],
+     "fullName": "GitHubSettings, edge paths ignores a blank token even if the form is submitted",
+     "status": "passed",
+     "title": "ignores a blank token even if the form is submitted",
+     "duration": 36.19560000000001,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubSettings, edge paths"
+     ],
+     "fullName": "GitHubSettings, edge paths shows Checking\u2026 while GitHub checks the token",
+     "status": "passed",
+     "title": "shows Checking\u2026 while GitHub checks the token",
+     "duration": 279.1415999999999,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubSettings, edge paths"
+     ],
+     "fullName": "GitHubSettings, edge paths disconnects",
+     "status": "passed",
+     "title": "disconnects",
+     "duration": 81.55140000000029,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubSettings, edge paths"
+     ],
+     "fullName": "GitHubSettings, edge paths shows why repositories could not be listed",
+     "status": "passed",
+     "title": "shows why repositories could not be listed",
+     "duration": 33.27640000000065,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubSettings, edge paths"
+     ],
+     "fullName": "GitHubSettings, edge paths falls back to its own words when choosing a repository fails before reaching GitHub",
+     "status": "passed",
+     "title": "falls back to its own words when choosing a repository fails before reaching GitHub",
+     "duration": 147.60990000000038,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057836135,
+   "endTime": 1796057836783.6099,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/GitHubSettings.edges.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "GitHubSettings"
+     ],
+     "fullName": "GitHubSettings accepts a token, then shows the account and clears the field",
+     "status": "passed",
+     "title": "accepts a token, then shows the account and clears the field",
+     "duration": 858.1733000000004,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubSettings"
+     ],
+     "fullName": "GitHubSettings keeps the token hidden while it is typed",
+     "status": "passed",
+     "title": "keeps the token hidden while it is typed",
+     "duration": 40.118100000000595,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubSettings"
+     ],
+     "fullName": "GitHubSettings shows a clear error for a token GitHub does not accept",
+     "status": "passed",
+     "title": "shows a clear error for a token GitHub does not accept",
+     "duration": 163.07870000000003,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubSettings"
+     ],
+     "fullName": "GitHubSettings lists only the repositories the server returns and saves the choice",
+     "status": "passed",
+     "title": "lists only the repositories the server returns and saves the choice",
+     "duration": 173.60220000000027,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "GitHubSettings"
+     ],
+     "fullName": "GitHubSettings says so when the token cannot file issues anywhere",
+     "status": "passed",
+     "title": "says so when the token cannot file issues anywhere",
+     "duration": 42.42280000000028,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057831073,
+   "endTime": 1796057832350.4229,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/GitHubSettings.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "History"
+     ],
+     "fullName": "History shows the empty state explaining how to create the first report",
+     "status": "passed",
+     "title": "shows the empty state explaining how to create the first report",
+     "duration": 181.8146999999999,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "History"
+     ],
+     "fullName": "History lists reports with severity and status shown, even while unset",
+     "status": "passed",
+     "title": "lists reports with severity and status shown, even while unset",
+     "duration": 54.384199999999964,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "History"
+     ],
+     "fullName": "History sends the search term to the API after the debounce delay",
+     "status": "passed",
+     "title": "sends the search term to the API after the debounce delay",
+     "duration": 483.6291000000001,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "History"
+     ],
+     "fullName": "History sends the selected severity and status as filters",
+     "status": "passed",
+     "title": "sends the selected severity and status as filters",
+     "duration": 163.35760000000028,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "History"
+     ],
+     "fullName": "History shows a different empty message when filters produce no matches",
+     "status": "passed",
+     "title": "shows a different empty message when filters produce no matches",
+     "duration": 81.91370000000006,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057834774,
+   "endTime": 1796057835739.9138,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/History.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "Login"
+     ],
+     "fullName": "Login shows inline errors for an invalid email and an empty password",
+     "status": "passed",
+     "title": "shows inline errors for an invalid email and an empty password",
+     "duration": 424.6197000000002,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Login"
+     ],
+     "fullName": "Login shows the generic error message on a failed login",
+     "status": "passed",
+     "title": "shows the generic error message on a failed login",
+     "duration": 559.8696999999997,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Login"
+     ],
+     "fullName": "Login navigates to / after a successful login",
+     "status": "passed",
+     "title": "navigates to / after a successful login",
+     "duration": 746.4917000000005,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057836282,
+   "endTime": 1796057838013.4917,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/Login.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "MaskingReview, edge paths"
+     ],
+     "fullName": "MaskingReview, edge paths says the report was not found for a 404",
+     "status": "passed",
+     "title": "says the report was not found for a 404",
+     "duration": 92.38770000000022,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "MaskingReview, edge paths"
+     ],
+     "fullName": "MaskingReview, edge paths says the report could not be checked for any other failure",
+     "status": "passed",
+     "title": "says the report could not be checked for any other failure",
+     "duration": 13.272699999999986,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "MaskingReview, edge paths"
+     ],
+     "fullName": "MaskingReview, edge paths cannot check a report without an id in the address",
+     "status": "passed",
+     "title": "cannot check a report without an id in the address",
+     "duration": 9.228599999999915,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "MaskingReview, edge paths"
+     ],
+     "fullName": "MaskingReview, edge paths lists the corrections [\"summary\"] that re-analysis keeps",
+     "status": "passed",
+     "title": "lists the corrections [\"summary\"] that re-analysis keeps",
+     "duration": 54.1225000000004,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "MaskingReview, edge paths"
+     ],
+     "fullName": "MaskingReview, edge paths lists the corrections [\"steps\",\"workaround\"] that re-analysis keeps",
+     "status": "passed",
+     "title": "lists the corrections [\"steps\",\"workaround\"] that re-analysis keeps",
+     "duration": 28.534299999999803,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "MaskingReview, edge paths"
+     ],
+     "fullName": "MaskingReview, edge paths lists the corrections [\"title\",\"environment\",\"frequency\"] that re-analysis keeps",
+     "status": "passed",
+     "title": "lists the corrections [\"title\",\"environment\",\"frequency\"] that re-analysis keeps",
+     "duration": 23.141099999999824,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "MaskingReview, edge paths"
+     ],
+     "fullName": "MaskingReview, edge paths says something went wrong when analysis never reaches the server",
+     "status": "passed",
+     "title": "says something went wrong when analysis never reaches the server",
+     "duration": 177.9303,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "MaskingReview, edge paths"
+     ],
+     "fullName": "MaskingReview, edge paths shows Analysing\u2026 while analysis runs, then the server\u2019s reason when it fails",
+     "status": "passed",
+     "title": "shows Analysing\u2026 while analysis runs, then the server\u2019s reason when it fails",
+     "duration": 148.60989999999993,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "MaskingReview, edge paths"
+     ],
+     "fullName": "MaskingReview, edge paths sends only what is still chosen after a restore and a manual mask are taken back",
+     "status": "passed",
+     "title": "sends only what is still chosen after a restore and a manual mask are taken back",
+     "duration": 448.0114000000003,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057831554,
+   "endTime": 1796057832550.0115,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/MaskingReview.edges.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "MaskingReview"
+     ],
+     "fullName": "MaskingReview shows the detected items by type",
+     "status": "passed",
+     "title": "shows the detected items by type",
+     "duration": 97.75930000000017,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "MaskingReview"
+     ],
+     "fullName": "MaskingReview shows a review is still available when nothing was detected",
+     "status": "passed",
+     "title": "shows a review is still available when nothing was detected",
+     "duration": 20.854499999999916,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "MaskingReview"
+     ],
+     "fullName": "MaskingReview marks a detected item as not a secret",
+     "status": "passed",
+     "title": "marks a detected item as not a secret",
+     "duration": 228.2219,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "MaskingReview"
+     ],
+     "fullName": "MaskingReview adds and runs analysis with a manually masked value",
+     "status": "passed",
+     "title": "adds and runs analysis with a manually masked value",
+     "duration": 404.5627999999997,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057831482,
+   "endTime": 1796057832233.5627,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/MaskingReview.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "NewReport"
+     ],
+     "fullName": "NewReport shows an inline error and does not submit when the text is too short",
+     "status": "passed",
+     "title": "shows an inline error and does not submit when the text is too short",
+     "duration": 421.2117000000003,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "NewReport"
+     ],
+     "fullName": "NewReport does not submit empty input",
+     "status": "passed",
+     "title": "does not submit empty input",
+     "duration": 51.471299999999246,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "NewReport"
+     ],
+     "fullName": "NewReport submits valid text and shows a confirmation",
+     "status": "passed",
+     "title": "submits valid text and shows a confirmation",
+     "duration": 939.1805000000004,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "NewReport",
+      "Clear button"
+     ],
+     "fullName": "NewReport Clear button empties the box after the user confirms",
+     "status": "passed",
+     "title": "empties the box after the user confirms",
+     "duration": 613.7557999999999,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "NewReport",
+      "Clear button"
+     ],
+     "fullName": "NewReport Clear button keeps the text when the user cancels the confirmation",
+     "status": "passed",
+     "title": "keeps the text when the user cancels the confirmation",
+     "duration": 597.6401999999998,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "NewReport"
+     ],
+     "fullName": "NewReport shows a live character counter for the description",
+     "status": "passed",
+     "title": "shows a live character counter for the description",
+     "duration": 200.97170000000006,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057834693,
+   "endTime": 1796057837517.9717,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/NewReport.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "Dashboard, edge paths"
+     ],
+     "fullName": "Dashboard, edge paths says the dashboard could not be loaded",
+     "status": "passed",
+     "title": "says the dashboard could not be loaded",
+     "duration": 87.95609999999942,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Dashboard, edge paths"
+     ],
+     "fullName": "Dashboard, edge paths greets without a name while the user is unknown, and waits for missing details",
+     "status": "passed",
+     "title": "greets without a name while the user is unknown, and waits for missing details",
+     "duration": 163.52750000000015,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Dashboard, edge paths"
+     ],
+     "fullName": "Dashboard, edge paths says missing details could not be loaded",
+     "status": "passed",
+     "title": "says missing details could not be loaded",
+     "duration": 42.941100000000006,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Analytics, edge paths"
+     ],
+     "fullName": "Analytics, edge paths says the analytics could not be loaded",
+     "status": "passed",
+     "title": "says the analytics could not be loaded",
+     "duration": 16.285900000000765,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Analytics, edge paths"
+     ],
+     "fullName": "Analytics, edge paths says \"report\" for one report, and when missing fields could not be loaded",
+     "status": "passed",
+     "title": "says \"report\" for one report, and when missing fields could not be loaded",
+     "duration": 59.39229999999952,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "History, edge paths"
+     ],
+     "fullName": "History, edge paths says the reports could not be loaded",
+     "status": "passed",
+     "title": "says the reports could not be loaded",
+     "duration": 33.64649999999892,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Login, edge paths"
+     ],
+     "fullName": "Login, edge paths confirms a new account after registration",
+     "status": "passed",
+     "title": "confirms a new account after registration",
+     "duration": 71.52140000000145,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Login, edge paths"
+     ],
+     "fullName": "Login, edge paths says something went wrong when the server cannot be reached",
+     "status": "passed",
+     "title": "says something went wrong when the server cannot be reached",
+     "duration": 692.7535000000007,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Register, edge paths"
+     ],
+     "fullName": "Register, edge paths rejects an email that is not an email address",
+     "status": "passed",
+     "title": "rejects an email that is not an email address",
+     "duration": 731.586299999999,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Register, edge paths"
+     ],
+     "fullName": "Register, edge paths says something went wrong when the server cannot be reached",
+     "status": "passed",
+     "title": "says something went wrong when the server cannot be reached",
+     "duration": 737.2592000000004,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "NewReport, edge paths"
+     ],
+     "fullName": "NewReport, edge paths shows the server\u2019s reason when it refuses the report",
+     "status": "passed",
+     "title": "shows the server\u2019s reason when it refuses the report",
+     "duration": 1116.8868000000002,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "NewReport, edge paths"
+     ],
+     "fullName": "NewReport, edge paths says something went wrong when the server cannot be reached",
+     "status": "passed",
+     "title": "says something went wrong when the server cannot be reached",
+     "duration": 976.8067999999985,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057829316,
+   "endTime": 1796057834048.807,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/OtherPages.edges.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "Register"
+     ],
+     "fullName": "Register rejects a password under 8 characters before submitting",
+     "status": "passed",
+     "title": "rejects a password under 8 characters before submitting",
+     "duration": 589.4263000000001,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Register"
+     ],
+     "fullName": "Register shows \"Account already exists\" when the server returns 409",
+     "status": "passed",
+     "title": "shows \"Account already exists\" when the server returns 409",
+     "duration": 1161.5266000000001,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Register"
+     ],
+     "fullName": "Register navigates to /login after a successful registration",
+     "status": "passed",
+     "title": "navigates to /login after a successful registration",
+     "duration": 1194.4866000000002,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057836198,
+   "endTime": 1796057839144.4866,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/Register.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "ReportDetail, edge paths"
+     ],
+     "fullName": "ReportDetail, edge paths says the report could not be loaded for a failure other than 404",
+     "status": "passed",
+     "title": "says the report could not be loaded for a failure other than 404",
+     "duration": 86.55349999999999,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportDetail, edge paths"
+     ],
+     "fullName": "ReportDetail, edge paths cannot load a report without an id in the address",
+     "status": "passed",
+     "title": "cannot load a report without an id in the address",
+     "duration": 35.63689999999997,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportDetail, edge paths"
+     ],
+     "fullName": "ReportDetail, edge paths links an analysed report to its analysis and its report, and shows its logs",
+     "status": "passed",
+     "title": "links an analysed report to its analysis and its report, and shows its logs",
+     "duration": 165.76589999999987,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportDetail, edge paths"
+     ],
+     "fullName": "ReportDetail, edge paths says something went wrong when a save never reaches the server",
+     "status": "passed",
+     "title": "says something went wrong when a save never reaches the server",
+     "duration": 267.5159999999996,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportDetail, edge paths"
+     ],
+     "fullName": "ReportDetail, edge paths shows Saving\u2026 while a save runs, then the server\u2019s reason when it fails",
+     "status": "passed",
+     "title": "shows Saving\u2026 while a save runs, then the server\u2019s reason when it fails",
+     "duration": 163.04649999999947,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportDetail, edge paths"
+     ],
+     "fullName": "ReportDetail, edge paths puts the text back and leaves edit mode on Cancel, for a report without logs",
+     "status": "passed",
+     "title": "puts the text back and leaves edit mode on Cancel, for a report without logs",
+     "duration": 373.2581,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057833727,
+   "endTime": 1796057834819.258,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/ReportDetail.edges.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "ReportDetail"
+     ],
+     "fullName": "ReportDetail shows the report text and a placeholder for unset severity and title",
+     "status": "passed",
+     "title": "shows the report text and a placeholder for unset severity and title",
+     "duration": 110.35050000000001,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportDetail"
+     ],
+     "fullName": "ReportDetail shows a not-found message for a 404, without revealing whether the id exists",
+     "status": "passed",
+     "title": "shows a not-found message for a 404, without revealing whether the id exists",
+     "duration": 18.404199999999946,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportDetail"
+     ],
+     "fullName": "ReportDetail switches to an editable form pre-filled with the current text",
+     "status": "passed",
+     "title": "switches to an editable form pre-filled with the current text",
+     "duration": 249.09339999999975,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportDetail"
+     ],
+     "fullName": "ReportDetail saves an edit and returns to view mode",
+     "status": "passed",
+     "title": "saves an edit and returns to view mode",
+     "duration": 855.5473000000002,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportDetail"
+     ],
+     "fullName": "ReportDetail deletes the report after confirmation and navigates to history",
+     "status": "passed",
+     "title": "deletes the report after confirmation and navigates to history",
+     "duration": 72.90869999999995,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportDetail"
+     ],
+     "fullName": "ReportDetail does not delete when the user cancels the confirmation",
+     "status": "passed",
+     "title": "does not delete when the user cancels the confirmation",
+     "duration": 61.8735999999999,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057831216,
+   "endTime": 1796057832583.8735,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/ReportDetail.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "TriageReview, edge paths"
+     ],
+     "fullName": "TriageReview, edge paths says the report could not be loaded for a failure other than 404",
+     "status": "passed",
+     "title": "says the report could not be loaded for a failure other than 404",
+     "duration": 76.1232,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TriageReview, edge paths"
+     ],
+     "fullName": "TriageReview, edge paths cannot load a report without an id in the address",
+     "status": "passed",
+     "title": "cannot load a report without an id in the address",
+     "duration": 19.55490000000009,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TriageReview, edge paths"
+     ],
+     "fullName": "TriageReview, edge paths names an untitled report and reports each section that fails to load",
+     "status": "passed",
+     "title": "names an untitled report and reports each section that fails to load",
+     "duration": 137.20470000000023,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TriageReview, edge paths"
+     ],
+     "fullName": "TriageReview, edge paths says a changed triage value could not be saved",
+     "status": "passed",
+     "title": "says a changed triage value could not be saved",
+     "duration": 145.8040000000001,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TriageReview, edge paths"
+     ],
+     "fullName": "TriageReview, edge paths shows Searching\u2026 while a search runs, then the failure in its own words",
+     "status": "passed",
+     "title": "shows Searching\u2026 while a search runs, then the failure in its own words",
+     "duration": 117.74149999999918,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TriageReview, edge paths"
+     ],
+     "fullName": "TriageReview, edge paths says a duplicate decision could not be saved",
+     "status": "passed",
+     "title": "says a duplicate decision could not be saved",
+     "duration": 90.18759999999929,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057827105,
+   "endTime": 1796057827692.1875,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/TriageReview.edges.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "TriageReview"
+     ],
+     "fullName": "TriageReview asks for analysis first and does not request triage for a Draft report",
+     "status": "passed",
+     "title": "asks for analysis first and does not request triage for a Draft report",
+     "duration": 79.75640000000021,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TriageReview"
+     ],
+     "fullName": "TriageReview shows each suggestion in an editable dropdown with its reason",
+     "status": "passed",
+     "title": "shows each suggestion in an editable dropdown with its reason",
+     "duration": 68.02469999999994,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TriageReview"
+     ],
+     "fullName": "TriageReview labels priority as a suggestion for the project manager to decide",
+     "status": "passed",
+     "title": "labels priority as a suggestion for the project manager to decide",
+     "duration": 43.48369999999977,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TriageReview"
+     ],
+     "fullName": "TriageReview saves an override and marks it as changed",
+     "status": "passed",
+     "title": "saves an override and marks it as changed",
+     "duration": 221.83889999999974,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TriageReview"
+     ],
+     "fullName": "TriageReview runs a search and lists candidates most similar first with their labels",
+     "status": "passed",
+     "title": "runs a search and lists candidates most similar first with their labels",
+     "duration": 117.27239999999983,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TriageReview"
+     ],
+     "fullName": "TriageReview never says that a report is a duplicate",
+     "status": "passed",
+     "title": "never says that a report is a duplicate",
+     "duration": 20.45640000000003,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TriageReview"
+     ],
+     "fullName": "TriageReview says plainly when nothing similar was found",
+     "status": "passed",
+     "title": "says plainly when nothing similar was found",
+     "duration": 24.086099999999533,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TriageReview"
+     ],
+     "fullName": "TriageReview shows the server's message when the search is unavailable",
+     "status": "passed",
+     "title": "shows the server's message when the search is unavailable",
+     "duration": 53.24189999999999,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TriageReview"
+     ],
+     "fullName": "TriageReview records a person confirming a candidate as a duplicate",
+     "status": "passed",
+     "title": "records a person confirming a candidate as a duplicate",
+     "duration": 92.82770000000073,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TriageReview"
+     ],
+     "fullName": "TriageReview takes a decision back when the chosen button is clicked again",
+     "status": "passed",
+     "title": "takes a decision back when the chosen button is clicked again",
+     "duration": 67.82200000000012,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TriageReview"
+     ],
+     "fullName": "TriageReview shows who changed a triage value, from what, to what and when",
+     "status": "passed",
+     "title": "shows who changed a triage value, from what, to what and when",
+     "duration": 81.15300000000025,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TriageReview"
+     ],
+     "fullName": "TriageReview says so when no triage value has been changed",
+     "status": "passed",
+     "title": "says so when no triage value has been changed",
+     "duration": 49.65149999999994,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TriageReview"
+     ],
+     "fullName": "TriageReview shows why each candidate looks similar",
+     "status": "passed",
+     "title": "shows why each candidate looks similar",
+     "duration": 32.686799999999494,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "TriageReview"
+     ],
+     "fullName": "TriageReview shows a not-found message for a 404",
+     "status": "passed",
+     "title": "shows a not-found message for a 404",
+     "duration": 19.16740000000027,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057827094,
+   "endTime": 1796057828066.1675,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/TriageReview.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "Welcome"
+     ],
+     "fullName": "Welcome introduces the product and offers sign up and sign in to a visitor",
+     "status": "passed",
+     "title": "introduces the product and offers sign up and sign in to a visitor",
+     "duration": 113.22460000000001,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Welcome"
+     ],
+     "fullName": "Welcome shows the four steps of the flow in order",
+     "status": "passed",
+     "title": "shows the four steps of the flow in order",
+     "duration": 18.83640000000014,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "Welcome"
+     ],
+     "fullName": "Welcome offers the dashboard to someone already signed in",
+     "status": "passed",
+     "title": "offers the dashboard to someone already signed in",
+     "duration": 42.77969999999959,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057837006,
+   "endTime": 1796057837180.7798,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/pages/Welcome.test.tsx"
+  },
+  {
+   "assertionResults": [
+    {
+     "ancestorTitles": [
+      "ReportSectionEditor"
+     ],
+     "fullName": "ReportSectionEditor saves a triage value chosen from its options",
+     "status": "passed",
+     "title": "saves a triage value chosen from its options",
+     "duration": 251.8220999999994,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportSectionEditor"
+     ],
+     "fullName": "ReportSectionEditor shows an empty dropdown while triage has not loaded",
+     "status": "passed",
+     "title": "shows an empty dropdown while triage has not loaded",
+     "duration": 8.66319999999996,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportSectionEditor"
+     ],
+     "fullName": "ReportSectionEditor saves frequency and the note together under Additional Information",
+     "status": "passed",
+     "title": "saves frequency and the note together under Additional Information",
+     "duration": 504.5482999999995,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportSectionEditor"
+     ],
+     "fullName": "ReportSectionEditor starts from the stored frequency and note",
+     "status": "passed",
+     "title": "starts from the stored frequency and note",
+     "duration": 8.971999999999753,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportSectionEditor"
+     ],
+     "fullName": "ReportSectionEditor starts a list from its items and saves each line trimmed",
+     "status": "passed",
+     "title": "starts a list from its items and saves each line trimmed",
+     "duration": 213.9986000000008,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportSectionEditor"
+     ],
+     "fullName": "ReportSectionEditor starts the environment from its details and saves name: value lines",
+     "status": "passed",
+     "title": "starts the environment from its details and saves name: value lines",
+     "duration": 313.7525000000005,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportSectionEditor"
+     ],
+     "fullName": "ReportSectionEditor rejects the environment line \"Chrome\" and saves nothing",
+     "status": "passed",
+     "title": "rejects the environment line \"Chrome\" and saves nothing",
+     "duration": 185.2530999999999,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportSectionEditor"
+     ],
+     "fullName": "ReportSectionEditor rejects the environment line \": Chrome\" and saves nothing",
+     "status": "passed",
+     "title": "rejects the environment line \": Chrome\" and saves nothing",
+     "duration": 231.52580000000034,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportSectionEditor"
+     ],
+     "fullName": "ReportSectionEditor rejects the environment line \"browser:\" and saves nothing",
+     "status": "passed",
+     "title": "rejects the environment line \"browser:\" and saves nothing",
+     "duration": 229.5105999999996,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportSectionEditor"
+     ],
+     "fullName": "ReportSectionEditor saves a single text field, starting from its value",
+     "status": "passed",
+     "title": "saves a single text field, starting from its value",
+     "duration": 193.58609999999862,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportSectionEditor"
+     ],
+     "fullName": "ReportSectionEditor gives a longer box to other text fields",
+     "status": "passed",
+     "title": "gives a longer box to other text fields",
+     "duration": 6.4068999999999505,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportSectionEditor"
+     ],
+     "fullName": "ReportSectionEditor shows Saving\u2026 and blocks a second save while one is in progress",
+     "status": "passed",
+     "title": "shows Saving\u2026 and blocks a second save while one is in progress",
+     "duration": 14.409600000000864,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportSectionEditor"
+     ],
+     "fullName": "ReportSectionEditor cancels without saving",
+     "status": "passed",
+     "title": "cancels without saving",
+     "duration": 70.32320000000072,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "EnvironmentReviewPanel"
+     ],
+     "fullName": "EnvironmentReviewPanel corrects a detail in place",
+     "status": "passed",
+     "title": "corrects a detail in place",
+     "duration": 324.7338,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "EnvironmentReviewPanel"
+     ],
+     "fullName": "EnvironmentReviewPanel removes a detail",
+     "status": "passed",
+     "title": "removes a detail",
+     "duration": 70.1836000000003,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "EnvironmentReviewPanel"
+     ],
+     "fullName": "EnvironmentReviewPanel sends anything else about the setup, trimmed, and clears the box",
+     "status": "passed",
+     "title": "sends anything else about the setup, trimmed, and clears the box",
+     "duration": 374.96150000000125,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "EnvironmentReviewPanel"
+     ],
+     "fullName": "EnvironmentReviewPanel ignores a blank answer even if the form is submitted",
+     "status": "passed",
+     "title": "ignores a blank answer even if the form is submitted",
+     "duration": 5.417200000001685,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "DuplicateCandidateList"
+     ],
+     "fullName": "DuplicateCandidateList says there is nothing to compare against yet",
+     "status": "passed",
+     "title": "says there is nothing to compare against yet",
+     "duration": 6.90940000000046,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "DuplicateCandidateList"
+     ],
+     "fullName": "DuplicateCandidateList shows no explanation when the server sent none",
+     "status": "passed",
+     "title": "shows no explanation when the server sent none",
+     "duration": 7.981999999999971,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "DuplicateCandidateList"
+     ],
+     "fullName": "DuplicateCandidateList lists only matching fields when no key terms are shared",
+     "status": "passed",
+     "title": "lists only matching fields when no key terms are shared",
+     "duration": 21.04059999999845,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "FollowUpQuestionList"
+     ],
+     "fullName": "FollowUpQuestionList names a field it has no label for by its own name, and ignores a blank answer",
+     "status": "passed",
+     "title": "names a field it has no label for by its own name, and ignores a blank answer",
+     "duration": 9.480000000001382,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "MaskedItemList"
+     ],
+     "fullName": "MaskedItemList masks a restored item again",
+     "status": "passed",
+     "title": "masks a restored item again",
+     "duration": 55.863499999999476,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "MaskedItemList"
+     ],
+     "fullName": "MaskedItemList removes a value the person marked by hand",
+     "status": "passed",
+     "title": "removes a value the person marked by hand",
+     "duration": 35.130799999999,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "MaskedItemList"
+     ],
+     "fullName": "MaskedItemList ignores a blank manual value even if the form is submitted",
+     "status": "passed",
+     "title": "ignores a blank manual value even if the form is submitted",
+     "duration": 8.08350000000064,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "MissingFieldsList"
+     ],
+     "fullName": "MissingFieldsList says nothing is missing when every count is zero",
+     "status": "passed",
+     "title": "says nothing is missing when every count is zero",
+     "duration": 2.454299999999421,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "PasswordInput"
+     ],
+     "fullName": "PasswordInput shows and hides the password",
+     "status": "passed",
+     "title": "shows and hides the password",
+     "duration": 104.91889999999876,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ExtractedFieldCard"
+     ],
+     "fullName": "ExtractedFieldCard explains an Inferred value and tolerates no source handler",
+     "status": "passed",
+     "title": "explains an Inferred value and tolerates no source handler",
+     "duration": 66.90960000000086,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ExtractedFieldCard"
+     ],
+     "fullName": "ExtractedFieldCard offers no source link without a quote, and no reason for an Inferred value without one",
+     "status": "passed",
+     "title": "offers no source link without a quote, and no reason for an Inferred value without one",
+     "duration": 3.2365000000008877,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "SourceTextPanel"
+     ],
+     "fullName": "SourceTextPanel shows the text unhighlighted when the quote is not in it",
+     "status": "passed",
+     "title": "shows the text unhighlighted when the quote is not in it",
+     "duration": 2.617500000000291,
+     "failureMessages": [],
+     "meta": {}
+    },
+    {
+     "ancestorTitles": [
+      "ReportInput"
+     ],
+     "fullName": "ReportInput shows the logs error and counts from zero when values are not set yet",
+     "status": "passed",
+     "title": "shows the logs error and counts from zero when values are not set yet",
+     "duration": 9.565099999999802,
+     "failureMessages": [],
+     "meta": {}
+    }
+   ],
+   "startTime": 1796057827362,
+   "endTime": 1796057830708.5652,
+   "status": "passed",
+   "message": "",
+   "name": "frontend/src/tests/components/Components.test.tsx"
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+{
+ "categories": {
+  "A text": 221,
+  "B message removed": 41,
+  "C logic": 303,
+  "D no tests": 4
+ },
+ "by_module": {
+  "app.corpus.cli": {
+   "C logic": 31,
+   "B message removed": 10,
+   "A text": 23
+  },
+  "app.corpus.search": {
+   "C logic": 50,
+   "A text": 6,
+   "B message removed": 2
+  },
+  "app.github.client": {
+   "C logic": 7,
+   "A text": 41
+  },
+  "app.analysis.verification": {
+   "A text": 16,
+   "C logic": 20,
+   "B message removed": 7
+  },
+  "app.corpus.explain": {
+   "C logic": 17,
+   "A text": 17,
+   "B message removed": 1
+  },
+  "app.report.store": {
+   "C logic": 31,
+   "A text": 2
+  },
+  "app.corpus.sync": {
+   "A text": 11,
+   "C logic": 19,
+   "B message removed": 2
+  },
+  "app.corpus.github": {
+   "C logic": 10,
+   "A text": 21
+  },
+  "app.admin": {
+   "A text": 15,
+   "C logic": 7,
+   "B message removed": 2
+  },
+  "app.api.github": {
+   "B message removed": 2,
+   "C logic": 12,
+   "A text": 8
+  },
+  "app.corpus.importer": {
+   "B message removed": 3,
+   "A text": 11,
+   "C logic": 7
+  },
+  "app.report.template": {
+   "C logic": 14,
+   "A text": 2
+  },
+  "app.schemas.report": {
+   "C logic": 9,
+   "B message removed": 4,
+   "A text": 2
+  },
+  "app.corpus.scheduler": {
+   "C logic": 5,
+   "B message removed": 2,
+   "A text": 7
+  },
+  "app.analysis.client": {
+   "B message removed": 2,
+   "A text": 6,
+   "C logic": 6
+  },
+  "app.security": {
+   "C logic": 2,
+   "B message removed": 2,
+   "A text": 8
+  },
+  "app.api.generated_report": {
+   "B message removed": 1,
+   "C logic": 6,
+   "A text": 5
+  },
+  "app.api.duplicates": {
+   "C logic": 8,
+   "A text": 3
+  },
+  "app.triage.rules": {
+   "D no tests": 4,
+   "C logic": 2,
+   "A text": 3
+  },
+  "app.api.auth": {
+   "C logic": 7,
+   "A text": 1
+  },
+  "app.analysis.masking": {
+   "C logic": 8
+  },
+  "app.deps": {
+   "A text": 5,
+   "B message removed": 1,
+   "C logic": 1
+  },
+  "app.corpus.thresholds": {
+   "C logic": 7
+  },
+  "app.report.markdown": {
+   "C logic": 2,
+   "A text": 3
+  },
+  "app.triage.service": {
+   "C logic": 5
+  },
+  "app.api.reports": {
+   "A text": 5
+  },
+  "app.api.admin": {
+   "C logic": 4
+  },
+  "app.api.analysis": {
+   "C logic": 3
+  },
+  "app.models.types": {
+   "C logic": 1
+  },
+  "app.api.analytics": {
+   "C logic": 1
+  },
+  "app.analysis.questions": {
+   "C logic": 1
+  }
+ }
+}
