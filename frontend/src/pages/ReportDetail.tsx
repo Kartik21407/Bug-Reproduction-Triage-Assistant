@@ -8,6 +8,7 @@ import { useDeleteReport, useReport, useUpdateReport } from '@/hooks/useReports'
 import { ApiRequestError } from '@/lib/api';
 import { ErrorState, LoadingState } from '@/components/states';
 import { ReportInput } from '@/components/ReportInput';
+import { AttachmentList } from '@/components/AttachmentList';
 import { reportInputSchema, type ReportInputValues } from '@/lib/reportInputSchema';
 
 function formatDateTime(iso: string): string {
@@ -188,6 +189,8 @@ export default function ReportDetail() {
           )}
         </div>
       )}
+
+      <AttachmentList reportId={report.id} />
     </div>
   );
 }

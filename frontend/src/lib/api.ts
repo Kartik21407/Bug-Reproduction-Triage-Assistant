@@ -23,9 +23,12 @@ function extractMessage(body: unknown, fallback: string): string {
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  // A file upload is sent as FormData with no Content-Type of its own: the
+  // browser writes multipart/form-data with the boundary itself.
+  const isUpload = init?.body instanceof FormData;
   const response = await fetch(`/api${path}`, {
     credentials: 'include',
-    headers: { 'Content-Type': 'application/json' },
+    headers: isUpload ? {} : { 'Content-Type': 'application/json' },
     ...init,
   });
 
@@ -60,4 +63,10 @@ export const api = {
       body: body === undefined ? undefined : JSON.stringify(body),
     }),
   delete: <T>(path: string) => request<T>(path, { method: 'DELETE' }),
+  /** Sends one file as the multipart field `file`. */
+  upload: <T>(path: string, file: File) => {
+    const form = new FormData();
+    form.append('file', file);
+    return request<T>(path, { method: 'POST', body: form });
+  },
 };

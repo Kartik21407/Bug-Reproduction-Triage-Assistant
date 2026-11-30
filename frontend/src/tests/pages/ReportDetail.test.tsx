@@ -24,6 +24,16 @@ function jsonResponse(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), { status });
 }
 
+/** Answers every request with `handler`, except the attachment list,
+ * which is empty. */
+function mockApi(handler: (init?: RequestInit) => Response) {
+  return vi
+    .spyOn(globalThis, 'fetch')
+    .mockImplementation(async (url, init) =>
+      String(url).endsWith('/attachments') ? jsonResponse([]) : handler(init),
+    );
+}
+
 function renderReportDetail(id = 'report-1') {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
@@ -47,7 +57,7 @@ describe('ReportDetail', () => {
 
   it('shows the report text and a placeholder for unset severity and title', async () => {
     // Arrange
-    vi.spyOn(globalThis, 'fetch').mockImplementation(async () => jsonResponse(makeReport()));
+    mockApi(() => jsonResponse(makeReport()));
 
     // Act
     renderReportDetail();
@@ -75,7 +85,7 @@ describe('ReportDetail', () => {
 
   it('switches to an editable form pre-filled with the current text', async () => {
     // Arrange
-    vi.spyOn(globalThis, 'fetch').mockImplementation(async () => jsonResponse(makeReport()));
+    mockApi(() => jsonResponse(makeReport()));
     renderReportDetail();
     const user = userEvent.setup();
     await screen.findByText('Untitled report');
@@ -92,7 +102,7 @@ describe('ReportDetail', () => {
   it('saves an edit and returns to view mode', async () => {
     // Arrange
     const updated = makeReport({ original_text: 'An edited description of the bug.' });
-    vi.spyOn(globalThis, 'fetch').mockImplementation(async (_url, init) => {
+    mockApi((init) => {
       if (init?.method === 'PATCH') return jsonResponse(updated);
       return jsonResponse(makeReport());
     });
@@ -114,7 +124,7 @@ describe('ReportDetail', () => {
   it('deletes the report after confirmation and navigates to history', async () => {
     // Arrange
     vi.spyOn(window, 'confirm').mockReturnValue(true);
-    vi.spyOn(globalThis, 'fetch').mockImplementation(async (_url, init) => {
+    mockApi((init) => {
       if (init?.method === 'DELETE') return new Response(null, { status: 204 });
       return jsonResponse(makeReport());
     });
@@ -133,19 +143,17 @@ describe('ReportDetail', () => {
   it('does not delete when the user cancels the confirmation', async () => {
     // Arrange
     vi.spyOn(window, 'confirm').mockReturnValue(false);
-    const fetchSpy = vi
-      .spyOn(globalThis, 'fetch')
-      .mockImplementation(async () => jsonResponse(makeReport()));
+    const fetchSpy = mockApi(() => jsonResponse(makeReport()));
     renderReportDetail();
     const user = userEvent.setup();
     await screen.findByText('Untitled report');
-    fetchSpy.mockClear();
 
     // Act
     await user.click(screen.getByRole('button', { name: 'Delete' }));
 
     // Assert
     expect(window.confirm).toHaveBeenCalled();
-    expect(fetchSpy).not.toHaveBeenCalled();
+    const methods = fetchSpy.mock.calls.map(([, init]) => init?.method);
+    expect(methods).not.toContain('DELETE');
   });
 });

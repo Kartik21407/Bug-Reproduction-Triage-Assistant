@@ -6,6 +6,7 @@ from app.api import (
     admin,
     analysis,
     analytics,
+    attachments,
     auth,
     duplicates,
     generated_report,
@@ -17,6 +18,7 @@ from app.api import (
 api_router = APIRouter(prefix="/api")
 api_router.include_router(auth.router)
 api_router.include_router(reports.router)
+api_router.include_router(attachments.router)
 api_router.include_router(analysis.router)
 api_router.include_router(triage.router)
 api_router.include_router(duplicates.router)

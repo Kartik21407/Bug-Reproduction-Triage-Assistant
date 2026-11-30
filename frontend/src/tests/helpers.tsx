@@ -29,7 +29,13 @@ export function fakeApi(handler: Handler): Call[] {
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (url, init) => {
     const path = String(url);
     const method = init?.method ?? 'GET';
-    const body = init?.body ? JSON.parse(init.body as string) : undefined;
+    // An upload's FormData is kept as it is, so a test can read the file.
+    const body =
+      init?.body instanceof FormData
+        ? init.body
+        : init?.body
+          ? JSON.parse(init.body as string)
+          : undefined;
     calls.push({ method, path, body });
     const result = await handler(method, path, body);
     if (result instanceof Response) return result;
