@@ -1,5 +1,5 @@
-"""Reads a report's triage suggestions and applies a person's override
-(US-15, US-16, US-17; FR-13 to FR-15)."""
+"""Reads a report's triage suggestions, applies a person's override, and
+lists who changed what (US-15, US-16, US-17, US-18; FR-13 to FR-15)."""
 
 from uuid import UUID
 
@@ -10,7 +10,12 @@ from app.api.reports import get_owned_report_or_404
 from app.deps import CurrentUser, DbSession
 from app.models.core import BugReport
 from app.report.store import read_extraction
-from app.schemas.triage import TriageOverrideRequest, TriageRead, TriageValueRead
+from app.schemas.triage import (
+    TriageChangeRead,
+    TriageOverrideRequest,
+    TriageRead,
+    TriageValueRead,
+)
 from app.triage.rules import OPTIONS, TRIAGE_FIELDS
 from app.triage.service import apply_override, refresh_triage
 
@@ -42,6 +47,28 @@ def override_triage(
     apply_override(report, current_user, body.field, body.value)
     db.commit()
     return _to_read(report)
+
+
+@router.get("/{report_id}/triage/history", response_model=list[TriageChangeRead])
+def read_triage_history(
+    report_id: UUID, current_user: CurrentUser, db: DbSession
+) -> list[TriageChangeRead]:
+    """The change log (US-18 criterion 1, FR-15): every change a person
+    made to a triage value, newest first, with who made it, the old and new
+    value, and when. Rows are only ever added, by the override above. 404
+    rules match every other report endpoint (NFR-15)."""
+    report = get_owned_report_or_404(db, current_user, report_id)
+    changes = sorted(report.triage_overrides, key=lambda row: row.created_at, reverse=True)
+    return [
+        TriageChangeRead(
+            field=row.field_name,
+            old_value=row.old_value,
+            new_value=row.new_value,
+            changed_by=row.user.email,
+            changed_at=row.created_at,
+        )
+        for row in changes
+    ]
 
 
 def ensure_triage(db: Session, report: BugReport) -> None:

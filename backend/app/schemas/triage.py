@@ -1,5 +1,7 @@
 """Request and response shapes for the triage endpoints (`docs/design.md`
-section 7.3, US-15, US-16, US-17)."""
+section 7.3, US-15, US-16, US-17, US-18)."""
+
+from datetime import datetime
 
 from pydantic import BaseModel, model_validator
 
@@ -23,6 +25,18 @@ class TriageRead(BaseModel):
     priority: TriageValueRead
     category: TriageValueRead
     reproducibility: TriageValueRead
+
+
+class TriageChangeRead(BaseModel):
+    """One entry of the change log (US-18 criterion 1): who changed which
+    field, from what, to what, and when. `changed_by` is the email of the
+    person who made the change."""
+
+    field: TriageField
+    old_value: str
+    new_value: str
+    changed_by: str
+    changed_at: datetime
 
 
 class TriageOverrideRequest(BaseModel):
