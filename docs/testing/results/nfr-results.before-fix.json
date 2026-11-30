@@ -1,0 +1,318 @@
+{
+  "run_at": "2026-11-30T16:24:53+00:00",
+  "machine": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10",
+    "cpu_count": 12,
+    "server": "http://127.0.0.1:8766 (uvicorn, 1 worker)",
+    "database": "PostgreSQL 16 + pgvector 0.8 in Docker"
+  },
+  "security": {
+    "password_hash": {
+      "algorithm_prefix": "argon2id",
+      "version": "v=19",
+      "parameters": "m=65536,t=3,p=4",
+      "hash_length_chars": 97,
+      "plaintext_in_hash": false,
+      "same_password_same_hash": false,
+      "example_redacted": "$argon2id$v=19$m=65536,t=3,p=4$9wn0djw5B...",
+      "login_mean_ms_10_runs": 154.3
+    },
+    "session_token": {
+      "header": {
+        "alg": "HS256",
+        "typ": "JWT"
+      },
+      "claims_present": [
+        "exp",
+        "iat",
+        "sub"
+      ],
+      "lifetime_seconds": 3600,
+      "sub_is_user_id": true,
+      "cookie_flags": [
+        "HttpOnly",
+        "Max-Age=3600",
+        "Path=/",
+        "SameSite=lax"
+      ]
+    },
+    "forged_tokens": {
+      "valid_token": 200,
+      "signature_tampered": 401,
+      "signed_with_another_key": 401,
+      "expired_one_minute_ago": 401,
+      "alg_none_unsigned": 401
+    },
+    "token_encryption": {
+      "ciphertext_prefix": "gAAAAA",
+      "ciphertext_length": 120,
+      "plaintext_in_ciphertext": false,
+      "two_encryptions_differ": true,
+      "round_trip_ok": true
+    },
+    "github_connection_columns": [
+      "id",
+      "user_id",
+      "encrypted_token",
+      "login",
+      "repository",
+      "created_at",
+      "updated_at"
+    ],
+    "search_injection": {
+      "sql_injection_status": 200,
+      "sql_injection_hits": 0,
+      "percent_wildcard_hits": 0
+    },
+    "masking": {
+      "detected_types": [
+        "api_key",
+        "email",
+        "password"
+      ],
+      "secrets_left_in_masked_copy": []
+    }
+  },
+  "isolation": {
+    "matrix": [
+      {
+        "endpoint": "GET /api/reports/{id}",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      },
+      {
+        "endpoint": "PATCH /api/reports/{id}",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      },
+      {
+        "endpoint": "DELETE /api/reports/{id}",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      },
+      {
+        "endpoint": "POST /api/reports/{id}/mask",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      },
+      {
+        "endpoint": "POST /api/reports/{id}/analyze",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      },
+      {
+        "endpoint": "GET /api/reports/{id}/analysis",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      },
+      {
+        "endpoint": "POST /api/reports/{id}/environment",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      },
+      {
+        "endpoint": "GET /api/reports/{id}/triage",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      },
+      {
+        "endpoint": "PATCH /api/reports/{id}/triage",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      },
+      {
+        "endpoint": "GET /api/reports/{id}/duplicates",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      },
+      {
+        "endpoint": "POST /api/reports/{id}/duplicates",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      },
+      {
+        "endpoint": "GET /api/reports/{id}/report",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      },
+      {
+        "endpoint": "PATCH /api/reports/{id}/report",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      },
+      {
+        "endpoint": "DELETE /api/reports/{id}/report/fields/summary",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      },
+      {
+        "endpoint": "GET /api/reports/{id}/markdown",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      },
+      {
+        "endpoint": "POST /api/reports/{id}/export",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      },
+      {
+        "endpoint": "POST /api/reports/{id}/review",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      },
+      {
+        "endpoint": "GET /api/reports/{id}/github/preview",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      },
+      {
+        "endpoint": "POST /api/reports/{id}/github/issue",
+        "other_users_report": 404,
+        "nonexistent_id": 404,
+        "same_body_as_nonexistent": true
+      }
+    ],
+    "listed_for_other_user": false,
+    "owner_report_offered_as_candidate_to_other_user": 0,
+    "candidates_seen_by_other_user": 5,
+    "administrator_reading_a_users_report": 404,
+    "owner_still_reads_it": 200
+  },
+  "performance": {
+    "corpus_size_for_search": 120,
+    "endpoints_ms": {
+      "POST /auth/login (argon2 verify)": {
+        "n": 20,
+        "min": 86.3,
+        "p50": 120.8,
+        "p95": 140.1,
+        "max": 144.6,
+        "mean": 119.2
+      },
+      "GET /auth/me": {
+        "n": 50,
+        "min": 9.1,
+        "p50": 14.7,
+        "p95": 27.6,
+        "max": 33.6,
+        "mean": 15.9
+      },
+      "POST /reports (create)": {
+        "n": 20,
+        "min": 25.8,
+        "p50": 33.4,
+        "p95": 44.9,
+        "max": 48.7,
+        "mean": 34.3
+      },
+      "GET /reports (list)": {
+        "n": 50,
+        "min": 12.3,
+        "p50": 19.6,
+        "p95": 32.1,
+        "max": 41.7,
+        "mean": 21.1
+      },
+      "POST /reports/{id}/mask": {
+        "n": 50,
+        "min": 12.7,
+        "p50": 19.5,
+        "p95": 37.4,
+        "max": 39.6,
+        "mean": 21.5
+      },
+      "POST /reports/{id}/analyze (pipeline, model fallback)": {
+        "n": 20,
+        "min": 144.4,
+        "p50": 172.7,
+        "p95": 196.3,
+        "max": 204.0,
+        "mean": 173.4
+      },
+      "GET /reports/{id}/triage": {
+        "n": 50,
+        "min": 14.6,
+        "p50": 23.8,
+        "p95": 41.5,
+        "max": 46.2,
+        "mean": 25.1
+      },
+      "POST /reports/{id}/duplicates (120 issues)": {
+        "n": 30,
+        "min": 248.9,
+        "p50": 362.0,
+        "p95": 518.4,
+        "max": 573.3,
+        "mean": 370.4
+      },
+      "GET /reports/{id}/report (NFR-19)": {
+        "n": 50,
+        "min": 65.6,
+        "p50": 86.9,
+        "p95": 124.7,
+        "max": 186.5,
+        "mean": 91.3
+      },
+      "GET /reports/{id}/markdown": {
+        "n": 50,
+        "min": 65.8,
+        "p50": 97.5,
+        "p95": 118.3,
+        "max": 121.9,
+        "mean": 97.8
+      },
+      "GET /analytics": {
+        "n": 50,
+        "min": 15.6,
+        "p50": 27.0,
+        "p95": 45.6,
+        "max": 53.7,
+        "mean": 29.2
+      }
+    },
+    "import_1000_seconds": 11.0,
+    "import_1000_output": "Imported 880 new, updated 0, skipped 0.",
+    "POST /reports/{id}/duplicates (1000 issues)": {
+      "n": 30,
+      "min": 278.3,
+      "p50": 404.7,
+      "p95": 569.6,
+      "max": 572.2,
+      "mean": 406.8
+    },
+    "concurrent_get_reports": {
+      "users": 20,
+      "requests": 200,
+      "errors": 0,
+      "wall_seconds": 1.77,
+      "throughput_rps": 112.8,
+      "latency_ms": {
+        "n": 200,
+        "min": 60.4,
+        "p50": 158.4,
+        "p95": 281.9,
+        "max": 359.8,
+        "mean": 170.4
+      }
+    }
+  }
+}
