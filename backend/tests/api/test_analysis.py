@@ -8,6 +8,7 @@ backend/tests/analysis/test_client.py follows."""
 
 from uuid import UUID
 
+import app.analysis.client as client_module
 import app.api.analysis as analysis_module
 from app.analysis.schema import RawEnvironmentDetail, RawExtractionResult, RawModelField
 from app.models.analysis import EnvironmentDetail, ExtractedField
@@ -158,6 +159,20 @@ class TestAnalyzeReport:
         fields = {q["field"] for q in questions}
         assert "expected_behaviour" in fields
         assert len(questions) <= 6
+
+    def test_a_server_without_a_gemini_key_analyses_without_a_500(self, client, monkeypatch):
+        """NFR-18: the real `extract`, not a fake, with GEMINI_API_KEY empty.
+        It used to raise while building the Gemini client and return 500;
+        it now falls back to an all-Missing analysis."""
+        no_key = client_module.get_settings().model_copy(update={"gemini_api_key": ""})
+        monkeypatch.setattr(client_module, "get_settings", lambda: no_key)
+        register_and_login(client)
+        report_id = create_report(client, REPORT_TEXT).json()["id"]
+
+        response = client.post(f"/api/reports/{report_id}/analyze")
+
+        assert response.status_code == 200
+        assert response.json()["extraction"]["title"]["label"] == "Missing"
 
     def test_analyzing_an_unknown_report_id_returns_404(self, client):
         register_and_login(client)
