@@ -2,7 +2,7 @@
 
 **Project:** Bug Reproduction & Triage Assistant (React frontend)
 **Run date:** 30 November 2026
-**Result:** **213 of 213** GUI tests passed in 28 suites. Coverage of the frontend code is **100%** on statements (3,684), branches (942), functions (284) and lines.
+**Result:** **231 of 231** GUI tests passed in 29 suites. Coverage of the frontend code is **100%** on statements, branches, functions and lines.
 
 ---
 

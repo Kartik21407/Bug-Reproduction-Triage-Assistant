@@ -7,11 +7,11 @@ This folder holds the project's testing deliverables. Every figure in them comes
 
 | Deliverable | Document | Headline result |
 |---|---|---|
-| Unit testing (white box) and code coverage | this page, §2 | Backend **566** tests, frontend **213** tests, all passing. **100%** coverage on every measure. |
+| Unit testing (white box) and code coverage | this page, §2 | Backend **602** tests, frontend **231** tests, all passing. **100%** coverage on every measure. |
 | Mutation testing | [mutation-testing.md](mutation-testing.md) | 3,552 mutants, score **84.0%** (90.7% excluding message-wording mutants); every survivor categorised |
 | System testing (black box) | [system-and-acceptance-testing.md](system-and-acceptance-testing.md) §3 | **40 / 40** passed (37 / 40 before 3 defects were fixed) |
 | Acceptance testing | [system-and-acceptance-testing.md](system-and-acceptance-testing.md) §4 | 105 criteria: **98 Pass, 7 Partial, 0 Fail** |
-| GUI testing | [gui-testing.md](gui-testing.md) | **213 / 213** passed across 28 suites |
+| GUI testing | [gui-testing.md](gui-testing.md) | **231 / 231** passed across 29 suites |
 | Non-functional testing | [non-functional-testing.md](non-functional-testing.md) | Security and isolation **Pass**; NFR-02 p95 **225 ms** (limit 2,000 ms) |
 
 ## 1. Test levels
@@ -38,7 +38,7 @@ This folder holds the project's testing deliverables. Every figure in them comes
 | | Backend | Frontend |
 |---|---|---|
 | Framework | pytest 9.1.1, pytest-cov 7.1.0, FastAPI `TestClient` | Vitest 2.1.9, React Testing Library 16.3.3, @vitest/coverage-v8 2.1.9 |
-| Tests | 566 passed, 11 skipped | 213 passed |
+| Tests | 602 passed, 11 skipped | 231 passed |
 | Line coverage | **100%** (2,573 / 2,573 statements) | **100%** (3,684 / 3,684) |
 | Branch coverage | **100%** (498 / 498) | **100%** (942 / 942) |
 | Function coverage | — | **100%** (284 / 284) |

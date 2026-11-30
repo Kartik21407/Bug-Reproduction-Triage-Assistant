@@ -29,6 +29,7 @@ from app.db import Base
 
 if TYPE_CHECKING:
     from app.models.analysis import EnvironmentDetail, ExtractedField, FollowUpQuestion
+    from app.models.attachments import ReportAttachment
     from app.models.corpus import DuplicateCandidate, DuplicateDecision, ReportEmbedding
     from app.models.github import GitHubConnection
     from app.models.triage import TriageOverride, TriageValue
@@ -160,4 +161,11 @@ class BugReport(Base):
         back_populates="candidate_report",
         cascade="all, delete-orphan",
         foreign_keys="DuplicateDecision.candidate_report_id",
+    )
+    # Screenshots and PDFs attached to the report (app/models/attachments.py),
+    # oldest first, so they read back in the order they were added.
+    attachments: Mapped[list["ReportAttachment"]] = relationship(
+        back_populates="report",
+        cascade="all, delete-orphan",
+        order_by="ReportAttachment.created_at",
     )

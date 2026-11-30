@@ -46,6 +46,21 @@ export interface ReportRead {
   updated_at: string;
 }
 
+// --- Attachments: screenshots and PDFs on a report ----------------------------
+// Mirrors backend/app/schemas/attachments.py. The file itself is fetched from
+// attachmentUrl() in lib/attachments.ts, never sent in this body.
+
+export type AttachmentType =
+  'image/png' | 'image/jpeg' | 'image/gif' | 'image/webp' | 'application/pdf';
+
+export interface AttachmentRead {
+  id: string;
+  filename: string;
+  content_type: AttachmentType;
+  size_bytes: number;
+  created_at: string;
+}
+
 export interface ReportListResponse {
   items: ReportRead[];
   total: number;

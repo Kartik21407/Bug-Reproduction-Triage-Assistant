@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import NewReport from '@/pages/NewReport';
 
@@ -10,7 +11,9 @@ function renderNewReport() {
   });
   return render(
     <QueryClientProvider client={queryClient}>
-      <NewReport />
+      <MemoryRouter>
+        <NewReport />
+      </MemoryRouter>
     </QueryClientProvider>,
   );
 }

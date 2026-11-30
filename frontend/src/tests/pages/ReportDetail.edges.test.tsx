@@ -20,6 +20,8 @@ const REPORT: ReportRead = {
   updated_at: '2026-01-01T00:00:00Z',
 };
 
+const NO_ATTACHMENTS: never[] = [];
+
 function renderPage(entry = '/reports/r1', pattern = '/reports/:id') {
   renderAt(pattern, entry, <ReportDetail />);
   return userEvent.setup();
@@ -47,7 +49,7 @@ describe('ReportDetail, edge paths', () => {
   });
 
   it('links an analysed report to its analysis and its report, and shows its logs', async () => {
-    fakeApi(() => REPORT);
+    fakeApi((_method, path) => (path.endsWith('/attachments') ? NO_ATTACHMENTS : REPORT));
 
     renderPage();
 
@@ -65,9 +67,9 @@ describe('ReportDetail, edge paths', () => {
   });
 
   it('says something went wrong when a save never reaches the server', async () => {
-    vi.spyOn(globalThis, 'fetch').mockImplementation(async (_url, init) => {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (url, init) => {
       if (init?.method === 'PATCH') throw new TypeError('Failed to fetch');
-      return json(REPORT);
+      return json(String(url).endsWith('/attachments') ? NO_ATTACHMENTS : REPORT);
     });
     const user = renderPage();
 
@@ -79,7 +81,8 @@ describe('ReportDetail, edge paths', () => {
 
   it('shows Saving… while a save runs, then the server’s reason when it fails', async () => {
     let finish: (response: Response) => void = () => {};
-    fakeApi((method) => {
+    fakeApi((method, path) => {
+      if (path.endsWith('/attachments')) return NO_ATTACHMENTS;
       if (method === 'PATCH') {
         return new Promise<Response>((resolve) => {
           finish = resolve;
@@ -102,7 +105,9 @@ describe('ReportDetail, edge paths', () => {
   });
 
   it('puts the text back and leaves edit mode on Cancel, for a report without logs', async () => {
-    const calls = fakeApi(() => ({ ...REPORT, logs: null }));
+    const calls = fakeApi((_method, path) =>
+      path.endsWith('/attachments') ? NO_ATTACHMENTS : { ...REPORT, logs: null },
+    );
     const user = renderPage();
 
     await user.click(await screen.findByRole('button', { name: 'Edit' }));

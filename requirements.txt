@@ -20,6 +20,8 @@ fastapi==0.141.1
 uvicorn[standard]==0.53.0
 pydantic==2.13.5
 pydantic-settings==2.15.0
+# Lets FastAPI read file uploads (multipart/form-data): report attachments.
+python-multipart==0.0.34
 # Powers pydantic.EmailStr, used to validate the email field (US-01 criterion 1).
 email-validator==2.3.0
 
