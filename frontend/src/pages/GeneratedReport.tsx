@@ -153,11 +153,18 @@ export default function GeneratedReport() {
     );
   }
 
+  // A failed save or reset is shown through the mutation's own error below;
+  // it is caught here so it never becomes an unhandled promise rejection,
+  // and the editor stays open so nothing the person typed is lost.
   const saveEdits = async (edits: ReportEditRequest[]) => {
-    for (const edit of edits) {
-      await editReport.mutateAsync(edit);
+    try {
+      for (const edit of edits) {
+        await editReport.mutateAsync(edit);
+      }
+      setEditingKey(null);
+    } catch {
+      // Shown by `saveError`.
     }
-    setEditingKey(null);
   };
 
   const saveTriage = (field: TriageField, value: string) => {
@@ -170,14 +177,21 @@ export default function GeneratedReport() {
       overrideTriage.mutate({ field, value: triage[field].suggested_value });
       return;
     }
-    for (const field of section.fields) {
-      await resetField.mutateAsync(field as EditableField);
+    try {
+      for (const field of section.fields) {
+        await resetField.mutateAsync(field as EditableField);
+      }
+    } catch {
+      // Shown by `saveError`.
     }
   };
 
   // US-25 criterion 1: one click. The Markdown is already loaded, so the
   // copy happens straight from the click; recording the export follows.
   const copyMarkdown = async () => {
+    // The button is disabled until the Markdown has loaded, so this guard
+    // only narrows the type; no click can reach it.
+    /* v8 ignore next */
     if (!markdown) return;
     try {
       await navigator.clipboard.writeText(markdown.markdown);

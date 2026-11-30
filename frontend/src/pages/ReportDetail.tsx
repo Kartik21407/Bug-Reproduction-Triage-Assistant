@@ -57,6 +57,9 @@ export default function ReportDetail() {
 
   // US-07 criterion 2: deletion asks for confirmation.
   const handleDelete = () => {
+    // Without an id no report loads, so the Delete button is never shown;
+    // this guard only narrows the type.
+    /* v8 ignore next */
     if (!id) return;
     if (window.confirm('Delete this report? This cannot be undone.')) {
       deleteReport.mutate(id, { onSuccess: () => navigate('/reports', { replace: true }) });
