@@ -9,6 +9,7 @@ import json
 
 import pytest
 
+import app.analysis.client as client_module
 from app.analysis.client import extract, load_system_prompt
 from app.analysis.schema import RawExtractionResult
 from app.config import Settings
@@ -135,3 +136,27 @@ class TestExtractFallback:
         except Exception as exc:  # pragma: no cover - the assertion below is the real check
             pytest.fail(f"extract() must never raise, got {exc!r}")
         assert result == RawExtractionResult()
+
+
+class TestExtractWithoutAUsableKey:
+    """NFR-18: a server with no Gemini key, or one whose client cannot be
+    built, must fall back to an empty analysis rather than crash with a
+    500. These use the real default model call, not a fake one."""
+
+    @pytest.mark.parametrize("key", ["", "   "])
+    def test_a_missing_or_blank_key_falls_back_without_calling_gemini(self, key, monkeypatch):
+        def must_not_be_built(**_kwargs):  # pragma: no cover - failing here is the bug
+            pytest.fail("no Gemini client should be built without a key")
+
+        monkeypatch.setattr(client_module.genai, "Client", must_not_be_built)
+        settings = _settings().model_copy(update={"gemini_api_key": key})
+
+        assert extract("login crashes", settings=settings) == RawExtractionResult()
+
+    def test_a_client_that_cannot_be_built_falls_back(self, monkeypatch):
+        def broken_client(**_kwargs):
+            raise ValueError("No API key was provided.")
+
+        monkeypatch.setattr(client_module.genai, "Client", broken_client)
+
+        assert extract("login crashes", settings=_settings()) == RawExtractionResult()

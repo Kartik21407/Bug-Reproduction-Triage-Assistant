@@ -32,9 +32,8 @@ from app.config import Settings, get_settings
 # to flag back against NFR-19's wording.
 TIMEOUT_SECONDS = 10
 
-# Lives under app/analysis/, not docs/, since it is read by this module at
-# runtime, not written material (see root CLAUDE.md's commit plan
-# conventions: nothing under docs/ is ever committed).
+# Lives beside this module rather than under docs/, since it is read at
+# runtime and ships inside the backend image (ADR-022).
 _PROMPT_PATH = Path(__file__).resolve().parent / "prompts" / "extraction.v1.md"
 _PROMPT_MARKER = "## System prompt text"
 
@@ -87,9 +86,21 @@ def extract(
     to the prompt. If the retry also fails, returns an empty
     `RawExtractionResult` (every field Missing) rather than raising
     (FR-28). The caller still has to run the result through
-    `verification.py`; nothing returned from here is trusted yet."""
+    `verification.py`; nothing returned from here is trusted yet.
+
+    A missing or empty `GEMINI_API_KEY`, or a Gemini client that cannot be
+    built, falls back the same way: the client is built inside this
+    fallback, not before it, so a misconfigured server returns an empty
+    analysis instead of a 500 (NFR-18)."""
     settings = settings or get_settings()
-    call = model_call or _default_model_call(settings)
+    if model_call is None:
+        if not settings.gemini_api_key.strip():
+            return RawExtractionResult()
+        try:
+            model_call = _default_model_call(settings)
+        except Exception:
+            return RawExtractionResult()
+    call = model_call
     system_prompt = load_system_prompt()
 
     result = _attempt(call, system_prompt, report_text)
