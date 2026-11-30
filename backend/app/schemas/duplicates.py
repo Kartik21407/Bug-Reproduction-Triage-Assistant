@@ -5,6 +5,8 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+from app.corpus.explain import Explanation
+
 Decision = Literal["duplicate", "not_duplicate"]
 
 
@@ -14,7 +16,10 @@ class DuplicateCandidateRead(BaseModel):
     against. `url` is the issue's own address for a corpus issue, or the
     in-app path of the user's own earlier report. `label` is only ever
     "Likely duplicate" or "Possible duplicate" (US-20 criterion 3);
-    `decision` is a person's, never the system's (US-21, DR-05)."""
+    `decision` is a person's, never the system's (US-21, DR-05).
+    `explanation` is why it looks similar: the shared key terms and the
+    matching fields (US-22). It is evidence for a person, never part of the
+    score."""
 
     id: str
     candidate_id: str
@@ -25,6 +30,7 @@ class DuplicateCandidateRead(BaseModel):
     label: str
     rank: int
     decision: Decision | None = None
+    explanation: Explanation | None = None
 
 
 class DuplicateDecisionRequest(BaseModel):
