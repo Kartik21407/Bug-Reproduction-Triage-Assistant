@@ -1,12 +1,76 @@
-"""Tests for GET /api/analytics (app/api/analytics.py, US-29): three series
-built from the signed-in user's own reports, and the empty state."""
+"""Tests for GET /api/analytics and GET /api/analytics/missing-fields
+(app/api/analytics.py, US-29, US-30): three series and the most commonly
+missing fields, built from the signed-in user's own reports, and the empty
+state."""
 
 from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import update
 
+import app.api.analysis as analysis_module
+from app.analysis.schema import RawExtractionResult
 from app.models.core import BugReport
 from tests.conftest import TestingSessionLocal, create_report, register_and_login
+
+ESSENTIAL = ["expected_behaviour", "actual_behaviour", "frequency", "steps", "environment"]
+
+
+def _analysed_report(client, text: str) -> dict:
+    """Creates and analyses a report with nothing extracted, so every
+    essential field is missing. The caller has already faked `extract`."""
+    report_id = create_report(client, text).json()["id"]
+    return client.post(f"/api/reports/{report_id}/analyze").json() | {"id": report_id}
+
+
+class TestMissingFields:
+    """US-30 criterion 1 (DEF-03)."""
+
+    def test_no_analysed_report_is_the_empty_state(self, client):
+        register_and_login(client)
+        create_report(client, "A draft that was never analysed, so nothing is known.")
+
+        body = client.get("/api/analytics/missing-fields").json()
+
+        assert body["analysed_reports"] == 0
+        assert [f["field"] for f in body["fields"]] == ESSENTIAL
+        assert all(f["count"] == 0 for f in body["fields"])
+
+    def test_fields_are_ranked_by_how_many_analysed_reports_miss_them(self, client, monkeypatch):
+        monkeypatch.setattr(analysis_module, "extract", lambda text: RawExtractionResult())
+        register_and_login(client)
+        first = _analysed_report(client, "The settings page crashes when I click save.")
+        _analysed_report(client, "The upload button does nothing on the profile page.")
+        create_report(client, "A draft that was never analysed, so it does not count.")
+        frequency = next(q for q in first["questions"] if q["field"] == "frequency")
+        client.post(
+            f"/api/reports/{first['id']}/questions/{frequency['id']}/answer",
+            json={"answer": "Every time"},
+        )
+
+        body = client.get("/api/analytics/missing-fields").json()
+
+        assert body["analysed_reports"] == 2
+        ranked = [(f["field"], f["name"], f["count"]) for f in body["fields"]]
+        assert ranked == [
+            ("expected_behaviour", "Expected behaviour", 2),
+            ("actual_behaviour", "Actual behaviour", 2),
+            ("steps", "Reproduction steps", 2),
+            ("environment", "Environment", 2),
+            ("frequency", "Frequency", 1),
+        ]
+
+    def test_another_users_reports_never_count(self, client, monkeypatch):
+        """NFR-15."""
+        monkeypatch.setattr(analysis_module, "extract", lambda text: RawExtractionResult())
+        register_and_login(client, "owner@example.com")
+        _analysed_report(client, "The settings page crashes when I click save.")
+        client.post("/api/auth/logout")
+        register_and_login(client, "someone-else@example.com")
+
+        assert client.get("/api/analytics/missing-fields").json()["analysed_reports"] == 0
+
+    def test_not_signed_in_returns_401(self, client):
+        assert client.get("/api/analytics/missing-fields").status_code == 401
 
 
 def _counts(series: list[dict]) -> dict[str, int]:

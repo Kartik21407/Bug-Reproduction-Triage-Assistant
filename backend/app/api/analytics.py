@@ -1,18 +1,38 @@
-"""The dashboard's numbers (US-29, FR-25): reports by severity, by category
-and by week, from the signed-in user's own reports only."""
+"""The dashboard's numbers (US-29, US-30, FR-25): reports by severity, by
+category and by week, and the fields most often missing, from the
+signed-in user's own reports only."""
 
 from datetime import UTC, date, datetime, timedelta
 
 from fastapi import APIRouter
 from sqlalchemy import select
 
+from app.analysis.completeness import compute_completeness
+from app.analysis.questions import ESSENTIAL_FIELDS
 from app.deps import CurrentUser, DbSession
 from app.models.core import BugReport
 from app.models.triage import TriageValue
-from app.schemas.analytics import AnalyticsRead, Count, PeriodCount
+from app.report.store import read_extraction
+from app.schemas.analytics import (
+    AnalyticsRead,
+    Count,
+    MissingFieldCount,
+    MissingFieldsRead,
+    PeriodCount,
+)
 from app.triage.rules import CATEGORIES, SEVERITIES
 
 router = APIRouter(tags=["analytics"])
+
+# How each essential field is named to a person, matching the frontend's
+# FIELD_LABELS.
+MISSING_FIELD_NAMES = {
+    "expected_behaviour": "Expected behaviour",
+    "actual_behaviour": "Actual behaviour",
+    "frequency": "Frequency",
+    "steps": "Reproduction steps",
+    "environment": "Environment",
+}
 
 NOT_TRIAGED = "Not triaged"
 # The timeline covers at most this many weeks, ending this week.
@@ -66,4 +86,32 @@ def read_analytics(current_user: CurrentUser, db: DbSession) -> AnalyticsRead:
         by_severity=[Count(name=k, count=v) for k, v in severity_counts.items()],
         by_category=[Count(name=k, count=v) for k, v in category_counts.items()],
         by_week=by_week,
+    )
+
+
+@router.get("/analytics/missing-fields", response_model=MissingFieldsRead)
+def read_missing_fields(current_user: CurrentUser, db: DbSession) -> MissingFieldsRead:
+    """The essential fields the user's analysed reports most often leave
+    out, most often first, with how many reports miss each (US-30 criterion
+    1). "Missing" is the same rule the completeness score uses (US-13), so
+    the two never disagree. Only analysed reports count: a Draft has not
+    been read yet, so nothing about it is known to be missing. Only the
+    user's own reports count (NFR-15)."""
+    reports = db.execute(
+        select(BugReport).where(BugReport.user_id == current_user.id, BugReport.state != "Draft")
+    ).scalars()
+    counts = dict.fromkeys(ESSENTIAL_FIELDS, 0)
+    analysed = 0
+    for report in reports:
+        analysed += 1
+        for field in compute_completeness(read_extraction(report)).missing_fields:
+            counts[field] += 1
+    # sorted() is stable, so equal counts keep the essential fields' order.
+    ranked = sorted(counts.items(), key=lambda item: item[1], reverse=True)
+    return MissingFieldsRead(
+        analysed_reports=analysed,
+        fields=[
+            MissingFieldCount(field=field, name=MISSING_FIELD_NAMES[field], count=count)
+            for field, count in ranked
+        ],
     )

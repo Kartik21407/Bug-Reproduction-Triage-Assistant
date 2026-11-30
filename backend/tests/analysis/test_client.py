@@ -160,3 +160,44 @@ class TestExtractWithoutAUsableKey:
         monkeypatch.setattr(client_module.genai, "Client", broken_client)
 
         assert extract("login crashes", settings=_settings()) == RawExtractionResult()
+
+
+class TestDefaultModelCall:
+    """The real Gemini call path, with only the SDK's client object faked:
+    what this module sends, and that the response text is what it returns."""
+
+    def test_the_prompt_report_model_and_schema_are_sent_to_gemini(self, monkeypatch):
+        sent: dict = {}
+
+        class FakeModels:
+            def generate_content(self, model, contents, config):
+                sent.update(model=model, contents=contents, config=config)
+                return type("Response", (), {"text": VALID_RESPONSE})()
+
+        class FakeClient:
+            def __init__(self, api_key):
+                sent["api_key"] = api_key
+                self.models = FakeModels()
+
+        monkeypatch.setattr(client_module.genai, "Client", FakeClient)
+        settings = _settings()
+
+        result = extract("login crashes", settings=settings)
+
+        assert result.title.value == "Login crashes on wrong password"
+        assert sent["api_key"] == "test-key"
+        assert sent["model"] == settings.gemini_model
+        assert sent["contents"] == "login crashes"
+        assert sent["config"].system_instruction == load_system_prompt()
+        assert sent["config"].response_schema is RawExtractionResult
+        assert sent["config"].http_options.timeout == client_module.TIMEOUT_SECONDS * 1000
+
+
+class TestPromptFile:
+    def test_a_prompt_file_without_its_section_marker_is_an_error(self, monkeypatch, tmp_path):
+        broken = tmp_path / "extraction.v1.md"
+        broken.write_text("# A prompt file with no system prompt section\n", encoding="utf-8")
+        monkeypatch.setattr(client_module, "_PROMPT_PATH", broken)
+
+        with pytest.raises(ValueError, match="no '## System prompt text' section"):
+            load_system_prompt()

@@ -24,3 +24,20 @@ class AnalyticsRead(BaseModel):
     by_severity: list[Count]
     by_category: list[Count]
     by_week: list[PeriodCount]
+
+
+class MissingFieldCount(BaseModel):
+    """One essential field, its name as shown to a person, and how many of
+    the user's analysed reports leave it out."""
+
+    field: str
+    name: str
+    count: int
+
+
+class MissingFieldsRead(BaseModel):
+    """US-30 criterion 1: every essential field, most often missing first.
+    `analysed_reports` of zero means there is nothing to rank yet."""
+
+    analysed_reports: int
+    fields: list[MissingFieldCount]
