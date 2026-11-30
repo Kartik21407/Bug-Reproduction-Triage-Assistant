@@ -119,6 +119,22 @@ class TestRanking:
         assert candidate["source"] == "corpus"
         assert candidate["url"] == "https://github.com/acme/app/issues/1"
 
+    def test_each_candidate_explains_why_it_looks_similar(self, client, monkeypatch):
+        """US-22 criterion 1 (DEF-02): the shared key terms reach the
+        response, not only the search that computed them."""
+        _use_scores(monkeypatch, {"Settings page shows a blank screen": 0.90})
+        _import_corpus(["Settings page shows a blank screen"])
+        register_and_login(client)
+        report_id = create_report(client, REPORT_TEXT).json()["id"]
+
+        searched = client.post(f"/api/reports/{report_id}/duplicates").json()
+        reread = client.get(f"/api/reports/{report_id}/duplicates").json()
+
+        for body in (searched, reread):
+            explanation = body["candidates"][0]["explanation"]
+            assert {"settings", "blank", "screen"} <= set(explanation["shared_terms"])
+            assert isinstance(explanation["matching_fields"], list)
+
     def test_searching_again_replaces_the_previous_candidates(self, client, monkeypatch):
         _use_scores(monkeypatch, {"Close match": 0.90})
         _import_corpus(["Close match"])
@@ -340,6 +356,15 @@ class TestDecisions:
 
         assert changed["candidates"][0]["decision"] == "not_duplicate"
         assert taken_back["candidates"][0]["decision"] is None
+
+    def test_taking_back_a_decision_never_made_changes_nothing(self, client, monkeypatch):
+        report_id, candidate = self._searched(client, monkeypatch)
+        url = f"/api/reports/{report_id}/duplicates/{candidate['candidate_id']}/decision"
+
+        response = client.put(url, json={"decision": None})
+
+        assert response.status_code == 200
+        assert [c["decision"] for c in response.json()["candidates"]] == [None, None]
 
     def test_an_unknown_decision_or_candidate_is_rejected(self, client, monkeypatch):
         report_id, candidate = self._searched(client, monkeypatch)
