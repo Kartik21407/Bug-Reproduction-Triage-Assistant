@@ -1,10 +1,13 @@
-"""Tests for GET and PATCH /api/reports/{id}/triage (app/api/triage.py), and
-for triage being refreshed by analysis (US-15, US-16, US-17, FR-15).
+"""Tests for GET and PATCH /api/reports/{id}/triage and GET .../history
+(app/api/triage.py), and for triage being refreshed by analysis (US-15,
+US-16, US-17, US-18, FR-15).
 
 Every analyze call replaces app.api.analysis.extract with a fake, so no
 test makes a real Gemini call."""
 
-from sqlalchemy import select
+from datetime import UTC, datetime, timedelta
+
+from sqlalchemy import select, update
 
 import app.api.analysis as analysis_module
 from app.analysis.schema import RawExtractionResult
@@ -12,6 +15,58 @@ from app.models.triage import TriageOverride, TriageValue
 from tests.conftest import TestingSessionLocal, create_report, register_and_login
 
 CRASH_REPORT = "The app crashes when I click save on the settings page."
+
+
+class TestTriageHistory:
+    """US-18 criterion 1 (DEF-01): the change log is readable through the
+    API, not only stored."""
+
+    def test_the_change_log_lists_who_changed_what_newest_first(self, client):
+        register_and_login(client, "pm@example.com")
+        report_id = create_report(client, CRASH_REPORT).json()["id"]
+        client.patch(f"/api/reports/{report_id}/triage", json={"field": "severity", "value": "Low"})
+        client.patch(f"/api/reports/{report_id}/triage", json={"field": "priority", "value": "P1"})
+        # Both changes can land in the same clock second; date the first one
+        # an hour earlier so "newest first" has one right answer.
+        with TestingSessionLocal() as db:
+            db.execute(
+                update(TriageOverride)
+                .where(TriageOverride.field_name == "severity")
+                .values(created_at=datetime.now(UTC) - timedelta(hours=1))
+            )
+            db.commit()
+
+        response = client.get(f"/api/reports/{report_id}/triage/history")
+
+        assert response.status_code == 200
+        log = response.json()
+        assert [(c["field"], c["old_value"], c["new_value"]) for c in log] == [
+            ("priority", "P2", "P1"),
+            ("severity", "High", "Low"),
+        ]
+        assert {c["changed_by"] for c in log} == {"pm@example.com"}
+        assert all(datetime.fromisoformat(c["changed_at"]) for c in log)
+
+    def test_a_report_nobody_changed_has_an_empty_change_log(self, client):
+        register_and_login(client)
+        report_id = create_report(client, CRASH_REPORT).json()["id"]
+
+        assert client.get(f"/api/reports/{report_id}/triage/history").json() == []
+
+    def test_another_users_change_log_returns_404(self, client):
+        """NFR-15, matching every other report endpoint."""
+        register_and_login(client, "owner@example.com")
+        report_id = create_report(client, CRASH_REPORT).json()["id"]
+        client.patch(f"/api/reports/{report_id}/triage", json={"field": "severity", "value": "Low"})
+        client.post("/api/auth/logout")
+        register_and_login(client, "someone-else@example.com")
+
+        assert client.get(f"/api/reports/{report_id}/triage/history").status_code == 404
+
+    def test_the_change_log_requires_a_session(self, client):
+        url = "/api/reports/00000000-0000-0000-0000-000000000000/triage/history"
+
+        assert client.get(url).status_code == 401
 
 
 def _analyze_with_empty_extraction(client, monkeypatch, report_id: str) -> None:
