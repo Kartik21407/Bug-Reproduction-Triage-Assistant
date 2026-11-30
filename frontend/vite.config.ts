@@ -1,10 +1,14 @@
-import { defineConfig } from 'vitest/config';
+import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'node:path';
 
 // The dev server proxies /api to the backend so that the browser sees one
 // origin. That is what makes the httpOnly SameSite=Lax session cookie work
 // without CORS or CSRF workarounds. See ADR-004 in docs/adr.md.
+//
+// Test settings live in vitest.config.ts. Vitest ships its own copy of Vite,
+// and importing it here made the build's `tsc -b` fail on two clashing sets
+// of Vite types.
 export default defineConfig({
   plugins: [react()],
   resolve: {
@@ -19,11 +23,5 @@ export default defineConfig({
         changeOrigin: false,
       },
     },
-  },
-  test: {
-    environment: 'jsdom',
-    globals: true,
-    setupFiles: './src/tests/setup.ts',
-    css: false,
   },
 });

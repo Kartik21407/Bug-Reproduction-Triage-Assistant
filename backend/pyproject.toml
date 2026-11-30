@@ -47,3 +47,20 @@ testpaths = ["tests"]
 # being installed. Nothing here is built or published as a wheel.
 pythonpath = ["."]
 addopts = "-ra"
+
+# `pytest --cov`: statement and branch coverage of app/, failing below 100%.
+# docs/testing/README.md records the result.
+[tool.coverage.run]
+source = ["app"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 100
+
+# Mutation testing (docs/testing/mutation-testing.md). mutmut 3 needs fork(),
+# so it runs on Linux or macOS, or in a Linux container on Windows.
+[tool.mutmut]
+paths_to_mutate = ["app/"]
+tests_dir = ["tests/"]
