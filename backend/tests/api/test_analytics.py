@@ -5,12 +5,12 @@ state."""
 
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import update
+from sqlalchemy import event, update
 
 import app.api.analysis as analysis_module
 from app.analysis.schema import RawExtractionResult
 from app.models.core import BugReport
-from tests.conftest import TestingSessionLocal, create_report, register_and_login
+from tests.conftest import TestingSessionLocal, create_report, engine, register_and_login
 
 ESSENTIAL = ["expected_behaviour", "actual_behaviour", "frequency", "steps", "environment"]
 
@@ -22,8 +22,36 @@ def _analysed_report(client, text: str) -> dict:
     return client.post(f"/api/reports/{report_id}/analyze").json() | {"id": report_id}
 
 
+def _queries_for(client, url: str) -> int:
+    """How many SQL statements one GET runs."""
+    statements: list[str] = []
+
+    def record(conn, cursor, statement, *args):
+        statements.append(statement)
+
+    event.listen(engine, "before_cursor_execute", record)
+    try:
+        client.get(url)
+    finally:
+        event.remove(engine, "before_cursor_execute", record)
+    return len(statements)
+
+
 class TestMissingFields:
     """US-30 criterion 1 (DEF-03)."""
+
+    def test_the_number_of_queries_does_not_grow_with_the_reports(self, client, monkeypatch):
+        """Each report's fields are loaded together, not with two queries
+        per report: against the hosted database every query is a network
+        round trip, and the Dashboard waited on one pair per report."""
+        monkeypatch.setattr(analysis_module, "extract", lambda text: RawExtractionResult())
+        register_and_login(client)
+        _analysed_report(client, "The settings page crashes when I click save.")
+        with_one = _queries_for(client, "/api/analytics/missing-fields")
+        for n in range(5):
+            _analysed_report(client, f"The upload button number {n} does nothing at all.")
+
+        assert _queries_for(client, "/api/analytics/missing-fields") == with_one
 
     def test_no_analysed_report_is_the_empty_state(self, client):
         register_and_login(client)
