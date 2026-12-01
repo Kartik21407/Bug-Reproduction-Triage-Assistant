@@ -9,11 +9,13 @@ import { Link, useParams } from 'react-router-dom';
 import { useCreateIssue, useIssuePreview } from '@/hooks/useGithub';
 import { ApiRequestError } from '@/lib/api';
 import { ErrorState, LoadingState } from '@/components/states';
+import { githubSettingsFrom } from '@/lib/returnTo';
 
 export default function GitHubIssue() {
   const { id } = useParams<{ id: string }>();
   const reportId = id ?? '';
   const [acknowledged, setAcknowledged] = useState(false);
+
   const { data: preview, isLoading, error } = useIssuePreview(reportId);
   const createIssue = useCreateIssue(reportId);
 
@@ -37,16 +39,20 @@ export default function GitHubIssue() {
 
   const filedUrl = createIssue.data?.issue_url ?? preview.issue_url;
   const needsAcknowledgement = preview.likely_duplicates.length > 0;
+
   const canConfirm =
     Boolean(preview.repository) &&
     !filedUrl &&
     (!needsAcknowledgement || acknowledged) &&
     !createIssue.isPending;
 
+  const settingsUrl = githubSettingsFrom(`/reports/${reportId}/github`);
+
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6 p-6">
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-xl font-semibold">File on GitHub</h1>
+
         <Link
           to={`/reports/${reportId}/report`}
           className="shrink-0 btn-secondary px-3 py-2 text-sm"
@@ -67,8 +73,12 @@ export default function GitHubIssue() {
       {!preview.repository && !filedUrl && (
         <p className="text-sm">
           Connect GitHub and choose a repository first, in{' '}
-          <Link to="/settings/github" className="font-medium underline">
+          <Link to={settingsUrl} className="font-medium underline">
             GitHub settings
+          </Link>
+          {' or '}
+          <Link to={settingsUrl} className="font-medium underline">
+            Choose a repository
           </Link>
           .
         </p>
@@ -91,16 +101,39 @@ export default function GitHubIssue() {
       >
         <div className="flex flex-col gap-0.5">
           <span className="text-xs font-medium text-muted-foreground">Repository</span>
-          <span className="text-sm">{preview.repository ?? 'None chosen'}</span>
+
+          {preview.repository ? (
+            <div className="flex items-center gap-3">
+              <a
+                href={`https://github.com/${preview.repository}`}
+                target="_blank"
+                rel="noreferrer"
+                className="text-sm font-medium underline"
+              >
+                {preview.repository}
+              </a>
+
+              {!filedUrl && (
+                <Link to={settingsUrl} className="text-xs font-medium underline">
+                  Change repository or token
+                </Link>
+              )}
+            </div>
+          ) : (
+            <span className="text-sm">None chosen</span>
+          )}
         </div>
+
         <div className="flex flex-col gap-0.5">
           <span className="text-xs font-medium text-muted-foreground">Title</span>
           <span className="text-sm font-medium">{preview.title}</span>
         </div>
+
         <div className="flex flex-col gap-0.5">
           <span className="text-xs font-medium text-muted-foreground">Labels</span>
           <span className="text-sm">{preview.labels.join(', ') || 'None'}</span>
         </div>
+
         <div className="flex flex-col gap-0.5">
           <span className="text-xs font-medium text-muted-foreground">Body (Markdown)</span>
           <pre className="max-h-96 overflow-auto whitespace-pre-wrap rounded-lg border bg-white p-3 font-mono text-xs">
@@ -112,6 +145,7 @@ export default function GitHubIssue() {
       {needsAcknowledgement && !filedUrl && (
         <div className="flex flex-col gap-2 rounded-xl border border-amber-400 bg-card p-3">
           <p className="text-sm font-medium">This report has likely duplicates</p>
+
           <ul className="list-disc pl-5 text-sm">
             {preview.likely_duplicates.map((duplicate) => (
               <li key={duplicate.url}>
@@ -130,6 +164,7 @@ export default function GitHubIssue() {
               </li>
             ))}
           </ul>
+
           <label className="flex items-start gap-2 text-sm">
             <input
               type="checkbox"
@@ -143,13 +178,23 @@ export default function GitHubIssue() {
       )}
 
       {createIssue.error && (
-        <ErrorState
-          message={
-            createIssue.error instanceof ApiRequestError
-              ? createIssue.error.message
-              : 'Filing failed. Your report is unchanged; try again.'
-          }
-        />
+        <div className="flex flex-col gap-2">
+          <ErrorState
+            message={
+              createIssue.error instanceof ApiRequestError
+                ? createIssue.error.message
+                : 'Filing failed. Your report is unchanged; try again.'
+            }
+          />
+
+          <p className="text-sm">
+            <span>Update your GitHub token or repository in </span>
+            <Link to={settingsUrl} className="font-medium underline">
+              GitHub settings
+            </Link>
+            <span>. you will come back here afterwards.</span>
+          </p>
+        </div>
       )}
 
       {!filedUrl && (
