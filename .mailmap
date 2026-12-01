@@ -1,0 +1,17 @@
+# Maps every name and email a team member has committed under to one
+# identity, so `git shortlog -sne` and `git log` show one line per person.
+# Format: Proper Name <proper email> [Commit Name] <commit email>
+# Names and student IDs follow the Team Members table in README.md.
+
+Kartik Shah <202401084@dau.ac.in>
+Katuri Anushree <202401086@dau.ac.in>
+Kevin Rank <202401091@dau.ac.in>
+Priyanshi Kotadiya <202401097@dau.ac.in>
+Muneet Sadhwani <202401123@dau.ac.in>
+Dhruv Nagani <202401124@dau.ac.in>
+Harshil Patel <202401144@dau.ac.in>
+Dev Parmar <202401138@dau.ac.in>
+Dev Parmar <202401138@dau.ac.in> <kangooparmar@gmail.com>
+Yashraj Jadeja <202401072@dau.ac.in> <yashrajjadeja477@gmail.com>
+Shubham Mishra <202301100@dau.ac.in>
+Shubham Mishra <202301100@dau.ac.in> <316286445+202301100-byte@users.noreply.github.com>

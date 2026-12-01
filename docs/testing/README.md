@@ -7,11 +7,11 @@ This folder holds the project's testing deliverables. Every figure in them comes
 
 | Deliverable | Document | Headline result |
 |---|---|---|
-| Unit testing (white box) and code coverage | this page, §2 | Backend **603** tests, frontend **231** tests, all passing. **100%** coverage on every measure. |
+| Unit testing (white box) and code coverage | this page, §2 | Backend **603** tests, frontend **250** tests, all passing. **100%** coverage on every measure. |
 | Mutation testing | [mutation-testing.md](mutation-testing.md) | 3,552 mutants, score **84.0%** (90.7% excluding message-wording mutants); every survivor categorised |
 | System testing (black box) | [system-and-acceptance-testing.md](system-and-acceptance-testing.md) §3 | **40 / 40** passed (37 / 40 before 3 defects were fixed) |
 | Acceptance testing | [system-and-acceptance-testing.md](system-and-acceptance-testing.md) §4 | 105 criteria: **98 Pass, 7 Partial, 0 Fail** |
-| GUI testing | [gui-testing.md](gui-testing.md) | **231 / 231** passed across 29 suites |
+| GUI testing | [gui-testing.md](gui-testing.md) | **250 / 250** passed across 30 suites |
 | Non-functional testing | [non-functional-testing.md](non-functional-testing.md) | Security and isolation **Pass**; NFR-02 p95 **225 ms** (limit 2,000 ms) |
 
 ## 1. Test levels
@@ -38,11 +38,11 @@ This folder holds the project's testing deliverables. Every figure in them comes
 | | Backend | Frontend |
 |---|---|---|
 | Framework | pytest 9.1.1, pytest-cov 7.1.0, FastAPI `TestClient` | Vitest 2.1.9, React Testing Library 16.3.3, @vitest/coverage-v8 2.1.9 |
-| Tests | 603 passed, 11 skipped | 231 passed |
-| Line coverage | **100%** (2,670 / 2,670 statements) | **100%** (3,994 / 3,994) |
-| Branch coverage | **100%** (518 / 518) | **100%** (1,029 / 1,029) |
-| Function coverage | — | **100%** (308 / 308) |
-| Enforced | `fail_under = 100` in `backend/pyproject.toml` | `thresholds: 100` in `frontend/vitest.config.ts` |
+| Tests | 603 passed, 11 skipped | 250 passed |
+| Line coverage | **100%** (2,670 / 2,670 statements) | **100%** (4,045 / 4,045) |
+| Branch coverage | **100%** (518 / 518) | **100%** (1,041 / 1,041) |
+| Function coverage | — | **100%** (310 / 310) |
+| Enforced | `fail_under = 100` in `backend/pyproject.toml`; CI runs `pytest --cov` | `thresholds: 100` in `frontend/vitest.config.ts`; CI runs `npm run test:coverage` |
 | Command | `cd backend && pytest --cov` | `cd frontend && npm run test:coverage` |
 
 The 11 skipped tests call the real Gemini API to check prompt-injection resistance. They cost money per run and give non-deterministic answers, so they run only with `RUN_LIVE_GEMINI_TESTS=1`.

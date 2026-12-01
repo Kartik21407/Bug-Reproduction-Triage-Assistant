@@ -4,3 +4,10 @@ dist/
 .env.*
 !.env.example
 coverage/
+
+# TypeScript build output. tsconfig*.json send it to node_modules/.tmp; these
+# guard against older copies, which Vite would otherwise load in place of
+# vite.config.ts.
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
