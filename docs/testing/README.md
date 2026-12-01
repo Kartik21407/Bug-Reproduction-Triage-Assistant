@@ -1,13 +1,13 @@
 # Testing: Overview and Results
 
 **Project:** Bug Reproduction & Triage Assistant
-**Run date:** 30 November 2026
+**Run date:** 1 December 2026
 
 This folder holds the project's testing deliverables. Every figure in them comes from an actual run, and the raw outputs are in [`results/`](results/).
 
 | Deliverable | Document | Headline result |
 |---|---|---|
-| Unit testing (white box) and code coverage | this page, §2 | Backend **602** tests, frontend **231** tests, all passing. **100%** coverage on every measure. |
+| Unit testing (white box) and code coverage | this page, §2 | Backend **603** tests, frontend **231** tests, all passing. **100%** coverage on every measure. |
 | Mutation testing | [mutation-testing.md](mutation-testing.md) | 3,552 mutants, score **84.0%** (90.7% excluding message-wording mutants); every survivor categorised |
 | System testing (black box) | [system-and-acceptance-testing.md](system-and-acceptance-testing.md) §3 | **40 / 40** passed (37 / 40 before 3 defects were fixed) |
 | Acceptance testing | [system-and-acceptance-testing.md](system-and-acceptance-testing.md) §4 | 105 criteria: **98 Pass, 7 Partial, 0 Fail** |
@@ -38,10 +38,10 @@ This folder holds the project's testing deliverables. Every figure in them comes
 | | Backend | Frontend |
 |---|---|---|
 | Framework | pytest 9.1.1, pytest-cov 7.1.0, FastAPI `TestClient` | Vitest 2.1.9, React Testing Library 16.3.3, @vitest/coverage-v8 2.1.9 |
-| Tests | 602 passed, 11 skipped | 231 passed |
-| Line coverage | **100%** (2,573 / 2,573 statements) | **100%** (3,684 / 3,684) |
-| Branch coverage | **100%** (498 / 498) | **100%** (942 / 942) |
-| Function coverage | — | **100%** (284 / 284) |
+| Tests | 603 passed, 11 skipped | 231 passed |
+| Line coverage | **100%** (2,670 / 2,670 statements) | **100%** (3,994 / 3,994) |
+| Branch coverage | **100%** (518 / 518) | **100%** (1,029 / 1,029) |
+| Function coverage | — | **100%** (308 / 308) |
 | Enforced | `fail_under = 100` in `backend/pyproject.toml` | `thresholds: 100` in `frontend/vitest.config.ts` |
 | Command | `cd backend && pytest --cov` | `cd frontend && npm run test:coverage` |
 

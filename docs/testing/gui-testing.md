@@ -1,8 +1,8 @@
 # GUI Testing Report
 
 **Project:** Bug Reproduction & Triage Assistant (React frontend)
-**Run date:** 30 November 2026
-**Result:** **231 of 231** GUI tests passed in 29 suites. Coverage of the frontend code is **100%** on statements, branches, functions and lines.
+**Run date:** 1 December 2026
+**Result:** **231 of 231** GUI tests passed in 29 suites. Coverage of the frontend code is **100%** on statements (3,994), branches (1,029), functions (308) and lines (3,994).
 
 ---
 
@@ -42,6 +42,7 @@ Run with `cd frontend && npm test` (all suites), or `npm run test:coverage` for 
 |---|---|---:|---:|---:|
 | `ReportDetail.test.tsx` | Smoke test that the suite runs | 1 | 1 | 0.00 |
 | `app/Core.test.tsx` | Entry point, App shell, query retry rule, API client errors, current-user query, admin route | 13 | 13 | 1.12 |
+| `components/Attachments.test.tsx` | Attachment picker validation, multipart upload, previews, PDF links, removal, error handling | 18 | 18 | 6.46 |
 | `components/Components.test.tsx` | Every shared component on its own: section editor, environment panel, duplicate list, questions, masked items, password field, field card, source panel, report input | 30 | 30 | 4.28 |
 | `pages/Admin.edges.test.tsx` | Admin load failures, reactivation, reset to defaults, every import status | 8 | 8 | 4.95 |
 | `pages/Admin.test.tsx` | Deactivate accounts, thresholds, import settings (US-03, US-28, US-31) | 7 | 7 | 2.67 |
@@ -68,13 +69,13 @@ Run with `cd frontend && npm test` (all suites), or `npm run test:coverage` for 
 | `pages/TriageReview.edges.test.tsx` | Load failures per section, failed override, Searching… state, failed decision | 6 | 6 | 1.40 |
 | `pages/TriageReview.test.tsx` | Suggestions, overrides, search, labels, decisions, change log, explanations (US-15 to US-22) | 14 | 14 | 2.19 |
 | `pages/Welcome.test.tsx` | Landing page for visitors and signed-in users | 3 | 3 | 0.59 |
-| **Total** | | **213** | **213** | **58.17** |
+| **Total** | | **231** | **231** | **64.63** |
 
-Times are the sum of the tests' own durations. With setup and the jsdom environment, a full run takes about 14 s on 12 CPUs.
+Times are the sum of the tests' own durations. With setup and the jsdom environment, a full run takes about 25 s on 12 CPUs.
 
 ## 4. Representative GUI test cases
 
-A selection from the 213 tests, written as test cases. The full list, with every result, is in the [appendix](#appendix-every-gui-test-and-its-result).
+A selection from the 231 tests, written as test cases. The full list, with every result, is in the [appendix](#appendix-every-gui-test-and-its-result).
 
 | Test ID | Screen | Story | User action | Expected on screen | Result |
 |---|---|---|---|---|---|
@@ -114,13 +115,13 @@ A selection from the 213 tests, written as test cases. The full list, with every
 | Area | Files | Statements | Branches | Functions | Lines |
 |---|---:|---:|---:|---:|---:|
 | App entry and routes (`main.tsx`, `App.tsx`, `router.tsx`) | 3 | 45/45 | 2/2 | 2/2 | 45/45 |
-| Pages | 15 | 1,954/1,954 | 506/506 | 86/86 | 1,954/1,954 |
-| Components | 16 | 947/947 | 211/211 | 50/50 | 947/947 |
+| Pages | 15 | 2,008/2,008 | 524/524 | 87/87 | 2,008/2,008 |
+| Components | 18 | 1,125/1,125 | 248/248 | 58/58 | 1,125/1,125 |
 | Layout (shell, guards, navigation) | 5 | 182/182 | 39/39 | 10/10 | 182/182 |
-| Hooks (server data) | 9 | 455/455 | 147/147 | 126/126 | 455/455 |
-| `lib` (API client, query client, input rules) | 3 | 84/84 | 37/37 | 10/10 | 84/84 |
+| Hooks (server data) | 10 | 483/483 | 157/157 | 136/136 | 483/483 |
+| `lib` (API client, query client, input rules, attachments) | 4 | 134/134 | 59/59 | 15/15 | 134/134 |
 | `types` (shared constants) | 1 | 17/17 | — | — | 17/17 |
-| **Total** | **52** | **3,684/3,684 (100%)** | **942/942 (100%)** | **284/284 (100%)** | **3,684/3,684 (100%)** |
+| **Total** | **56** | **3,994/3,994 (100%)** | **1,029/1,029 (100%)** | **308/308 (100%)** | **3,994/3,994 (100%)** |
 
 ## 6. Limits of these tests
 
@@ -155,6 +156,29 @@ A selection from the 213 tests, written as test cases. The full list, with every
 | api sends no body for a PATCH or PUT without one, and JSON when given one | Pass | 4 |
 | useCurrentUser treats a failure other than 401 as a real error | Pass | 87 |
 | AdminRoute shows the admin page to an administrator | Pass | 18 |
+
+### `components/Attachments.test.tsx`
+
+| Test | Result | Time (ms) |
+|---|---|---:|
+| Choosing files on the New report page creates the report, then sends each chosen file to it | Pass | 1574 |
+| Choosing files on the New report page keeps the report when a file fails, and says which file and why | Pass | 1198 |
+| Choosing files on the New report page sends no file when the report itself is refused | Pass | 1253 |
+| Choosing files on the New report page turns away the wrong type, an empty file and one over 4 MB, before anything is sent | Pass | 111 |
+| Choosing files on the New report page holds at most five files, then stops offering more | Pass | 79 |
+| Choosing files on the New report page removes a chosen file, and Clear removes them all | Pass | 267 |
+| Choosing files on the New report page locks the picker while the report is being sent | Pass | 1299 |
+| The attachments on a report shows an image as a preview and a PDF as a link, each opening in a new tab | Pass | 72 |
+| The attachments on a report says so while loading, when there are none, and when they cannot be loaded | Pass | 25 |
+| The attachments on a report says the list could not be loaded | Pass | 38 |
+| The attachments on a report uploads a file added here and lists it, reporting any that fail | Pass | 187 |
+| The attachments on a report offers no more uploads once a report has five files | Pass | 73 |
+| The attachments on a report removes a file only after confirmation | Pass | 139 |
+| The attachments on a report says so when a file cannot be removed | Pass | 89 |
+| Upload plumbing sends a file as multipart form data and lets the browser set the content type | Pass | 2 |
+| Upload plumbing writes sizes the way people read them | Pass | 0 |
+| Upload plumbing still answers an ordinary JSON request with a JSON content type | Pass | 1 |
+| Attachments on the report page appear under the report itself | Pass | 49 |
 
 ### `components/Components.test.tsx`
 
