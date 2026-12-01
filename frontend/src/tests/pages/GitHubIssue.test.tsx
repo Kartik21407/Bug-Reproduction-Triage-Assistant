@@ -175,7 +175,7 @@ describe('GitHubIssue', () => {
     // Assert
     expect(await screen.findByRole('link', { name: 'GitHub settings' })).toHaveAttribute(
       'href',
-      '/settings/github',
+      '/settings/github?return=%2Freports%2Freport-1%2Fgithub',
     );
     expect(screen.getByRole('button', { name: 'Confirm and file' })).toBeDisabled();
   });

@@ -3,7 +3,7 @@
 // account it belongs to (criterion 3).
 
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   useChooseRepository,
   useConnectGithub,
@@ -13,6 +13,7 @@ import {
 } from '@/hooks/useGithub';
 import { ApiRequestError } from '@/lib/api';
 import { ErrorState, LoadingState } from '@/components/states';
+import { safeReturnPath } from '@/lib/returnTo';
 
 function message(error: unknown, fallback: string): string {
   return error instanceof ApiRequestError ? error.message : fallback;
@@ -21,6 +22,10 @@ function message(error: unknown, fallback: string): string {
 export default function GitHubSettings() {
   const [token, setToken] = useState('');
   const [chosen, setChosen] = useState('');
+  const [params] = useSearchParams();
+  // Set when the person came here from filing a report, so they can go
+  // straight back to it instead of finding it again from the Dashboard.
+  const returnTo = safeReturnPath(params.get('return'));
   const { data: connection, isLoading, error } = useGithubConnection();
   const connect = useConnectGithub();
   const disconnect = useDisconnectGithub();
@@ -36,6 +41,11 @@ export default function GitHubSettings() {
     );
   }
 
+  // A token typed but not yet sent: saving a repository now would be checked
+  // with the old token, which is how "GitHub did not accept this token"
+  // appears on Save.
+  const tokenNotConnected = token.trim().length > 0;
+
   const submitToken = (event: React.FormEvent) => {
     event.preventDefault();
     if (!token.trim()) return;
@@ -46,10 +56,29 @@ export default function GitHubSettings() {
     <div className="mx-auto flex max-w-2xl flex-col gap-8 p-6">
       <div className="flex items-center justify-between gap-3">
         <h1 className="text-xl font-semibold">GitHub</h1>
-        <Link to="/" className="text-sm font-medium underline">
-          Home
-        </Link>
+        <div className="flex items-center gap-4">
+          {returnTo && (
+            <Link to={returnTo} className="btn-secondary px-3 py-2 text-sm">
+              Back to filing the report
+            </Link>
+          )}
+          <Link to="/" className="text-sm font-medium underline">
+            Home
+          </Link>
+        </div>
       </div>
+
+      {returnTo && (choose.isSuccess || connect.isSuccess) && (
+        <div
+          role="status"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-green-400 bg-green-50 p-3 text-sm text-green-900"
+        >
+          <span>Saved.</span>
+          <Link to={returnTo} className="font-medium underline">
+            Continue filing the report
+          </Link>
+        </div>
+      )}
 
       <section className="flex flex-col gap-3">
         <h2 className="text-sm font-semibold uppercase text-muted-foreground">Token</h2>
@@ -147,12 +176,18 @@ export default function GitHubSettings() {
               <button
                 type="button"
                 onClick={() => chosen && choose.mutate(chosen)}
-                disabled={!chosen || choose.isPending}
+                disabled={!chosen || choose.isPending || tokenNotConnected}
                 className="btn-secondary px-3 py-2 text-sm"
               >
                 Save
               </button>
             </div>
+          )}
+          {tokenNotConnected && (
+            <p className="text-sm text-amber-800">
+              You have typed a new token but not connected it yet. Click Connect first; until then
+              the repository is checked with the old token.
+            </p>
           )}
           {choose.error && (
             <ErrorState message={message(choose.error, 'Could not save. Try again.')} />
