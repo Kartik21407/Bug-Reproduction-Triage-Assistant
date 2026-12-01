@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://bug-triage-api.onrender.com/api/:path*"
+      "destination": "https://bug-reproduction-triage-assistant.onrender.com/api/:path*"
     },
     {
       "source": "/(.*)",
