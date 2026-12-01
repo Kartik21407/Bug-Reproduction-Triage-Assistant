@@ -56,9 +56,12 @@ jobs:
         working-directory: backend
         run: ruff format --check .
 
-      - name: Test
+      # --cov switches on the coverage gate in pyproject.toml
+      # (fail_under = 100), so the job fails if any line or branch of app/
+      # is left untested.
+      - name: Test with 100% coverage gate
         working-directory: backend
-        run: pytest -q
+        run: pytest -q --cov
 
   frontend:
     name: Frontend (ESLint + Prettier + Vitest)
@@ -89,5 +92,7 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
-      - name: Test
-        run: npm run test -- --run
+      # Runs the coverage thresholds in vitest.config.ts (100% statements,
+      # branches, functions and lines); the job fails below them.
+      - name: Test with 100% coverage gate
+        run: npm run test:coverage
