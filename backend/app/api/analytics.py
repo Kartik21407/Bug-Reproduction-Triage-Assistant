@@ -6,6 +6,7 @@ from datetime import UTC, date, datetime, timedelta
 
 from fastapi import APIRouter
 from sqlalchemy import select
+from sqlalchemy.orm import selectinload
 
 from app.analysis.completeness import compute_completeness
 from app.analysis.questions import ESSENTIAL_FIELDS
@@ -97,8 +98,17 @@ def read_missing_fields(current_user: CurrentUser, db: DbSession) -> MissingFiel
     the two never disagree. Only analysed reports count: a Draft has not
     been read yet, so nothing about it is known to be missing. Only the
     user's own reports count (NFR-15)."""
+    # Each report's fields are loaded with all the others in two queries,
+    # rather than two queries per report: against a database across the
+    # network, that is the difference between a fixed cost and one that
+    # grows with every report the user files.
     reports = db.execute(
-        select(BugReport).where(BugReport.user_id == current_user.id, BugReport.state != "Draft")
+        select(BugReport)
+        .where(BugReport.user_id == current_user.id, BugReport.state != "Draft")
+        .options(
+            selectinload(BugReport.extracted_fields),
+            selectinload(BugReport.environment_details),
+        )
     ).scalars()
     counts = dict.fromkeys(ESSENTIAL_FIELDS, 0)
     analysed = 0
