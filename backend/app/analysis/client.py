@@ -15,6 +15,7 @@ testability the rest of `app.analysis` has (see
 `backend/tests/analysis/test_client.py`).
 """
 
+import logging
 from collections.abc import Callable
 from pathlib import Path
 
@@ -23,6 +24,8 @@ from google.genai import types
 
 from app.analysis.schema import RawExtractionResult
 from app.config import Settings, get_settings
+
+logger = logging.getLogger(__name__)
 
 # NFR-19 says "about 8 seconds", but the google-genai SDK rejects an
 # http_options timeout below 10 seconds outright ("Manually set deadline Ns
@@ -125,5 +128,6 @@ def _attempt(call: ModelCall, system_prompt: str, report_text: str) -> RawExtrac
     try:
         raw_text = call(system_prompt, report_text)
         return RawExtractionResult.model_validate_json(raw_text)
-    except Exception:
+    except Exception as exc:
+        logger.warning("Gemini extraction attempt failed (%s): %s", type(exc).__name__, exc)
         return None
