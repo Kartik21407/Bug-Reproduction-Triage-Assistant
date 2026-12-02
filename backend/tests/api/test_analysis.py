@@ -602,6 +602,56 @@ class TestAnalyzeWithMaskingAdjustments:
         assert response.status_code == 200
         assert "INTERNAL-42" not in seen[0]
 
+    def test_a_manually_masked_value_is_masked_in_the_logs_too(self, client, monkeypatch):
+        """US-32 criterion 3: every occurrence, so the logs as well. Masking
+        review only shows the description; a value masked there must not
+        reach the model through the logs."""
+        seen = []
+
+        def fake_extract(text):
+            seen.append(text)
+            return RawExtractionResult()
+
+        monkeypatch.setattr(analysis_module, "extract", fake_extract)
+        register_and_login(client)
+        report_id = create_report(
+            client,
+            "Checkout fails for the customer with code ACME-SECRET-77 every time.",
+            logs="ERROR checkout rejected: code=ACME-SECRET-77",
+        ).json()["id"]
+
+        response = client.post(
+            f"/api/reports/{report_id}/analyze",
+            json={"manual_mask_values": ["ACME-SECRET-77"]},
+        )
+
+        assert response.status_code == 200
+        assert "ACME-SECRET-77" not in seen[0]
+        assert "code=[masked]" in seen[0]
+
+    def test_a_restored_value_is_left_unmasked_in_the_logs_too(self, client, monkeypatch):
+        """US-32 criterion 2: a value the person said is not a secret is
+        treated the same wherever it appears."""
+        seen = []
+
+        def fake_extract(text):
+            seen.append(text)
+            return RawExtractionResult()
+
+        monkeypatch.setattr(analysis_module, "extract", fake_extract)
+        register_and_login(client)
+        report_id = create_report(
+            client, MASK_REPORT_TEXT, logs="auth failed for jane.doe@example.com"
+        ).json()["id"]
+
+        response = client.post(
+            f"/api/reports/{report_id}/analyze",
+            json={"restore_values": ["jane.doe@example.com"]},
+        )
+
+        assert response.status_code == 200
+        assert "auth failed for jane.doe@example.com" in seen[0]
+
     def test_no_body_behaves_exactly_as_before(self, client, monkeypatch):
         monkeypatch.setattr(
             analysis_module, "extract", _fake_extract_returning(RawExtractionResult())
