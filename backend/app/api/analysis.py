@@ -16,7 +16,7 @@ from sqlalchemy.orm.session import Session
 
 from app.analysis.client import extract
 from app.analysis.completeness import compute_completeness
-from app.analysis.masking import MaskingResult, apply_masking, detect_masked_items
+from app.analysis.masking import MaskedItem, MaskingResult, apply_masking, detect_masked_items
 from app.analysis.masking import mask_literal_occurrences as mask_every_occurrence
 from app.analysis.questions import filter_questions
 from app.analysis.schema import ExtractionResult, RawFollowUpQuestion
@@ -83,10 +83,7 @@ def analyze_report(
     the report as it now stands, corrections included."""
     report = get_owned_report_or_404(db, current_user, report_id)
 
-    items = detect_masked_items(report.original_text)
-    items = [item for item in items if item.original_text not in body.restore_values]
-    for value in body.manual_mask_values:
-        items = mask_every_occurrence(report.original_text, items, value)
+    items = _reviewed_items(report.original_text, body)
     masking_result = MaskingResult(
         masked_text=apply_masking(report.original_text, items), items=items
     )
@@ -95,9 +92,11 @@ def analyze_report(
     if report.logs:
         # US-11 criterion 2: stack-trace lines from the log field are
         # extracted too, not just the description. Masked the same way as
-        # the description (FR-29, NFR-06), and appended under its own
+        # the description, the person's review included, so a value they
+        # masked by hand never reaches the model through the logs
+        # (FR-29, NFR-06, US-32 criterion 3), and appended under its own
         # heading so the model can tell narrative from raw log output.
-        log_items = detect_masked_items(report.logs)
+        log_items = _reviewed_items(report.logs, body)
         model_input += "\n\n--- Logs ---\n" + apply_masking(report.logs, log_items)
         masking_result.items += log_items
 
@@ -199,6 +198,16 @@ def review_environment(
     refresh_triage(report, store.read_extraction(report))
     db.commit()
     return _analysis_read(report)
+
+
+def _reviewed_items(text: str, body: AnalyzeRequest) -> list[MaskedItem]:
+    """The items detected in `text` with the person's masking review
+    applied: a value they restored is left unmasked (US-32 criterion 2) and
+    every occurrence of a value they masked by hand is masked (criterion 3)."""
+    items = [i for i in detect_masked_items(text) if i.original_text not in body.restore_values]
+    for value in body.manual_mask_values:
+        items = mask_every_occurrence(text, items, value)
+    return items
 
 
 def _analysis_read(report: BugReport) -> AnalysisRead:
