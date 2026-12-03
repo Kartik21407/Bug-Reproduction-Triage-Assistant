@@ -6,17 +6,24 @@ import { z } from 'zod';
 import { Link, useNavigate } from 'react-router-dom';
 import { useRegister } from '@/hooks/useAuth';
 import { ApiRequestError } from '@/lib/api';
+import { passwordProblem } from '@/lib/password';
 import { ErrorState } from '@/components/states';
 import { AuthLayout } from '@/components/layout/AuthLayout';
 import { PasswordInput } from '@/components/PasswordInput';
 
-// Mirrors backend/app/schemas/core.py UserCreate (US-01 criterion 1). The
-// confirmation only guards against a typo; it is never sent.
+// Mirrors backend/app/schemas/core.py UserCreate (US-01 criterion 1) and
+// the easily guessed passwords it refuses. The confirmation only guards
+// against a typo; it is never sent.
 const registerSchema = z
   .object({
     email: z.string().email('Enter a valid email address'),
     password: z.string().min(8, 'Password must be at least 8 characters'),
     confirmPassword: z.string(),
+  })
+  .superRefine((values, ctx) => {
+    const problem = passwordProblem(values.password, values.email);
+    if (problem)
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: problem, path: ['password'] });
   })
   .refine((values) => values.password === values.confirmPassword, {
     message: 'The two passwords do not match',

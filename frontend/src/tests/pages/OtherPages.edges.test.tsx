@@ -151,8 +151,8 @@ describe('Register, edge paths', () => {
     const user = userEvent.setup();
 
     await user.type(screen.getByLabelText('Email'), 'not-an-email');
-    await user.type(screen.getByLabelText('Password'), 'password123');
-    await user.type(screen.getByLabelText('Confirm Password'), 'password123');
+    await user.type(screen.getByLabelText('Password'), 'blue-river-42-lamp');
+    await user.type(screen.getByLabelText('Confirm Password'), 'blue-river-42-lamp');
     await user.click(screen.getByRole('button', { name: 'Create account' }));
 
     expect(await screen.findByText('Enter a valid email address')).toBeInTheDocument();
@@ -166,8 +166,8 @@ describe('Register, edge paths', () => {
     const user = userEvent.setup();
 
     await user.type(screen.getByLabelText('Email'), 'me@example.com');
-    await user.type(screen.getByLabelText('Password'), 'password123');
-    await user.type(screen.getByLabelText('Confirm Password'), 'password123');
+    await user.type(screen.getByLabelText('Password'), 'blue-river-42-lamp');
+    await user.type(screen.getByLabelText('Confirm Password'), 'blue-river-42-lamp');
     await user.click(screen.getByRole('button', { name: 'Create account' }));
 
     expect(await screen.findByText('Something went wrong. Try again.')).toBeInTheDocument();
