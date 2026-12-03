@@ -4,6 +4,9 @@ dist/
 .env.*
 !.env.example
 coverage/
+playwright-report/
+test-results/
+blob-report/
 
 # TypeScript build output. tsconfig*.json send it to node_modules/.tmp; these
 # guard against older copies, which Vite would otherwise load in place of

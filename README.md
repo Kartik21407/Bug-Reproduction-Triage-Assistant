@@ -15,9 +15,20 @@ Developers can edit generated sections, take duplicate decisions, and export fin
 
 ---
 
-## 🚀 Sprint Progress (Sprint 1 to Sprint 4)
+## 🌐 Live Deployment
 
-This project is iteratively built across 5 Scrum sprints. Here is what has been developed and verified through **Sprint 4**:
+| | URL |
+|---|---|
+| **Application** | https://bug-reproduction-triage-assistant.vercel.app |
+| **API documentation (Swagger UI)** | https://bug-reproduction-triage-assistant.onrender.com/docs |
+
+The React frontend is hosted on **Vercel**, and the FastAPI backend on **Render**. The frontend forwards every `/api` request to the backend (`frontend/vercel.json`), so the browser sees one origin and the session cookie works without CORS. The backend sleeps when idle on Render's free tier, so the first request after a quiet period can take up to a minute.
+
+---
+
+## 🚀 Sprint Progress (Sprint 1 to Sprint 5)
+
+This project was built iteratively across 5 Scrum sprints. All five are complete:
 
 - **Sprint 1: Core Foundation & Ingestion**
   - Project architecture setup (FastAPI + PostgreSQL + React/Vite in Docker).
@@ -40,8 +51,13 @@ This project is iteratively built across 5 Scrum sprints. Here is what has been 
   - Secure GitHub integration: Fernet-encrypted Personal Access Token (PAT) storage and direct issue filing.
   - Interactive Analytics dashboard tracking triage acceptance rates and bug volume over time.
 
-- **Sprint 5 (Upcoming):**
-  - Final end-to-end integration testing, UI polish, and production deployment configuration.
+- **Sprint 5: Administration, Explainability, Testing & Deployment**
+  - Admin portal: account deactivation and reactivation, duplicate-threshold settings and automatic corpus import settings, behind an administrator-only route.
+  - Automatic background sync of the duplicate corpus from a GitHub repository.
+  - "Why similar" explanations for every duplicate candidate, and a triage change log showing who changed what and when.
+  - App shell, landing page and dashboard; image and PDF attachments on reports; most-often-missing fields in analytics.
+  - Full testing: 100% white-box coverage, black-box system and acceptance tests, end-to-end browser tests, mutation and non-functional testing (see [`docs/testing/`](docs/testing/README.md)).
+  - Production deployment on Vercel (frontend) and Render (backend and database).
 
 ---
 
@@ -53,8 +69,8 @@ This project is iteratively built across 5 Scrum sprints. Here is what has been 
 - **Vector Search:** FastEmbed (`all-MiniLM-L6-v2`) for local cosine similarity search
 - **Security:** Argon2 hashing, Fernet symmetric encryption for stored GitHub tokens
 - **Frontend:** TypeScript, React 18, Vite, Tailwind CSS, TanStack React Query, Recharts, Lucide Icons
-- **Testing & Quality:** Pytest (400+ unit & integration tests), Ruff, Vitest, Pre-commit hooks
-- **Infrastructure:** Docker & Docker Compose multi-container stack
+- **Testing & Quality:** Pytest (603 tests), Vitest + React Testing Library (250 tests), Playwright end-to-end tests in Chromium and Firefox, mutmut mutation testing, 100% line and branch coverage enforced in CI, Ruff, ESLint, Prettier, pre-commit hooks
+- **Infrastructure:** Docker & Docker Compose multi-container stack; GitHub Actions CI; Vercel and Render hosting
 
 ---
 
@@ -134,8 +150,8 @@ From `backend/`:
 ruff check .
 ruff format --check .
 
-# Run pytest suite
-pytest
+# Run pytest suite with the 100% coverage gate
+pytest --cov
 ```
 
 ### Frontend (React)
@@ -145,9 +161,17 @@ From `frontend/`:
 npm run lint
 npm run format:check
 
-# Run Vitest suite
-npm run test
+# Run Vitest suite (component-level GUI tests) with the 100% coverage gate
+npm run test:coverage
+
+# End-to-end GUI tests in real Chromium and Firefox (Playwright).
+# Starts the real backend on a throwaway SQLite database and the Vite dev
+# server by itself; needs the backend's Python dependencies installed.
+npx playwright install chromium firefox   # first time only
+npm run test:e2e
 ```
+
+Every push and pull request runs all of the above in GitHub Actions (`.github/workflows/ci.yml`). Test reports, results and methodology are in [`docs/testing/`](docs/testing/README.md).
 
 ---
 
@@ -165,6 +189,7 @@ npm run test
 │   │   ├── report/           # Report persistence store & Markdown export
 │   │   ├── schemas/          # Pydantic request/response schemas
 │   │   └── triage/           # Rules engine for severity & priority
+│   ├── system_tests/         # Black-box system, acceptance & NFR test scripts; E2E test server
 │   └── tests/                # Full pytest test suite (models, api, report)
 ├── frontend/
 │   ├── src/
@@ -173,8 +198,12 @@ npm run test
 │   │   ├── pages/            # Application views (Report, Review, GitHub, Analytics)
 │   │   ├── types/            # TypeScript contracts
 │   │   └── router.tsx        # Application routing
-│   └── src/tests/            # Vitest unit & integration tests
-├── docs/                     # Specifications, sprint plans & ADRs
+│   ├── src/tests/            # Vitest unit & integration tests
+│   └── e2e/                  # Playwright end-to-end browser tests
+├── docs/
+│   ├── testing/              # Test reports (unit, system, acceptance, GUI, mutation, NFR) & raw results
+│   └── Software_Engineering_Requirements_Report.pdf
+├── .github/workflows/ci.yml  # CI: lint, format, type check, tests with coverage gate, E2E
 ├── docker-compose.yml        # Multi-container orchestration
 └── requirements.txt          # Python dependencies
 ```
