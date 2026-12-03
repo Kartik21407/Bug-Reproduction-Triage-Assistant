@@ -1,0 +1,941 @@
+{
+ "config": {
+  "argv": [
+   "C:\\Program Files\\nodejs\\node.exe",
+   "frontend\\node_modules\\@playwright\\test\\cli.js",
+   "test"
+  ],
+  "configFile": "frontend\\playwright.config.ts",
+  "rootDir": "frontend/e2e",
+  "failOnFlakyTests": false,
+  "forbidOnly": false,
+  "fullyParallel": false,
+  "globalSetup": null,
+  "globalTeardown": null,
+  "globalTimeout": 0,
+  "grep": {},
+  "grepInvert": null,
+  "maxFailures": 0,
+  "metadata": {
+   "actualWorkers": 1
+  },
+  "preserveOutput": "always",
+  "projects": [
+   {
+    "outputDir": "frontend/test-results",
+    "repeatEach": 1,
+    "retries": 0,
+    "metadata": {
+     "actualWorkers": 1
+    },
+    "id": "chromium",
+    "name": "chromium",
+    "testDir": "frontend/e2e",
+    "testIgnore": [],
+    "testMatch": [
+     "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+    ],
+    "timeout": 30000
+   },
+   {
+    "outputDir": "frontend/test-results",
+    "repeatEach": 1,
+    "retries": 0,
+    "metadata": {
+     "actualWorkers": 1
+    },
+    "id": "firefox",
+    "name": "firefox",
+    "testDir": "frontend/e2e",
+    "testIgnore": [],
+    "testMatch": [
+     "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+    ],
+    "timeout": 30000
+   }
+  ],
+  "filteredProjects": [
+   {
+    "grep": {},
+    "grepInvert": null,
+    "outputDir": "frontend\\test-results",
+    "repeatEach": 1,
+    "retries": 0,
+    "metadata": {
+     "actualWorkers": 1
+    },
+    "name": "chromium",
+    "testDir": "frontend\\e2e",
+    "snapshotDir": "frontend\\e2e",
+    "testIgnore": [],
+    "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+    "timeout": 30000,
+    "use": {
+     "baseURL": "http://localhost:5174",
+     "trace": "retain-on-failure",
+     "screenshot": "only-on-failure",
+     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+     "viewport": {
+      "width": 1280,
+      "height": 720
+     },
+     "screen": {
+      "width": 1920,
+      "height": 1080
+     },
+     "deviceScaleFactor": 1,
+     "isMobile": false,
+     "hasTouch": false,
+     "defaultBrowserType": "chromium"
+    },
+    "dependencies": [],
+    "ignoreSnapshots": false,
+    "__projectId": "chromium"
+   },
+   {
+    "grep": {},
+    "grepInvert": null,
+    "outputDir": "frontend\\test-results",
+    "repeatEach": 1,
+    "retries": 0,
+    "metadata": {
+     "actualWorkers": 1
+    },
+    "name": "firefox",
+    "testDir": "frontend\\e2e",
+    "snapshotDir": "frontend\\e2e",
+    "testIgnore": [],
+    "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+    "timeout": 30000,
+    "use": {
+     "baseURL": "http://localhost:5174",
+     "trace": "retain-on-failure",
+     "screenshot": "only-on-failure",
+     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0",
+     "viewport": {
+      "width": 1280,
+      "height": 720
+     },
+     "screen": {
+      "width": 1920,
+      "height": 1080
+     },
+     "deviceScaleFactor": 1,
+     "isMobile": false,
+     "hasTouch": false,
+     "defaultBrowserType": "firefox"
+    },
+    "dependencies": [],
+    "ignoreSnapshots": false,
+    "__projectId": "firefox"
+   }
+  ],
+  "quiet": false,
+  "reporter": [
+   [
+    "list",
+    null
+   ],
+   [
+    "html",
+    {
+     "open": "never",
+     "outputFolder": "playwright-report"
+    }
+   ],
+   [
+    "json",
+    {
+     "outputFile": "test-results/playwright-results.json"
+    }
+   ]
+  ],
+  "reportSlowTests": {
+   "max": 5,
+   "threshold": 300000
+  },
+  "shard": null,
+  "tags": [],
+  "updateSnapshots": "default",
+  "updateSourceMethod": "patch",
+  "version": "1.65.1",
+  "workers": 1,
+  "webServer": null
+ },
+ "suites": [
+  {
+   "title": "auth.spec.ts",
+   "file": "auth.spec.ts",
+   "column": 0,
+   "line": 0,
+   "specs": [
+    {
+     "title": "E2E-01 a visitor registers, signs in, sees the dashboard and signs out",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 4352,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:01.922Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      },
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "firefox",
+       "projectName": "firefox",
+       "results": [
+        {
+         "workerIndex": 1,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 8104,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:32.438Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "d748ac400d08b85935ef-11b2fe48885a6a08af13",
+     "file": "auth.spec.ts",
+     "line": 6,
+     "column": 1
+    },
+    {
+     "title": "E2E-02 a short password is refused before anything is sent",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 832,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:06.463Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      },
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "firefox",
+       "projectName": "firefox",
+       "results": [
+        {
+         "workerIndex": 1,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 2886,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:41.385Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "d748ac400d08b85935ef-bff4f100c28875cc2325",
+     "file": "auth.spec.ts",
+     "line": 33,
+     "column": 1
+    },
+    {
+     "title": "E2E-03 wrong credentials give one generic message",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 1185,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:07.315Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      },
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "firefox",
+       "projectName": "firefox",
+       "results": [
+        {
+         "workerIndex": 1,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 3153,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:44.297Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "d748ac400d08b85935ef-0e6cc9cd556a1ebafde6",
+     "file": "auth.spec.ts",
+     "line": 50,
+     "column": 1
+    },
+    {
+     "title": "E2E-04 signed-out visitors cannot reach the app",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 1182,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:08.513Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      },
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "firefox",
+       "projectName": "firefox",
+       "results": [
+        {
+         "workerIndex": 1,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 4297,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:47.479Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "d748ac400d08b85935ef-2939d56b05326b51e6ca",
+     "file": "auth.spec.ts",
+     "line": 69,
+     "column": 1
+    },
+    {
+     "title": "E2E-05 an ordinary user has no Admin link and is turned away from /admin",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 1201,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:09.709Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      },
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "firefox",
+       "projectName": "firefox",
+       "results": [
+        {
+         "workerIndex": 1,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 3599,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:51.802Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "d748ac400d08b85935ef-d64632ff4d10cf9a9bc0",
+     "file": "auth.spec.ts",
+     "line": 80,
+     "column": 1
+    }
+   ]
+  },
+  {
+   "title": "history-and-access.spec.ts",
+   "file": "history-and-access.spec.ts",
+   "column": 0,
+   "line": 0,
+   "specs": [
+    {
+     "title": "E2E-10 a too-short report is refused inline, and Clear asks first",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 1109,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:10.939Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      },
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "firefox",
+       "projectName": "firefox",
+       "results": [
+        {
+         "workerIndex": 1,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 3924,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:55.450Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "650674bf3d476d9caf29-ac1875ba092e2b2f2398",
+     "file": "history-and-access.spec.ts",
+     "line": 7,
+     "column": 1
+    },
+    {
+     "title": "E2E-11 history search finds reports by keyword, case-insensitively",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 2221,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:12.060Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      },
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "firefox",
+       "projectName": "firefox",
+       "results": [
+        {
+         "workerIndex": 1,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 4036,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:59.403Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "650674bf3d476d9caf29-34df61d10d2eea7b4b06",
+     "file": "history-and-access.spec.ts",
+     "line": 31,
+     "column": 1
+    },
+    {
+     "title": "E2E-12 a report can be edited, and deleted only after confirming",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 2172,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:14.298Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      },
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "firefox",
+       "projectName": "firefox",
+       "results": [
+        {
+         "workerIndex": 1,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 3819,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:49:03.464Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "650674bf3d476d9caf29-614f8332daa994a3978b",
+     "file": "history-and-access.spec.ts",
+     "line": 50,
+     "column": 1
+    },
+    {
+     "title": "E2E-13 one user cannot open another user's report",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 3495,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:16.492Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      },
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "firefox",
+       "projectName": "firefox",
+       "results": [
+        {
+         "workerIndex": 1,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 7944,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:49:07.309Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "650674bf3d476d9caf29-6fffe769509d9d29875b",
+     "file": "history-and-access.spec.ts",
+     "line": 74,
+     "column": 1
+    }
+   ]
+  },
+  {
+   "title": "report-workflow.spec.ts",
+   "file": "report-workflow.spec.ts",
+   "column": 0,
+   "line": 0,
+   "specs": [
+    {
+     "title": "E2E-06 a report is submitted, stored unchanged and listed in history",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 2098,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:20.035Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      },
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "firefox",
+       "projectName": "firefox",
+       "results": [
+        {
+         "workerIndex": 1,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 3895,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:49:15.300Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "ade3ba3483d2be60f5e3-ea873908a7dfc01545b1",
+     "file": "report-workflow.spec.ts",
+     "line": 14,
+     "column": 1
+    },
+    {
+     "title": "E2E-07 secrets are masked before analysis, and the person can correct the masking",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 2619,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:22.160Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      },
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "firefox",
+       "projectName": "firefox",
+       "results": [
+        {
+         "workerIndex": 1,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 4982,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:49:19.219Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "ade3ba3483d2be60f5e3-3a10c80eac9d38cc0815",
+     "file": "report-workflow.spec.ts",
+     "line": 32,
+     "column": 1
+    },
+    {
+     "title": "E2E-08 triage is suggested with reasons, and a person can override it",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 2996,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:24.805Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      },
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "firefox",
+       "projectName": "firefox",
+       "results": [
+        {
+         "workerIndex": 1,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 7791,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:49:24.225Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "ade3ba3483d2be60f5e3-d3132dc4aba2521708ac",
+     "file": "report-workflow.spec.ts",
+     "line": 64,
+     "column": 1
+    },
+    {
+     "title": "E2E-09 the generated report follows the template and can be edited and reset",
+     "ok": true,
+     "tags": [],
+     "tests": [
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "chromium",
+       "projectName": "chromium",
+       "results": [
+        {
+         "workerIndex": 0,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 3588,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:48:27.824Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      },
+      {
+       "timeout": 30000,
+       "annotations": [],
+       "expectedStatus": "passed",
+       "projectId": "firefox",
+       "projectName": "firefox",
+       "results": [
+        {
+         "workerIndex": 1,
+         "parallelIndex": 0,
+         "status": "passed",
+         "duration": 9600,
+         "errors": [],
+         "stdout": [],
+         "stderr": [],
+         "retry": 0,
+         "startTime": "2026-12-01T13:49:32.042Z",
+         "annotations": [],
+         "attachments": []
+        }
+       ],
+       "status": "expected"
+      }
+     ],
+     "id": "ade3ba3483d2be60f5e3-216f03ddf0bc5a826456",
+     "file": "report-workflow.spec.ts",
+     "line": 87,
+     "column": 1
+    }
+   ]
+  }
+ ],
+ "errors": [],
+ "stats": {
+  "startTime": "2026-12-01T13:47:54.017Z",
+  "duration": 112126.135,
+  "expected": 26,
+  "skipped": 0,
+  "unexpected": 0,
+  "flaky": 0
+ }
+}
