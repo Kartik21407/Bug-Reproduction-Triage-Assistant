@@ -1,17 +1,17 @@
 # Testing: Overview and Results
 
 **Project:** Bug Reproduction & Triage Assistant
-**Run date:** 1 December 2026
+**Run date:** 1 December 2026 (unit and GUI tests re-run on 3 December 2026)
 
 This folder holds the project's testing deliverables. Every figure in them comes from an actual run, and the raw outputs are in [`results/`](results/).
 
 | Deliverable | Document | Headline result |
 |---|---|---|
-| Unit testing (white box) and code coverage | this page, §2 | Backend **603** tests, frontend **250** tests, all passing. **100%** coverage on every measure. |
+| Unit testing (white box) and code coverage | this page, §2 | Backend **629** tests, frontend **261** tests, all passing. **100%** coverage on every measure. |
 | Mutation testing | [mutation-testing.md](mutation-testing.md) | 3,552 mutants, score **84.0%** (90.7% excluding message-wording mutants); every survivor categorised |
 | System testing (black box) | [system-and-acceptance-testing.md](system-and-acceptance-testing.md) §3 | **40 / 40** passed (37 / 40 before 3 defects were fixed) |
 | Acceptance testing | [system-and-acceptance-testing.md](system-and-acceptance-testing.md) §4 | 105 criteria: **98 Pass, 7 Partial, 0 Fail** |
-| GUI testing | [gui-testing.md](gui-testing.md) | **250 / 250** passed across 30 suites |
+| GUI testing | [gui-testing.md](gui-testing.md) | **261 / 261** passed across 30 suites |
 | Non-functional testing | [non-functional-testing.md](non-functional-testing.md) | Security and isolation **Pass**; NFR-02 p95 **225 ms** (limit 2,000 ms) |
 
 ## 1. Test levels
@@ -38,10 +38,10 @@ This folder holds the project's testing deliverables. Every figure in them comes
 | | Backend | Frontend |
 |---|---|---|
 | Framework | pytest 9.1.1, pytest-cov 7.1.0, FastAPI `TestClient` | Vitest 2.1.9, React Testing Library 16.3.3, @vitest/coverage-v8 2.1.9 |
-| Tests | 603 passed, 11 skipped | 250 passed |
-| Line coverage | **100%** (2,670 / 2,670 statements) | **100%** (4,045 / 4,045) |
-| Branch coverage | **100%** (518 / 518) | **100%** (1,041 / 1,041) |
-| Function coverage | — | **100%** (310 / 310) |
+| Tests | 629 passed, 11 skipped | 261 passed |
+| Line coverage | **100%** (2,484 / 2,484 statements) | **100%** (4,084 / 4,084) |
+| Branch coverage | **100%** (528 / 528) | **100%** (1,059 / 1,059) |
+| Function coverage | — | **100%** (311 / 311) |
 | Enforced | `fail_under = 100` in `backend/pyproject.toml`; CI runs `pytest --cov` | `thresholds: 100` in `frontend/vitest.config.ts`; CI runs `npm run test:coverage` |
 | Command | `cd backend && pytest --cov` | `cd frontend && npm run test:coverage` |
 
@@ -59,6 +59,10 @@ The 11 skipped tests call the real Gemini API to check prompt-injection resistan
 2. On the generated-report page, a failed save or reset left an **unhandled promise rejection**. It is now caught, and the editor stays open so typed text is not lost.
 
 A third problem was found while verifying the build: `npm run build` failed type-checking because vitest's own copy of Vite clashed with the app's Vite 6. This would have broken deployment. Test settings moved to `frontend/vitest.config.ts`.
+
+**Fixed on 2–3 December 2026 after a review of masking and registration.** Each fix has tests that failed before it and pass after it:
+1. **Secrets in the logs reached the GitHub issue.** Masking was applied only to what is sent to Gemini. The generated report, and so the Markdown copy and the GitHub issue, showed the logs as submitted. The logs are now masked there too. With no extracted title, the issue title is the masked report text, not the raw text. A value masked by hand is now masked in the logs as well.
+2. **Easily guessed passwords were accepted.** Only the 8-character minimum was checked, so `12345678` was accepted. Registration now also refuses the most common passwords, repeated or straight runs such as `aaaaaaaa`, and passwords containing the email's name part (`backend/app/password_policy.py`, mirrored in the form). Existing accounts can still sign in.
 
 ## 3. Defects found by system testing (all fixed)
 
