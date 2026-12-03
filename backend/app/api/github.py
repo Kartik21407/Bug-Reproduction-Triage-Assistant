@@ -7,6 +7,7 @@ from fastapi import APIRouter, HTTPException, Response, status
 from sqlalchemy import update
 from sqlalchemy.orm import Session
 
+from app.analysis.masking import mask
 from app.api.duplicates import read_candidates
 from app.api.generated_report import assemble, warnings
 from app.api.reports import get_owned_report_or_404
@@ -174,7 +175,10 @@ def _likely_duplicates(db: Session, report: BugReport) -> list[LikelyDuplicate]:
 
 
 def _issue_title(report: BugReport) -> str:
-    title = store.read_extraction(report).title.value or report.original_text.strip()
+    # With no extracted title (the model was unreachable, say), the report's
+    # own text stands in, masked first, since it is stored as submitted and
+    # the issue may be public (FR-29, NFR-06).
+    title = store.read_extraction(report).title.value or mask(report.original_text).masked_text
     title = " ".join(title.split())
     return title if len(title) <= _MAX_TITLE_LENGTH else title[: _MAX_TITLE_LENGTH - 3] + "..."
 

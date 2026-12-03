@@ -235,6 +235,45 @@ class TestPreview:
         assert github.calls == []
 
 
+class TestNoSecretReachesTheIssue:
+    """FR-29, NFR-06: the report and its logs are stored as submitted, and
+    an issue may be public, so whatever is filed is masked first."""
+
+    def test_a_secret_in_the_logs_is_masked_in_the_filed_issue(self, client, github, monkeypatch):
+        _connected(client)
+        report_id = create_report(
+            client, REPORT_TEXT, logs="Authorization: Bearer abcdefghij1234567890"
+        ).json()["id"]
+        monkeypatch.setattr(analysis_module, "extract", lambda text: RawExtractionResult())
+        client.post(f"/api/reports/{report_id}/analyze")
+
+        response = client.post(f"/api/reports/{report_id}/github/issue", json={})
+
+        assert response.status_code == 200
+        sent = github.posts()[-1]["body"]
+        assert "abcdefghij1234567890" not in sent["body"]
+        assert "Bearer [masked]" in sent["body"]
+
+    def test_without_an_extracted_title_the_masked_report_text_is_the_title(
+        self, client, github, monkeypatch
+    ):
+        """The model was unreachable, so there is no title and the report's
+        own text stands in for it."""
+        _connected(client)
+        report_id = create_report(
+            client, "Login fails for me with password: hunter2 on the sign in page."
+        ).json()["id"]
+        monkeypatch.setattr(analysis_module, "extract", lambda text: RawExtractionResult())
+        client.post(f"/api/reports/{report_id}/analyze")
+
+        preview = client.get(f"/api/reports/{report_id}/github/preview").json()
+        client.post(f"/api/reports/{report_id}/github/issue", json={})
+
+        expected = "Login fails for me with password: [masked] on the sign in page."
+        assert preview["title"] == expected
+        assert github.posts()[-1]["body"]["title"] == expected
+
+
 class TestCreateIssue:
     def test_confirm_sends_exactly_the_preview_and_stores_the_url(
         self, client, github, monkeypatch

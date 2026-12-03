@@ -1,9 +1,12 @@
 """Tests for US-01: register, log in, log out, and that passwords are
 stored hashed."""
 
+import pytest
 from sqlalchemy import select
 
 from app.models.core import User
+from app.password_policy import COMMON_MESSAGE, EMAIL_MESSAGE, PATTERN_MESSAGE
+from app.security import hash_password
 from tests.conftest import (
     VALID_PASSWORD,
     TestingSessionLocal,
@@ -36,6 +39,51 @@ class TestRegister:
 
         # Assert
         assert response.status_code == 422
+
+    @pytest.mark.parametrize(
+        ("email", "password", "message"),
+        [
+            ("weak@example.com", "12345678", COMMON_MESSAGE),
+            ("weak@example.com", "PassWord123", COMMON_MESSAGE),
+            ("weak@example.com", "aaaaaaaa", PATTERN_MESSAGE),
+            ("weak@example.com", "lmnopqrs", PATTERN_MESSAGE),
+            ("weak@example.com", "98765432", PATTERN_MESSAGE),
+            ("kartik.shah@example.com", "Kartik.Shah2026", EMAIL_MESSAGE),
+        ],
+    )
+    def test_an_easily_guessed_password_is_rejected_with_a_reason(
+        self, client, email, password, message
+    ):
+        """NIST SP 800-63B: common passwords, repeated or straight runs and
+        the person's own email name are refused, saying which, and nothing
+        is created."""
+        response = register_user(client, email, password)
+
+        assert response.status_code == 422
+        assert response.json()["detail"][0]["msg"] == message
+        assert login_user(client, email, password).status_code == 401
+
+    @pytest.mark.parametrize(
+        ("email", "password"),
+        [
+            # Not one of the rules: a mix of characters, a broken run, and a
+            # name too short to count ("ab") inside an otherwise fine password.
+            ("weak@example.com", "blue-river-42-lamp"),
+            ("weak@example.com", "13572468"),
+            ("ab@example.com", "lab-coat-mornings"),
+        ],
+    )
+    def test_a_password_that_is_hard_to_guess_is_accepted(self, client, email, password):
+        assert register_user(client, email, password).status_code == 201
+
+    def test_an_existing_weak_password_can_still_sign_in(self, client):
+        """Only registration checks the rules, so an account made before them
+        is not locked out."""
+        with TestingSessionLocal() as db:
+            db.add(User(email="old@example.com", password_hash=hash_password("12345678")))
+            db.commit()
+
+        assert login_user(client, "old@example.com", "12345678").status_code == 200
 
     def test_invalid_email_is_rejected(self, client):
         """US-01 criterion 1: registration requires a valid email."""
