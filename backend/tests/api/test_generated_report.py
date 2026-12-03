@@ -73,6 +73,25 @@ def test_what_is_missing_reads_not_provided(client):
         assert sections[heading]["provided"] is False
 
 
+def test_a_secret_in_the_logs_is_masked_in_the_report_and_its_markdown(client):
+    """FR-29, NFR-06: the report is what the Markdown export and the GitHub
+    issue are built from, so a secret pasted into the logs is masked there
+    too. The logs themselves stay stored exactly as submitted (US-05)."""
+    logs = "401 for jane.doe@example.com\nAuthorization: Bearer abcdefghij1234567890"
+    register_and_login(client)
+    report_id = create_report(client, REPORT_TEXT, logs=logs).json()["id"]
+
+    sections = _sections(client.get(f"/api/reports/{report_id}/report"))
+    markdown = client.get(f"/api/reports/{report_id}/markdown").json()["markdown"]
+
+    shown = sections["Additional Information"]["lines"][-1]["text"]
+    assert shown == "401 for [masked]\nAuthorization: Bearer [masked]"
+    for secret in ("jane.doe@example.com", "abcdefghij1234567890"):
+        assert secret not in markdown
+    assert "Bearer [masked]" in markdown
+    assert client.get(f"/api/reports/{report_id}").json()["logs"] == logs
+
+
 def test_assembling_the_report_is_fast(client):
     """NFR-19: triage and report assembly together complete in under 1
     second. No search and no model call happen here."""

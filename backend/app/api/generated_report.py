@@ -9,6 +9,7 @@ from fastapi import APIRouter, HTTPException, status
 from sqlalchemy.orm import Session
 
 from app.analysis.completeness import compute_completeness
+from app.analysis.masking import mask
 from app.analysis.verification import normalise_environment_name
 from app.api.duplicates import read_candidates
 from app.api.reports import get_owned_report_or_404
@@ -154,11 +155,16 @@ def assemble(db: Session, report: BugReport) -> GeneratedReport:
         if duplicates.searched
         else None
     )
+    # The logs are stored as submitted, so they are masked here too: this
+    # report is what the Markdown export and the GitHub issue are built
+    # from, and a secret pasted into the logs must not leave the
+    # application through either (FR-29, NFR-06).
+    logs = mask(report.logs).masked_text if report.logs else None
     return assemble_report(
         store.read_extraction(report),
         triage,
         candidates,
-        report.logs,
+        logs,
         note=store.read_note(report),
         edited_fields=store.edited_fields(report),
     )
