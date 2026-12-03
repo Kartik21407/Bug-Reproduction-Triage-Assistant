@@ -1,11 +1,14 @@
 """Pattern-based masking of likely secrets (FR-29, NFR-06, ADR-017).
 
 Detection here is the automatic half of masking only: emails, passwords,
-API keys and tokens found by pattern, before anything is stored or sent to
-a model. The review half (restoring a false positive, marking further text
-by hand) is a user action; `mask_literal_occurrences` is what the API layer
-calls once the user picks a value to mask manually, since every occurrence
-of that value must be masked too (US-32 criterion 3).
+API keys and tokens found by pattern. The original report text and logs
+remain stored unchanged in the database (US-04, US-05), while masking is
+applied before text is sent to a model, assembled for report / Markdown
+export, or filed as a GitHub issue. The review half (restoring a false
+positive, marking further text by hand) is a user action;
+`mask_literal_occurrences` is what the API layer calls once the user picks
+a value to mask manually, since every occurrence of that value must be
+masked too (US-32 criterion 3).
 
 Nothing here calls a model or depends on one being reachable, the same
 constraint `verification.py` follows, so detection is fully testable with
@@ -62,13 +65,18 @@ _EMAIL_PATTERN = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 # whitespace. Deliberately narrow: a false negative (an unflagged password
 # in free prose) is safer than flooding review with false positives on
 # every sentence containing the word "password".
-_PASSWORD_PATTERN = re.compile(r"(?i)\b(?:password|pwd|passwd)\b\s*[:=]\s*(?P<value>\S+)")
+_PASSWORD_PATTERN = re.compile(
+    r"(?i)\b(?:password|pwd|passwd)\b\s*[:=]\s*"
+    r"(?P<value>\S*[^\s.,;:\)\]\}\"\'])(?=[.,;:\)\]\}\"\']*(?:\s|$))"
+)
 
-# Common token and API key shapes: a provider prefix followed by an
-# unbroken run of key characters, a bearer header, or a three-part
-# dot-separated JWT.
+# Common token and API key shapes: underscore/hyphen provider prefixes,
+# fine-grained GitHub PATs, AWS access key IDs, bearer headers, or JWTs.
 _API_KEY_PATTERN = re.compile(
-    r"\b(?:sk|pk|ghp|gho|ghu|ghs|ghr|xox[baprs])-[A-Za-z0-9_-]{10,}\b"
+    r"\b(?:sk|pk|rk)_(?:live|test)_[A-Za-z0-9]{10,}\b"
+    r"|\bgithub_pat_[A-Za-z0-9_]{10,}\b"
+    r"|\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{10,}\b"
+    r"|\b(?:sk|pk|ghp|gho|ghu|ghs|ghr|xox[baprs])-[A-Za-z0-9_-]{10,}\b"
     r"|\bAKIA[0-9A-Z]{16}\b"
 )
 _BEARER_TOKEN_PATTERN = re.compile(r"(?i)\bBearer\s+(?P<value>[A-Za-z0-9._-]{10,})")
@@ -105,11 +113,18 @@ def detect_masked_items(text: str) -> list[MaskedItem]:
     candidates.sort(key=lambda item: item.start)
 
     resolved: list[MaskedItem] = []
-    last_end = -1
     for item in candidates:
-        if item.start >= last_end:
+        if not resolved or item.start >= resolved[-1].end:
             resolved.append(item)
-            last_end = item.end
+        elif item.end > resolved[-1].end:
+            # Extend across partial overlaps so no tail of a second match leaks.
+            prev = resolved[-1]
+            resolved[-1] = MaskedItem(
+                type=prev.type,
+                original_text=text[prev.start : item.end],
+                start=prev.start,
+                end=item.end,
+            )
     return resolved
 
 
@@ -124,10 +139,12 @@ def apply_masking(text: str, items: list[MaskedItem]) -> str:
 
 
 def mask_literal_occurrences(text: str, items: list[MaskedItem], value: str) -> list[MaskedItem]:
-    """Adds one manual item for every occurrence of `value` in `text`
-    (US-32 criterion 3), skipping any span already covered by an existing
-    item. Returns the combined, position-sorted list; it does not mutate
-    `items`."""
+    """Adds one manual item for every non-overlapping occurrence of `value`
+    in `text` left-to-right (US-32 criterion 3), matching standard literal
+    replacement rather than merging overlapping substrings (for example,
+    `"aaa"` with `"aa"` marks `(0, 2)` and skips `(1, 3)`). Skips any span
+    that overlaps an already-covered existing or newly added item, and
+    returns a new position-sorted list without mutating `items`."""
     if not value:
         return list(items)
 
@@ -143,6 +160,7 @@ def mask_literal_occurrences(text: str, items: list[MaskedItem], value: str) -> 
             manual.append(
                 MaskedItem(type=MaskedItemType.MANUAL, original_text=value, start=index, end=end)
             )
+            covered.append((index, end))
         start = index + 1
 
     return sorted([*items, *manual], key=lambda item: item.start)

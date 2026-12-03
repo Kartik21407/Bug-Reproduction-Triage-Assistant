@@ -3,17 +3,34 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, ValidationInfo, field_validator
+from pydantic_core import PydanticCustomError
+
+from app.password_policy import password_problem
 
 # --- Auth (US-01) ---------------------------------------------------------
 
 
 class UserCreate(BaseModel):
     """Request body for POST /api/auth/register.
-    Password length is US-01 criterion 1."""
+    Password length is US-01 criterion 1; an easily guessed password is
+    refused too (app/password_policy.py). Only registration checks this, so
+    an existing account can still sign in with the password it has."""
 
     email: EmailStr
     password: str = Field(min_length=8)
+
+    @field_validator("password")
+    @classmethod
+    def _check_not_easily_guessed(cls, value: str, info: ValidationInfo) -> str:
+        # The email is validated first; when it is invalid it is absent here
+        # and only the password's own rules apply.
+        problem = password_problem(value, info.data.get("email", ""))
+        if problem:
+            # A custom error keeps the message exactly as written, without
+            # Pydantic's "Value error, " prefix, since the form shows it as is.
+            raise PydanticCustomError("weak_password", problem)
+        return value
 
 
 class UserLogin(BaseModel):
